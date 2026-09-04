@@ -1,0 +1,2 @@
+# Install separately from the API/dashboard environment because Airflow pins Flask 2.x.
+apache-airflow>=2.9,<3

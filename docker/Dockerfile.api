@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+
+RUN addgroup --system app && adduser --system --ingroup app app
+COPY requirements-api.txt ./requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip pip install --prefer-binary -r requirements.txt
+
+COPY api ./api
+COPY src ./src
+COPY data/static ./data/static
+COPY artifacts ./artifacts
+RUN mkdir -p /app/artifacts /app/data/raw /app/data/processed && chown -R app:app /app
+
+USER app
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

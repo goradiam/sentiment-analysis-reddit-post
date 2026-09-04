@@ -1,0 +1,9 @@
+project_name: socialpulse-ai
+brand: Philips
+random_state: 42
+text_columns: [text, caption, hashtags]
+label_column: sentiment
+raw_data_path: data/raw/philips_social.csv
+processed_data_path: data/processed/sentiment.csv
+model_path: artifacts/model.joblib
+metrics_path: artifacts/metrics.json

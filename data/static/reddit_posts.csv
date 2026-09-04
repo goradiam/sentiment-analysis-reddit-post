@@ -1,0 +1,25 @@
+text,hashtags,post_id,created_at,permalink,subreddit,score,sentiment,source
+"Philips airfryer makes weeknight dinners much easier and the food is crispy.","airfryer philips",static-001,2026-01-05,https://reddit.com/r/Philips/static-001,Philips,42,positive,reddit_static
+"The Philips air purifier is quiet and the app is simple to use.","airpurifier philips",static-002,2026-01-08,https://reddit.com/r/Philips/static-002,Philips,35,positive,reddit_static
+"I love the picture quality on this Philips television.","television philips",static-003,2026-01-12,https://reddit.com/r/Philips/static-003,Philips,28,positive,reddit_static
+"Sonicare leaves my teeth feeling cleaner after every use.","sonicare",static-004,2026-01-15,https://reddit.com/r/Philips/static-004,Philips,31,positive,reddit_static
+"The coffee machine makes excellent coffee but takes time to clean.","coffee philips",static-005,2026-01-19,https://reddit.com/r/Philips/static-005,Philips,18,neutral,reddit_static
+"Can anyone explain how the Philips warranty works?", "philips warranty",static-006,2026-01-22,https://reddit.com/r/Philips/static-006,Philips,12,neutral,reddit_static
+"Where can I find replacement filters for this model?","philips filters",static-007,2026-01-25,https://reddit.com/r/Philips/static-007,Philips,9,neutral,reddit_static
+"The design is nice, but delivery was slower than expected.","philips delivery",static-008,2026-01-29,https://reddit.com/r/Philips/static-008,Philips,15,neutral,reddit_static
+"My blender stopped working after two weeks and support has not replied.","philips blender",static-009,2026-02-02,https://reddit.com/r/Philips/static-009,Philips,44,negative,reddit_static
+"The air purifier is noisy at night and replacement filters cost too much.","airpurifier",static-010,2026-02-05,https://reddit.com/r/Philips/static-010,Philips,37,negative,reddit_static
+"The television arrived damaged and the return process is frustrating.","television philips",static-011,2026-02-09,https://reddit.com/r/Philips/static-011,Philips,22,negative,reddit_static
+"This toothbrush battery stopped holding a charge very quickly.","sonicare",static-012,2026-02-12,https://reddit.com/r/Philips/static-012,Philips,19,negative,reddit_static
+"Philips airfryer is brilliant for quick dinners.","airfryer",static-013,2026-02-16,https://reddit.com/r/Philips/static-013,Philips,26,positive,reddit_static
+"The smart lights are bright and easy to control.","smartlighting",static-014,2026-02-20,https://reddit.com/r/Philips/static-014,Philips,33,positive,reddit_static
+"Great picture and clear sound from the new television.","television",static-015,2026-02-24,https://reddit.com/r/Philips/static-015,Philips,30,positive,reddit_static
+"The product works, although setup instructions were confusing.","philips setup",static-016,2026-02-28,https://reddit.com/r/Philips/static-016,Philips,11,neutral,reddit_static
+"I am comparing two models and need help choosing one.","philips advice",static-017,2026-03-03,https://reddit.com/r/Philips/static-017,Philips,8,neutral,reddit_static
+"Support answered my question but it took several days.","philips support",static-018,2026-03-07,https://reddit.com/r/Philips/static-018,Philips,14,neutral,reddit_static
+"The replacement part was impossible to find locally.","philips parts",static-019,2026-03-10,https://reddit.com/r/Philips/static-019,Philips,20,negative,reddit_static
+"Very disappointed that the machine leaks water after a month.","coffee philips",static-020,2026-03-13,https://reddit.com/r/Philips/static-020,Philips,29,negative,reddit_static
+"Excellent build quality and much quieter than my old appliance.","philips appliance",static-021,2026-03-17,https://reddit.com/r/Philips/static-021,Philips,24,positive,reddit_static
+"The app disconnected twice but the device itself is good.","philips app",static-022,2026-03-20,https://reddit.com/r/Philips/static-022,Philips,17,neutral,reddit_static
+"I would not recommend this blender; the motor smells burnt.","philips blender",static-023,2026-03-24,https://reddit.com/r/Philips/static-023,Philips,41,negative,reddit_static
+"Easy to use, easy to clean, and great results every time.","airfryer",static-024,2026-03-28,https://reddit.com/r/Philips/static-024,Philips,38,positive,reddit_static

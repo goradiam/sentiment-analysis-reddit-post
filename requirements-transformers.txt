@@ -1,0 +1,3 @@
+# Optional advanced training dependencies; not needed by the default TF-IDF demo image.
+transformers>=4.40,<5
+accelerate>=0.29,<1
