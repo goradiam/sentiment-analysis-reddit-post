@@ -7,6 +7,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,6 +18,8 @@ jobs:
       - run: mkdir -p reports artifacts data/raw
       - run: python -m src.data.ingestion --static --output data/raw/philips_social.csv
       - run: python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
+      - name: Verify package imports
+        run: python -c "from src.data.preprocessing import clean_text; from src.models.predict import predict; print(clean_text('CI import check'))"
       - name: Pylint report
         run: set -o pipefail; pylint src api app.py --fail-under=7.0 --output-format=text | tee reports/pylint.txt
       - name: Pytest reports
