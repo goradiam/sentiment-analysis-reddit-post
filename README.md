@@ -1,14 +1,100 @@
 # SocialPulse AI
 
-A local-first MLOps starter for Philips-related Reddit posts. It includes ingestion, validation, NLP features, baseline and transformer-ready model training, evaluation plots, drift checks, FastAPI, Flask compatibility, Streamlit, Airflow, Docker, Prometheus, and GitHub Actions.
+A student-friendly sentiment analytics project for Philips-related Reddit posts. It includes a TF-IDF sentiment model, FastAPI inference with Swagger, and a Streamlit dashboard with KPIs, post exploration, model evaluation, drift monitoring, feature importance, and a word cloud.
+
+## Problem statement
+
+Product teams need a repeatable way to understand whether people discuss Philips products positively, neutrally, or negatively; identify posts that need attention; measure model quality on unseen posts; and monitor whether language or sentiment changes over time. This project demonstrates that workflow from prepared social data through NLP, model serving, dashboard visualization, and CI/CD packaging.
+
+## How to create this project as a teacher
+
+Build the project in layers so students can see how a data science notebook becomes a deployable product:
+
+1. **Define the use case**: classify prepared Philips-related social posts as positive, neutral, or negative, then expose the result to an analyst.
+2. **Create the repository**: initialize Git, add a README, `.gitignore`, `requirements.txt`, and the application folders below.
+3. **Start with reliable data**: use the labeled static dataset in `data/static/` so every student can run the lesson without API credentials, network access, or rate limits.
+4. **Engineer the NLP pipeline**: validate text, normalize URLs/mentions/hashtags, and create text-shape features.
+5. **Train a baseline**: use TF-IDF plus logistic regression because it is fast, explainable, and appropriate for teaching.
+6. **Evaluate honestly**: use a stratified holdout, accuracy, macro F1, a confusion matrix, and per-class precision/recall.
+7. **Explain and monitor**: show signed term weights, a word cloud, data drift, and model prediction drift.
+8. **Serve the model**: add FastAPI routes and Swagger so students can call the model as an API.
+9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the four teaching tabs.
+10. **Automate delivery**: use GitHub Actions for checkout, Pylint, pytest reports, model training, Docker builds, and tagged releases.
+11. **Deploy**: push the project through GitHub Actions and deploy the Streamlit dashboard from the GitHub repository.
+
+### Create the folder structure
+
+From a new project directory, create this structure:
+
+```text
+socialpulse-ai/
+├── README.md                         # Teaching guide and project documentation
+├── .gitignore                        # Ignore secrets, caches, reports, and models
+├── requirements.txt                  # Local, CI, and Streamlit Cloud dependencies
+├── requirements-api.txt              # Small FastAPI container dependency set
+├── requirements-dashboard.txt        # Streamlit container dependency set
+├── app.py                            # Four-tab Streamlit dashboard
+├── api/
+│   ├── __init__.py
+│   ├── main.py                       # FastAPI application and Swagger setup
+│   ├── routes.py                     # Health, prediction, and metrics routes
+│   └── schemas.py                    # Request/response validation
+├── src/
+│   ├── __init__.py
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── ingestion.py              # Static dataset ingestion
+│   │   ├── preprocessing.py          # Text cleaning
+│   │   └── validation.py              # Dataset checks
+│   ├── features/
+│   │   ├── __init__.py
+│   │   └── text_features.py           # NLP text-shape features
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── train.py                   # TF-IDF/logistic regression training
+│   │   ├── predict.py                 # Reusable prediction function
+│   └── monitoring/
+│       ├── __init__.py
+│       ├── drift.py                   # Data and prediction drift checks
+│       └── metrics.py                 # Prometheus counters
+├── data/
+│   └── static/
+│       └── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+├── artifacts/
+│   └── .gitkeep                       # Generated model files are ignored
+├── tests/
+│   └── test_core.py                   # Preprocessing and model tests
+├── configs/
+│   ├── config.yaml
+│   └── model_config.yaml
+├── docker/                            # Optional CI/CD container packaging
+│   ├── Dockerfile.api
+│   ├── Dockerfile.dashboard
+│   └── docker-compose.yml
+├── .streamlit/
+│   └── config.toml                    # Dashboard theme/server defaults
+└── .github/workflows/
+	├── ci.yml                         # Quality checks, reports, model, image builds
+	└── cd.yml                         # Tagged GHCR and GitHub Release deployment
+```
+
+Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The static teaching dataset is the only data file that needs to be committed.
+
+### Suggested classroom sequence
+
+Teach one layer at a time: first inspect the static posts, then clean text, train the baseline, interpret the metrics, open the Streamlit tabs, call Swagger, push to CI, and finally create a version tag for CD. At each stage students can see the input, code, output, and reason for the next layer.
+
+## Dependencies
+
+Use `requirements.txt` for local development, GitHub Actions, and Streamlit Cloud. It contains the data, NLP, visualization, Streamlit, FastAPI, testing, and Pylint packages. The Docker-specific files are used only by the CI/CD image-build jobs, not by the local workflow.
 
 ## Local quick start without Docker
 
 ```cmd
-git clone <your-github-url>
-cd socialpulse-ai
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
 python -m venv .venv
-\.venv\Scripts\activate.bat
+.venv\Scripts\activate.bat
 pip install -r requirements.txt
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
@@ -17,7 +103,7 @@ python -m src.models.train --input data/raw/philips_social.csv --output artifact
 Start FastAPI in CMD window 1:
 
 ```cmd
-\.venv\Scripts\activate.bat
+.venv\Scripts\activate.bat
 uvicorn api.main:app --reload
 ```
 
@@ -27,92 +113,64 @@ Start Streamlit in CMD window 2:
 
 ```cmd
 cd /d "C:\path\to\socialpulse-ai"
-\.venv\Scripts\activate.bat
+.venv\Scripts\activate.bat
 streamlit run app.py
 ```
 
 Open the dashboard at `http://localhost:8501`.
 
-## Reddit posts
+## Data source
 
-The recommended classroom path is the bundled static dataset:
+This version does not call the Reddit API. The project uses the bundled static dataset:
 
-```powershell
+```cmd
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 ```
 
-It contains realistic Reddit-shaped Philips posts with labels for teaching, so it works without credentials, rate limits, or network access. The live Reddit connector remains optional. When credentials are ready, create a Reddit script app at `https://www.reddit.com/prefs/apps`, then put its values in `.env` as `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, and `REDDIT_USER_AGENT`.
+It contains realistic Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
 
-```powershell
-python -m src.data.ingestion --reddit --subreddit Philips --output data/raw/reddit_philips.csv
-```
+## Local workflow
 
-Search a subreddit for Philips product discussions:
-
-```powershell
-python -m src.data.ingestion --reddit --subreddit technology --query "Philips airfryer" --output data/raw/reddit_philips.csv
-```
-
-The Reddit adapter uses OAuth client credentials and collects post title/body, score, subreddit, permalink, and timestamp. It does not collect author names. Respect Reddit API terms, rate limits, deletion requests, and applicable privacy requirements.
-
-## Docker deployment later
-
-Docker is not required for the local demo. Keep the Docker files for deployment after the repository is pushed to GitHub. When ready to test containers, run these commands from **Command Prompt**:
-
-```cmd
-cd /d "C:\Users\Tanisha Medewala\Downloads\sentiment-analysis"
-docker compose -f docker\docker-compose.yml up --build
-```
-
-API Swagger is available at `http://127.0.0.1:8000/docs`. The API port is `8000` and is bound to the local computer only.
-
-Run API and Streamlit dashboard together:
-
-```cmd
-docker compose -f docker\docker-compose.yml --profile dashboard up --build
-```
-
-Open the dashboard at `http://127.0.0.1:8501`. Check running containers from another CMD window:
-
-```cmd
-docker compose -f docker\docker-compose.yml ps
-docker compose -f docker\docker-compose.yml logs -f api
-docker compose -f docker\docker-compose.yml logs -f dashboard
-```
-
-Stop the stack:
-
-```cmd
-docker compose -f docker\docker-compose.yml down
-```
-
-The image includes the static Reddit dataset and trains a baseline model during the image build, so the API and dashboard start with a model even on a fresh clone. Reddit credentials are not needed for the demo and are never baked into the image.
-
-The first build downloads the runtime wheels and may take a few minutes. Later builds reuse Docker layers and the BuildKit pip cache. The runtime image excludes tests, Airflow, and transformer/PyTorch packages.
-
-Airflow is intentionally kept out of the API/dashboard image because it pins older Flask dependencies. Install it separately only when running orchestration:
-
-```powershell
-pip install -r requirements-airflow.txt
-```
-
-The default image also uses the lightweight TF-IDF baseline. Install `requirements-transformers.txt` separately only for transformer experiments; it pulls PyTorch and creates a much larger environment.
+Docker is not part of the local workflow. Use the virtual environment, static data, model training, and Streamlit directly.
 
 ## Pipeline
 
-```powershell
+```cmd
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
 pytest
 ```
 
-The notebooks in `notebooks/` document EDA, baseline comparison, transformer fine-tuning, and evaluation/drift interpretation. `dvc.yaml` describes reproducible data and model stages.
+The Streamlit dashboard documents the EDA, model evaluation, drift, explainability, and NLP interpretation in one classroom-friendly interface.
 
-## Streamlit Cloud
+## GitHub Actions and Streamlit Cloud
 
-Push the repository to GitHub, choose **Create app** in Streamlit Community Cloud, select the repository and branch, and set the main file to `app.py`. The bundled static dataset makes the app work without secrets. Add Reddit credentials only if you later enable live collection. Never commit `.env` or API secrets.
+The deployment path is GitHub Actions plus Streamlit Community Cloud. Docker files are retained only for optional CI/CD image packaging; they are not required to run the local application or the Streamlit Cloud dashboard.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the full CI/CD, GHCR, Streamlit Cloud, FastAPI, Swagger, Prometheus, and Grafana deployment plan. CI trains and embeds the model into the published API/dashboard images; the local Compose initializer handles a fresh clone without a model artifact.
+Push the repository:
+
+```cmd
+git add .
+git commit -m "initial SocialPulse AI release"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git push -u origin main
+```
+
+In GitHub, open **Actions > CI** and inspect checkout, dependency installation, static-data model training, import verification, Pylint, pytest reports, and artifact upload.
+
+After CI passes, create a release tag:
+
+```cmd
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Open **Actions > CD** to inspect model training, GitHub Release artifacts, and optional Docker image publishing.
+
+Deploy Streamlit Cloud from https://share.streamlit.io/ by selecting the repository, `main` branch, and `app.py`. The app reads `data/static/reddit_posts.csv` and automatically trains the lightweight TF-IDF model if no generated model file exists. The public URL will look like `https://YOUR_APP_NAME.streamlit.app`.
+
+No Reddit credentials are required. Never commit `.env` or API tokens.
 
 ## GitHub
 

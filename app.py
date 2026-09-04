@@ -9,7 +9,6 @@ from sklearn.model_selection import train_test_split
 from wordcloud import STOPWORDS, WordCloud
 
 from src.data.preprocessing import preprocess
-from src.features.text_features import build_features
 from src.models.predict import load_model, predict
 from src.models.train import train_model
 from src.monitoring.drift import data_drift, model_drift

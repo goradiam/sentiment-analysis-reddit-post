@@ -14,8 +14,3 @@ def build_features(frame: pd.DataFrame) -> pd.DataFrame:
         "mention_count": text.str.count(r"@\w+"),
         "url_count": text.str.count(r"https?://\S+"),
     }, index=frame.index)
-
-
-def top_hashtags(frame: pd.DataFrame, limit: int = 20) -> pd.Series:
-    hashtags = frame.get("hashtags", pd.Series(dtype=str)).fillna("").str.lower().str.findall(r"#\w+").explode()
-    return hashtags[hashtags.notna()].value_counts().head(limit)
