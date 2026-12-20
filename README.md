@@ -22,37 +22,36 @@ Build the project in layers so students can see how a data science notebook beco
 10. **Automate delivery**: use GitHub Actions for checkout, Pylint, pytest reports, model training, Docker builds, and tagged releases.
 11. **Deploy**: push the project through GitHub Actions and deploy the Streamlit dashboard from the GitHub repository.
 
-### Create the folder structure
-
-From a new project directory, create this structure:
+### Folder structure
 
 ```text
 socialpulse-ai/
-├── README.md                         # Teaching guide and project documentation
-├── .gitignore                        # Ignore secrets, caches, reports, and models
-├── requirements.txt                  # Local, CI, and Streamlit Cloud dependencies
-├── requirements-api.txt              # Small FastAPI container dependency set
-├── requirements-dashboard.txt        # Streamlit container dependency set
-├── app.py                            # Four-tab Streamlit dashboard
+├── README.md                          # This guide
+├── .gitignore                         # Ignore secrets, caches, reports, and models
+├── requirements.txt                   # Local, CI, and Streamlit Cloud dependencies
+├── requirements-api.txt               # FastAPI container dependency set
+├── requirements-dashboard.txt         # Streamlit container dependency set
+├── app.py                             # Four-tab Streamlit dashboard
 ├── api/
 │   ├── __init__.py
-│   ├── main.py                       # FastAPI application and Swagger setup
-│   ├── routes.py                     # Health, prediction, and metrics routes
-│   └── schemas.py                    # Request/response validation
+│   ├── main.py                        # FastAPI application and Swagger setup
+│   ├── routes.py                      # Health and prediction routes
+│   └── schemas.py                     # Request/response validation and prompt screening
 ├── src/
 │   ├── __init__.py
 │   ├── data/
 │   │   ├── __init__.py
-│   │   ├── ingestion.py              # Static dataset ingestion
-│   │   ├── preprocessing.py          # Text cleaning
+│   │   ├── ingestion.py               # Static dataset ingestion
+│   │   ├── preprocessing.py           # Text cleaning (regex)
+│   │   ├── prompt_guard.py            # Regex screening for bad input text
 │   │   └── validation.py              # Dataset checks
 │   ├── features/
 │   │   ├── __init__.py
-│   │   └── text_features.py           # NLP text-shape features
+│   │   └── text_features.py           # Text-shape features
 │   ├── models/
 │   │   ├── __init__.py
-│   │   ├── train.py                   # TF-IDF/logistic regression training
-│   │   ├── predict.py                 # Reusable prediction function
+│   │   ├── train.py                   # TF-IDF / logistic regression training
+│   │   └── predict.py                 # Reusable prediction function
 │   └── monitoring/
 │       ├── __init__.py
 │       ├── drift.py                   # Data and prediction drift checks
@@ -63,19 +62,22 @@ socialpulse-ai/
 ├── artifacts/
 │   └── .gitkeep                       # Generated model files are ignored
 ├── tests/
-│   └── test_core.py                   # Preprocessing and model tests
+│   ├── test_core.py                   # Preprocessing and model tests
+│   └── test_prompt_guard.py           # Input screening tests
 ├── configs/
 │   ├── config.yaml
 │   └── model_config.yaml
-├── docker/                            # Optional CI/CD container packaging
+├── docs/
+│   └── NLP_README.md                  # NLP approach, pros/cons, language support
+├── docker/                            # Optional container packaging
 │   ├── Dockerfile.api
 │   ├── Dockerfile.dashboard
 │   └── docker-compose.yml
 ├── .streamlit/
-│   └── config.toml                    # Dashboard theme/server defaults
+│   └── config.toml                    # Dashboard theme and server defaults
 └── .github/workflows/
-	├── ci.yml                         # Quality checks, reports, model, image builds
-	└── cd.yml                         # Tagged GHCR and GitHub Release deployment
+    ├── ci.yml                         # Quality checks, reports, model, image builds
+    └── cd.yml                         # Tagged GHCR and GitHub Release deployment
 ```
 
 Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The static teaching dataset is the only data file that needs to be committed.
@@ -86,56 +88,114 @@ Teach one layer at a time: first inspect the static posts, then clean text, trai
 
 ## Dependencies
 
-Use `requirements.txt` for local development, GitHub Actions, and Streamlit Cloud. It contains the data, NLP, visualization, Streamlit, FastAPI, testing, and Pylint packages. The Docker-specific files are used only by the CI/CD image-build jobs, not by the local workflow.
+Use `requirements.txt` for local development, GitHub Actions, and Streamlit Cloud. It contains the data, NLP, visualization, Streamlit, FastAPI, testing, and Pylint packages. The Docker-specific files are used only for optional container builds, not for the local workflow.
+
+Python 3.12 is the version used in CI. Other recent Python 3 versions are likely to work but are not tested.
 
 ## Local quick start without Docker
+
+Every command below is run from the project folder. Create the virtual environment once per clone; activate it in every new terminal before running Python, pip, pytest, uvicorn, or streamlit.
+
+### 1. Clone and create a virtual environment
+
+**Windows (Command Prompt)**
 
 ```cmd
 git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 cd YOUR_REPOSITORY
 python -m venv .venv
 .venv\Scripts\activate.bat
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS and Linux**
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+When the environment is active, your prompt shows `(.venv)`. To check it, run `python -c "import sys; print(sys.prefix)"`; the output should end in `.venv`.
+
+### 2. Install dependencies and train the baseline
+
+With the environment active (any OS):
+
+```text
 pip install -r requirements.txt
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
+pytest
 ```
 
-Start FastAPI in CMD window 1:
+Training writes `artifacts/model.joblib` and `artifacts/metrics.json`. The static dataset is included in the repository, so this needs no credentials or network access after the install.
 
-```cmd
-.venv\Scripts\activate.bat
+### 3. Start the API (terminal 1)
+
+Activate `.venv` in the terminal, then:
+
+```text
 uvicorn api.main:app --reload
 ```
 
 Open Swagger at `http://127.0.0.1:8000/docs`.
 
-Start Streamlit in CMD window 2:
+### 4. Start the dashboard (terminal 2)
 
-```cmd
-cd /d "C:\path\to\socialpulse-ai"
-.venv\Scripts\activate.bat
+Open a second terminal, go to the project folder, activate `.venv` again, then:
+
+```text
 streamlit run app.py
 ```
 
-Open the dashboard at `http://localhost:8501`.
+Open the dashboard at `http://localhost:8501`. The app trains a model automatically if `artifacts/model.joblib` is missing.
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Activate.ps1 cannot be loaded because running scripts is disabled` | Run once in PowerShell: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again. |
+| `ModuleNotFoundError: No module named 'fastapi'` (or similar) | The environment is not active. Activate `.venv` and rerun. |
+| `python` opens the Microsoft Store on Windows | Use `py -3.12 -m venv .venv` instead. |
+| `Model is not trained` from the API | Run step 2 so `artifacts/model.joblib` exists, then restart uvicorn. |
 
 ## Data source
 
 This version does not call the Reddit API. The project uses the bundled static dataset:
 
-```cmd
+```text
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 ```
 
 It contains realistic Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
 
-## Local workflow
+## Input screening
 
-Docker is not part of the local workflow. Use the virtual environment, static data, model training, and Streamlit directly.
+Text sent to the API or typed into the dashboard is checked by regular expressions in `src/data/prompt_guard.py` before the model sees it. The check rejects:
+
+- empty or symbol-only text
+- control characters and embedded script or markup
+- prompt-injection phrases such as "ignore previous instructions"
+- floods of one repeated character or word, and link spam
+- text longer than 5000 characters
+
+Rejected API requests get a `422` response. The dashboard shows a warning and skips the prediction. The check is rule-based, so it does not detect abuse in other languages or subtle spam. See `docs/NLP_README.md` for the NLP approach and language limits.
 
 ## Pipeline
 
-```cmd
+Activate the environment first, then:
+
+```text
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
 pytest
@@ -143,13 +203,44 @@ pytest
 
 The Streamlit dashboard documents the EDA, model evaluation, drift, explainability, and NLP interpretation in one classroom-friendly interface.
 
+## Optional: Docker images
+
+The Docker images are for packaging and CI, not for local development. Each image:
+
+- creates a non-root `app` user first
+- installs its dependencies with pip into a virtual environment at `/home/app/.venv`, as that user
+- copies the application code owned by root, so the running process can read it but not change it
+- writes only to `/app/artifacts` and `/app/data` (dashboard and API) at runtime
+
+Build from the repository root:
+
+```text
+docker build -f docker/Dockerfile.api -t socialpulse-ai-api:local .
+docker build -f docker/Dockerfile.dashboard -t socialpulse-ai-dashboard:local .
+```
+
+Run the API image:
+
+```text
+docker run --rm -p 8000:8000 socialpulse-ai-api:local
+```
+
+The API container starts without a model until one is present in `/app/artifacts`; `/api/v1/predict` returns `503` until then. Use `docker/docker-compose.yml` to train a model into a volume first (`model-init`) and then start the API and, with `--profile dashboard`, the dashboard:
+
+```text
+docker compose -f docker/docker-compose.yml up --build api
+docker compose -f docker/docker-compose.yml --profile dashboard up --build dashboard
+```
+
+The compose file binds ports to `127.0.0.1` by default. Set `API_BIND_HOST` or `DASHBOARD_BIND_HOST` only when you need another interface.
+
 ## GitHub Actions and Streamlit Cloud
 
 The deployment path is GitHub Actions plus Streamlit Community Cloud. Docker files are retained only for optional CI/CD image packaging; they are not required to run the local application or the Streamlit Cloud dashboard.
 
 Push the repository:
 
-```cmd
+```text
 git add .
 git commit -m "initial SocialPulse AI release"
 git branch -M main
@@ -161,7 +252,7 @@ In GitHub, open **Actions > CI** and inspect checkout, dependency installation, 
 
 After CI passes, create a release tag:
 
-```cmd
+```text
 git tag v0.1.0
 git push origin v0.1.0
 ```
