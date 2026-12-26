@@ -46,4 +46,13 @@ TVD and JSD compare each month's share of keyword traffic. 0 means identical mix
 | 2018-08_vs_2026-03 | 0.278 | 0.1221 |
 | 2024-08_vs_2026-03 | 0.091 | 0.0078 |
 
+## Data quality
+
+- 2018-08: 0 lines skipped
+- 2024-08: 0 lines skipped
+- 2026-03: 0 lines skipped
+- 2018-08: 10 mapped titles not found, e.g. CD-i, Cassette_tape, Health_technology, Hillhouse_Investment, Philips_(company)
+- 2024-08: 3 mapped titles not found, e.g. Philips_(company), Philips_Lighting, Philips_Respironics
+- 2026-03: 4 mapped titles not found, e.g. ASML_Holding, Philips_(company), Philips_Lighting, Respironics
+
 Caveat: clickstream keeps only links with enough traffic, and page titles change. A zero can be a missing title, not a real drop. Check the title mapping first.
