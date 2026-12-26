@@ -22,7 +22,7 @@ from sklearn.pipeline import Pipeline
 from src.data.ingestion import static_frame
 from src.data.preprocessing import preprocess
 from src.data.validation import validate_frame
-from src.models.critic import VERDICTS, placebo_macro_f1, review
+from src.models.critic import VERDICTS, placebo_summary, review
 
 # Actor's candidate specs: the agent "tweaks" parameters, as in the article's sensitivity runs.
 # Only TF-IDF settings are varied: they are stable across scikit-learn versions.
@@ -52,8 +52,9 @@ def run_candidates(frame, specs=CANDIDATE_SPECS, seed: int = 42) -> list[dict]:
         predictions = model.predict(x_test)
         accuracy = float(accuracy_score(y_test, predictions))
         macro_f1 = float(f1_score(y_test, predictions, average="macro"))
-        placebo_f1 = placebo_macro_f1(lambda s=spec: build(s), x_train, y_train, x_test, y_test, seed=seed)
-        audit = review(accuracy, macro_f1, placebo_f1, y_test, samples=int(len(data)))
+        placebo = placebo_summary(lambda s=spec: build(s), x_train, y_train, x_test, y_test)
+        audit = review(accuracy, macro_f1, placebo["mean"], y_test, samples=int(len(data)))
+        audit["placebo"] = placebo
         runs.append({
             "spec": {"ngram_range": list(spec["ngram_range"]), "max_features": spec["max_features"]},
             "accuracy": accuracy,
