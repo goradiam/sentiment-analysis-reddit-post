@@ -272,5 +272,35 @@
     "2018-08": 6830573448,
     "2024-08": 6958437567,
     "2026-03": 6166615401
+  },
+  "skipped_lines": {
+    "2018-08": 0,
+    "2024-08": 0,
+    "2026-03": 0
+  },
+  "unmatched_titles": {
+    "2018-08": [
+      "CD-i",
+      "Cassette_tape",
+      "Health_technology",
+      "Hillhouse_Investment",
+      "Philips_(company)",
+      "Philips_Lighting",
+      "Philips_Norelco",
+      "Philips_Respironics",
+      "Signify_N.V.",
+      "Ventilator"
+    ],
+    "2024-08": [
+      "Philips_(company)",
+      "Philips_Lighting",
+      "Philips_Respironics"
+    ],
+    "2026-03": [
+      "ASML_Holding",
+      "Philips_(company)",
+      "Philips_Lighting",
+      "Respironics"
+    ]
   }
 }
