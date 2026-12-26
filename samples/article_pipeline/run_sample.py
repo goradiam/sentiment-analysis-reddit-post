@@ -64,7 +64,8 @@ def run_candidates(frame, specs=CANDIDATE_SPECS, seed: int = 42) -> list[dict]:
 
 
 def choose_best(runs: list[dict]) -> dict:
-    rank = {verdict: index for index, verdict in enumerate(reversed(VERDICTS))}
+    # VERDICTS runs from worst to best, so a higher index is a better verdict.
+    rank = {verdict: index for index, verdict in enumerate(VERDICTS)}
     return max(runs, key=lambda run: (rank[run["verdict"]], run["macro_f1"]))
 
 
