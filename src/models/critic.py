@@ -14,6 +14,7 @@ VERDICTS = ("not_satisfactory", "satisfactory_with_caveats", "fully_satisfactory
 MIN_SIGNAL_OVER_PLACEBO = 0.10
 MIN_TEST_ROWS_PER_CLASS = 3
 MIN_SAMPLES = 50
+PLACEBO_SEEDS = tuple(range(20))
 
 
 def placebo_macro_f1(build_model: Callable, x_train, y_train, x_test, y_test, seed: int = 42) -> float:
@@ -22,6 +23,17 @@ def placebo_macro_f1(build_model: Callable, x_train, y_train, x_test, y_test, se
     shuffled = rng.permutation(np.asarray(y_train))
     model = build_model().fit(x_train, shuffled)
     return float(f1_score(y_test, model.predict(x_test), average="macro", zero_division=0))
+
+
+def placebo_summary(build_model: Callable, x_train, y_train, x_test, y_test,
+                    seeds: tuple[int, ...] = PLACEBO_SEEDS) -> dict:
+    """Average the placebo over several shuffles.
+
+    A single shuffle is noisy on small test sets: one seed can move the placebo by 0.1 or more,
+    enough to flip the verdict. The mean and spread over seeds are reported so the noise is visible.
+    """
+    scores = [placebo_macro_f1(build_model, x_train, y_train, x_test, y_test, seed=seed) for seed in seeds]
+    return {"mean": float(np.mean(scores)), "sd": float(np.std(scores)), "seeds": len(scores)}
 
 
 def review(accuracy: float, macro_f1: float, placebo_f1: float, y_test, samples: int) -> dict:
