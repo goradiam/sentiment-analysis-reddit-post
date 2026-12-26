@@ -57,6 +57,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+      - /home/app/.streamlit
     cap_drop:
       - ALL
     security_opt:

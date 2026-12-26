@@ -9,6 +9,7 @@ from sklearn.model_selection import train_test_split
 from wordcloud import STOPWORDS, WordCloud
 
 from src.data.preprocessing import preprocess
+from src.data.prompt_guard import PromptRejected, validate_prompt
 from src.models.predict import load_model, predict
 from src.models.train import train_model
 from src.monitoring.drift import data_drift, model_drift
@@ -95,10 +96,15 @@ with tab_prediction:
     st.subheader("Try a new Reddit post")
     text = st.text_area("Post text", "The Philips airfryer is fantastic and easy to clean!", height=100)
     if st.button("Run sentiment prediction", type="primary"):
-        result = predict(text, model=model)
-        first, second = st.columns(2)
-        first.metric("Predicted sentiment", result["sentiment"].title())
-        second.metric("Confidence", f"{result['confidence']:.1%}")
+        try:
+            cleaned_text = validate_prompt(text)
+        except PromptRejected as error:
+            st.warning(f"This text was not analysed: {error}.")
+        else:
+            result = predict(cleaned_text, model=model)
+            first, second = st.columns(2)
+            first.metric("Predicted sentiment", result["sentiment"].title())
+            second.metric("Confidence", f"{result['confidence']:.1%}")
 
 with tab_model:
     st.subheader("Model evaluation")
