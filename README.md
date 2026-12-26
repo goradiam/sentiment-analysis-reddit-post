@@ -50,6 +50,7 @@ socialpulse-ai/
 │   │   └── text_features.py           # Text-shape features
 │   ├── models/
 │   │   ├── __init__.py
+│   │   ├── critic.py                  # Placebo check and model verdict
 │   │   ├── train.py                   # TF-IDF / logistic regression training
 │   │   └── predict.py                 # Reusable prediction function
 │   └── monitoring/
@@ -63,6 +64,7 @@ socialpulse-ai/
 │   └── .gitkeep                       # Generated model files are ignored
 ├── tests/
 │   ├── test_core.py                   # Preprocessing and model tests
+│   ├── test_critic.py                 # Placebo check and verdict tests
 │   └── test_prompt_guard.py           # Input screening tests
 ├── configs/
 │   ├── config.yaml
@@ -200,6 +202,8 @@ python -m src.data.ingestion --static --output data/raw/philips_social.csv
 python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
 pytest
 ```
+
+Training also writes `artifacts/audit.json`: the metrics, a placebo check (the same model trained on shuffled labels), and a verdict of `not_satisfactory`, `satisfactory_with_caveats`, or `fully_satisfactory`. Small datasets usually get a caveat because the test split has few rows per class.
 
 The Streamlit dashboard documents the EDA, model evaluation, drift, explainability, and NLP interpretation in one classroom-friendly interface.
 
