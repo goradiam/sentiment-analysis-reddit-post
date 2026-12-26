@@ -32,3 +32,5 @@ data/processed/*
 .DS_Store
 Thumbs.db
 .vscode/settings.json
+# Clickstream dumps are large and downloaded on demand
+data/clickstream/

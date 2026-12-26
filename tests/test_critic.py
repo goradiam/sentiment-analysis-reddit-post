@@ -53,3 +53,22 @@ def test_train_writes_audit_record(tmp_path):
     }
     assert record["metrics"]["samples"] == 10
     assert record["random_state"] == 42
+
+
+def test_placebo_summary_averages_over_seeds():
+    from src.models.critic import PLACEBO_SEEDS, placebo_summary
+
+    frame = static_frame()
+    x = frame["text"].astype(str)
+    y = frame["sentiment"]
+    summary = placebo_summary(build_model, x, y, x, y)
+    assert summary["seeds"] == len(PLACEBO_SEEDS)
+    assert summary["sd"] >= 0
+    assert summary["mean"] == placebo_summary(build_model, x, y, x, y)["mean"]
+
+
+def test_train_audit_records_placebo_spread(tmp_path):
+    train_model(demo_frame(), tmp_path / "model.joblib")
+    record = json.loads((tmp_path / "audit.json").read_text(encoding="utf-8"))
+    assert record["placebo"]["seeds"] == 20
+    assert record["placebo_macro_f1"] == record["placebo"]["mean"]

@@ -1,0 +1,276 @@
+{
+  "months": [
+    "2018-08",
+    "2024-08",
+    "2026-03"
+  ],
+  "pairs": {
+    "2018-08_vs_2024-08": {
+      "total_variation": 0.2184,
+      "jensen_shannon": 0.0955
+    },
+    "2018-08_vs_2026-03": {
+      "total_variation": 0.2781,
+      "jensen_shannon": 0.1221
+    },
+    "2024-08_vs_2026-03": {
+      "total_variation": 0.0911,
+      "jensen_shannon": 0.0078
+    }
+  },
+  "per_million_inbound": [
+    {
+      "keyword": "Philips",
+      "per_million_inbound": {
+        "2018-08": 15.87,
+        "2024-08": 6.83,
+        "2026-03": 5.98
+      }
+    },
+    {
+      "keyword": "Sleep apnea",
+      "per_million_inbound": {
+        "2018-08": 11.11,
+        "2024-08": 5.98,
+        "2026-03": 4.24
+      }
+    },
+    {
+      "keyword": "PSV Eindhoven",
+      "per_million_inbound": {
+        "2018-08": 11.15,
+        "2024-08": 8.76,
+        "2026-03": 5.46
+      }
+    },
+    {
+      "keyword": "ASML Holding",
+      "per_million_inbound": {
+        "2018-08": 1.96,
+        "2024-08": 6.87,
+        "2026-03": 6.8
+      }
+    },
+    {
+      "keyword": "Cassette tape",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 3.83,
+        "2026-03": 4.17
+      }
+    },
+    {
+      "keyword": "FDA",
+      "per_million_inbound": {
+        "2018-08": 6.3,
+        "2024-08": 3.8,
+        "2026-03": 3.15
+      }
+    },
+    {
+      "keyword": "Peter Navarro",
+      "per_million_inbound": {
+        "2018-08": 4.71,
+        "2024-08": 2.75,
+        "2026-03": 1.74
+      }
+    },
+    {
+      "keyword": "CPAP",
+      "per_million_inbound": {
+        "2018-08": 3.8,
+        "2024-08": 1.83,
+        "2026-03": 1.26
+      }
+    },
+    {
+      "keyword": "Compact disc",
+      "per_million_inbound": {
+        "2018-08": 7.02,
+        "2024-08": 5.08,
+        "2026-03": 4.92
+      }
+    },
+    {
+      "keyword": "Ventilator",
+      "per_million_inbound": {
+        "2018-08": 3.26,
+        "2024-08": 2.37,
+        "2026-03": 1.27
+      }
+    },
+    {
+      "keyword": "CD-i",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 1.45,
+        "2026-03": 1.46
+      }
+    },
+    {
+      "keyword": "Home appliance",
+      "per_million_inbound": {
+        "2018-08": 2.44,
+        "2024-08": 2.18,
+        "2026-03": 1.2
+      }
+    },
+    {
+      "keyword": "ProPublica",
+      "per_million_inbound": {
+        "2018-08": 1.95,
+        "2024-08": 1.52,
+        "2026-03": 1.05
+      }
+    },
+    {
+      "keyword": "Eindhoven",
+      "per_million_inbound": {
+        "2018-08": 2.94,
+        "2024-08": 2.38,
+        "2026-03": 2.2
+      }
+    },
+    {
+      "keyword": "NXP Semiconductors",
+      "per_million_inbound": {
+        "2018-08": 2.39,
+        "2024-08": 1.89,
+        "2026-03": 1.83
+      }
+    },
+    {
+      "keyword": "Signify N.V.",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 0.59,
+        "2026-03": 0.53
+      }
+    },
+    {
+      "keyword": "Hillhouse Investment",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 0.51,
+        "2026-03": 0.5
+      }
+    },
+    {
+      "keyword": "Exor (company)",
+      "per_million_inbound": {
+        "2018-08": 2.93,
+        "2024-08": 3.2,
+        "2026-03": 2.51
+      }
+    },
+    {
+      "keyword": "Health technology",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 0.65,
+        "2026-03": 0.33
+      }
+    },
+    {
+      "keyword": "Lumileds",
+      "per_million_inbound": {
+        "2018-08": 0.44,
+        "2024-08": 0.2,
+        "2026-03": 0.17
+      }
+    },
+    {
+      "keyword": "Grundig",
+      "per_million_inbound": {
+        "2018-08": 0.89,
+        "2024-08": 0.89,
+        "2026-03": 0.66
+      }
+    },
+    {
+      "keyword": "Philips Norelco",
+      "per_million_inbound": {
+        "2018-08": 0.0,
+        "2024-08": 0.32,
+        "2026-03": 0.21
+      }
+    },
+    {
+      "keyword": "Frans van Houten",
+      "per_million_inbound": {
+        "2018-08": 0.22,
+        "2024-08": 0.06,
+        "2026-03": 0.07
+      }
+    },
+    {
+      "keyword": "Anton Philips",
+      "per_million_inbound": {
+        "2018-08": 0.16,
+        "2024-08": 0.28,
+        "2026-03": 0.3
+      }
+    },
+    {
+      "keyword": "Respironics",
+      "per_million_inbound": {
+        "2018-08": 0.26,
+        "2024-08": 0.11,
+        "2026-03": 0.14
+      }
+    },
+    {
+      "keyword": "Feike Sijbesma",
+      "per_million_inbound": {
+        "2018-08": 0.03,
+        "2024-08": 0.16,
+        "2026-03": 0.12
+      }
+    },
+    {
+      "keyword": "Magnavox",
+      "per_million_inbound": {
+        "2018-08": 0.76,
+        "2024-08": 0.75,
+        "2026-03": 0.8
+      }
+    },
+    {
+      "keyword": "Philishave",
+      "per_million_inbound": {
+        "2018-08": 0.13,
+        "2024-08": 0.13,
+        "2026-03": 0.11
+      }
+    },
+    {
+      "keyword": "Frits Philips",
+      "per_million_inbound": {
+        "2018-08": 0.19,
+        "2024-08": 0.23,
+        "2026-03": 0.17
+      }
+    },
+    {
+      "keyword": "Gerard Philips",
+      "per_million_inbound": {
+        "2018-08": 0.43,
+        "2024-08": 0.42,
+        "2026-03": 0.44
+      }
+    },
+    {
+      "keyword": "Philips (family)",
+      "per_million_inbound": {
+        "2018-08": 0.1,
+        "2024-08": 0.11,
+        "2026-03": 0.11
+      }
+    }
+  ],
+  "total_clicks": {
+    "2018-08": 6830573448,
+    "2024-08": 6958437567,
+    "2026-03": 6166615401
+  }
+}
