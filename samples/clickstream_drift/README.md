@@ -18,3 +18,42 @@ python samples/clickstream_drift/build.py --dumps-dir data/clickstream
 ```
 
 Interpretation limits: clickstream shows where readers go, not what people think of the company, so these numbers are attention data, not sentiment. Only links with enough traffic are included.
+
+## Proposal: labelling clickstream data
+
+Status: not implemented. Clickstream has no labels today. This section records options for turning it into labelled examples.
+
+### Why the current data can't be labelled
+
+Each dump row is `(prev, curr, type, n)`: a referrer, a page, a link type and a count. The file has no user IDs, no timestamps within the month, no impressions, and no record of what a reader was shown and did not click. Without exposures, a "not clicked" label can't be defined. The only label available is an aggregate: how often a page was reached from another page.
+
+### Option A: use an event dataset with exposures (recommended)
+
+Use an event log that records impressions and outcomes, such as MIND (news) or Taobao UserBehavior (shopping). The click-label parser in `src/data/click_labels.py` already expands impressions into one labelled row per shown item.
+
+- Pros: real negatives, per-item labels, and existing tooling.
+- Cons: a different domain from Wikipedia traffic, and licence limits on redistribution (see the dataset pages before publishing outputs).
+
+### Option B: proxy label from referral type
+
+Label each (referrer, page) pair as positive when the referrer is a search engine or another Wikipedia page, and negative otherwise. Aggregate the counts to a per-page positive rate per month.
+
+- Pros: uses the dumps already in hand, and keeps the Philips keyword set.
+- Cons: a referral is not intent. The label measures how readers arrive, not what they want, and the dumps have no negatives for pages that get no traffic. Any model trained on it would learn referral patterns, not interest.
+
+### Option C: aggregate trend only (current behaviour)
+
+Keep the sample as a traffic-share and drift report, and do not train on it.
+
+- Pros: honest about what the data shows, and no label is invented.
+- Cons: no labelled examples for a classifier.
+
+### Decision needed
+
+Recommend Option A for any model work, and Option C for this sample. Option B needs a stated definition of positive before it is built, and a caveat in every output that uses it.
+
+### Checks before any labelled output is used
+
+- Confirm the licence for the source dataset, and whether labelled outputs can be shared.
+- Report how many rows were dropped and why (missing exposures, unknown news IDs, malformed tokens).
+- Keep the labelled set separate from the drift report, so an aggregate trend is never read as a label.
