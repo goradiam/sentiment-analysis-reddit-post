@@ -18,6 +18,8 @@ jobs:
       - run: mkdir -p reports artifacts data/raw
       - run: python -m src.data.ingestion --static --output data/raw/philips_social.csv
       - run: python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
+      - name: Critic verdict gate
+        run: python -m src.models.gate --audit artifacts/audit.json --minimum satisfactory_with_caveats
       - name: Verify package imports
         run: python -c "from src.data.preprocessing import clean_text; from src.models.predict import predict; print(clean_text('CI import check'))"
       - name: Pylint report
