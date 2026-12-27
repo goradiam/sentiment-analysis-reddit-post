@@ -6,6 +6,8 @@ source title, raw params and comment, so the caller can read the move target.
 
 Get the dump from https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-logging.xml.gz
 and pass its local path. Nothing is downloaded here.
+
+See docs/WIKIPEDIA_DATA.md, sections 5 and 6, for the dump and rename notes.
 """
 from __future__ import annotations
 import gzip
