@@ -221,7 +221,7 @@ def test_selection_prefers_the_active_non_redirect_page():
         page_row(11, "NXP_Semiconductors", "false", "2010-01-01 00:00:00.0"),
     ]
     titles = {"NXP": ("NXP Semiconductors", "NXP"), "NXP_Semiconductors": ("NXP Semiconductors", "NXP_Semiconductors")}
-    assert select_article_pages(monthly_candidates(lines, titles)) == {("NXP Semiconductors", "NXP_Semiconductors"): 11}
+    assert select_article_pages(monthly_candidates(lines, titles)) == {("NXP Semiconductors", "NXP_Semiconductors"): [11]}
 
 
 def test_count_selected_counts_only_the_chosen_page():
@@ -230,7 +230,7 @@ def test_count_selected_counts_only_the_chosen_page():
         row("revision", "create", 11, "NXP_Semiconductors", "NXP_Semiconductors"),
         row("revision", "create", 99, "NXP_Semiconductors", "NXP_Semiconductors"),
     ]
-    counts = count_selected(lines, {("NXP Semiconductors", "NXP_Semiconductors"): 11})
+    counts = count_selected(lines, {("NXP Semiconductors", "NXP_Semiconductors"): [11]})
     assert counts[("NXP Semiconductors", "revision", "create")] == 1
 
 
@@ -253,6 +253,6 @@ def test_each_title_of_a_keyword_keeps_its_own_article():
     titles = {"Ventilator": ("Ventilator", "Ventilator"),
               "Mechanical_ventilation": ("Ventilator", "Mechanical_ventilation")}
     selected = select_article_pages(monthly_candidates(lines, titles))
-    assert selected == {("Ventilator", "Ventilator"): 261803, ("Ventilator", "Mechanical_ventilation"): 279711}
+    assert selected == {("Ventilator", "Ventilator"): [261803], ("Ventilator", "Mechanical_ventilation"): [279711]}
     counts = count_selected(lines, selected)
     assert counts[("Ventilator", "revision", "create")] == 3
