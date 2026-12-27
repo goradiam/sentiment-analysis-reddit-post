@@ -112,7 +112,7 @@ Check each of these for every keyword and month before reporting counts. Items m
 - [x] **Move into a keyword title**, checked in August 2018 and August 2024. 2018: `Health_technology_in_the_United_States` moved to `Health_technology` (page 3255966), the page the Health technology count uses. 2024: none into or out of a keyword title. Counts are keyed by page ID, so revisions made under the old title are still counted. No code change; the match on the moved page is the same page ID.
 - [ ] **Delete and restore**, seen: `Health_technology` deleted and restored 2020-06-15. Keep the page ID and report the gap.
 - [ ] **Delete and recreate**, seen in the logs for several keywords. A new page ID takes over the title; report it as a new article.
-- [ ] **Redirect left behind**: clicks on the old title land on the target. Check the redirect flag, and count clicks under the target.
+- [ ] **Redirect left behind**: clicks on the old title land on the target. Limit: the dump flags redirects only at their current state (`page_is_redirect`), not per revision, so redirect revision creates cannot be separated from article creates from the dump alone. Redirect-creates are an upper bound on article creates until the revision text is parsed for redirect markup. The counts keep redirects as they are. Treat the redirect share as a robustness check, not a correction.
 - [ ] **Disambiguation page**, seen: `ASML` to `ASML_(disambiguation)`, 2026-03-28. Check whether the title now points to a disambiguation page.
 - [ ] **Split or merge**: the event type is `merge`. Not yet seen for our keywords; check each month.
 - [ ] **Title form**: case, punctuation, diacritics or suffix (for example `Compact_disc` and `Compact_Disc`). Record which form matched.
