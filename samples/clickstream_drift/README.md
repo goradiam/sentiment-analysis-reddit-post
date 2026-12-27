@@ -139,27 +139,45 @@ What the page-ID match changes:
 
 Not yet done: the page-ID match uses only the current article's ID. A page deleted and recreated in a later month would be missed in the earlier month, so the NXP and Health technology rows need the per-month ID check from the checklist.
 
-### Current results: article namespace only
+### Current results: article namespace, selected article pages
 
-These replace the earlier per-million table for the headline rates. Keyword counts and the denominator are both article namespace (namespace 0). The denominator is 3,162,796 revision creates in August 2018 and 3,668,054 in August 2024 (previously 4,601,984 and 5,465,097, which included talk, user and draft namespaces).
+These are the headline numbers, from the module's CLI (`python -m src.data.mediawiki_history`). Keyword counts and the denominator are both article namespace (namespace 0). The denominator is 3,162,796 revision creates in August 2018 and 3,668,054 in August 2024. Rates are per million article revision creates in the month.
+
+The selection rule, applied per title and per month:
+- The active page for each title is the non-redirect page with the most revision creates that month. Ties go to the most recently created page.
+- Other pages with the same title count when they were created in the same month, or have no creation date (a recreated article).
+- Pages flagged as deleted in the dump are skipped.
+- A keyword row with several titles sums the counts of its titles (for example Ventilator: `Ventilator` and `Mechanical_ventilation`).
 
 | Keyword | Aug 2018 count | per M | Aug 2024 count | per M |
 |---|---:|---:|---:|---:|
 | PSV Eindhoven | 34 | 10.7 | 17 | 4.6 |
-| CD-i | 23 | 7.3 | 0 | 0.0 |
 | ProPublica | 25 | 7.9 | 6 | 1.6 |
+| CD-i | 23 | 7.3 | 0 | 0.0 |
 | Compact disc | 20 | 6.3 | 20 | 5.5 |
 | Health technology | 15 | 4.7 | 0 | 0.0 |
 | Sleep apnea | 9 | 2.8 | 2 | 0.5 |
 | Eindhoven | 7 | 2.2 | 3 | 0.8 |
-| Grundig | 5 | 1.6 | 13 | 3.5 |
 | Cassette tape | 5 | 1.6 | 6 | 1.6 |
-| NXP Semiconductors | 0 | 0.0 | 13 | 3.5 |
+| Grundig | 5 | 1.6 | 13 | 3.5 |
 | Philips | 4 | 1.3 | 6 | 1.6 |
-| ASML Holding | 1 | 0.3 | 4 | 1.1 |
+| Gerard Philips | 3 | 0.9 | 0 | 0.0 |
+| Exor (company) | 3 | 0.9 | 2 | 0.5 |
+| Peter Navarro | 2 | 0.6 | 3 | 0.8 |
 | Respironics | 2 | 0.6 | 0 | 0.0 |
+| FDA | 1 | 0.3 | 2 | 0.5 |
+| Ventilator | 1 | 0.3 | 2 | 0.5 |
+| ASML Holding | 1 | 0.3 | 4 | 1.1 |
+| Frits Philips | 1 | 0.3 | 0 | 0.0 |
+| CPAP | 1 | 0.3 | 0 | 0.0 |
+| NXP Semiconductors | 0 | 0.0 | 13 | 3.5 |
+| Magnavox | 0 | 0.0 | 1 | 0.3 |
+| Home appliance | 0 | 0.0 | 2 | 0.5 |
 
-What changed:
-- The page-ID counts are unchanged, because talk pages have their own page IDs. The title-match counts fall where a talk page carried the title (for example Philips, 5 to 4 in 2018).
-- The rates rise, because the denominator is smaller.
+What changed from the earlier tables:
+- **Philips** agrees with the Wikipedia API in both months (4 and 6 revisions).
+- **NXP Semiconductors** is 0 in 2018 and 13 in 2024. The 5 title matches in 2018 were on talk, template and archive pages, not article edits, so they are not counted.
+- **Health technology** is 15 in 2018, including a page created and deleted on 2018-08-25. The deleted page is skipped, so the count is 15, not 16.
+- **Respironics** is 2 in 2018. Its `Philips_Respironics` page (created and deleted in August 2018) is also skipped.
+- **Cassette tape** is 5 in 2018 and 6 in 2024. Its April 2020 recreated pages are the case that the rule was built for; that month is a test only and is not reported here.
 - Discussion activity (all namespaces) is kept in the module output as `discussion_*` fields, for the talk-page and controversy analysis.
