@@ -358,3 +358,15 @@ def test_cli_without_resolve_still_counts(tmp_path):
     out = tmp_path / "out.json"
     assert mh.cli(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out), "--month", "2018-08"]) == 0
     assert json.loads(out.read_text(encoding="utf-8"))["revision_create_denominator"] == 1
+
+
+def test_resolve_writes_both_key_spellings(tmp_path, monkeypatch):
+    import json
+    import src.data.mediawiki_history as mh
+
+    monkeypatch.setattr(mh, "resolve_page_ids", lambda keywords: {"Health technology": 3255966})
+    out = tmp_path / "ids.json"
+    assert mh.resolve_main(["--terms", str(TERMS), "--out", str(out)]) == 0
+    written = json.loads(out.read_text(encoding="utf-8"))
+    assert written["Health technology"] == 3255966
+    assert written["Health_technology"] == 3255966

@@ -265,7 +265,11 @@ def resolve_main(argv: list[str] | None = None) -> int:
         if len(row) >= 2 and row[1]:
             keywords[row[0]] = row[1].split("|")[0]
     resolved = resolve_page_ids(keywords)
-    Path(args.out).write_text(json.dumps(resolved, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Write both spellings of each keyword (spaces and underscores), so either form can be looked up.
+    both = dict(resolved)
+    for keyword, page_id in resolved.items():
+        both.setdefault(keyword.replace(" ", "_"), page_id)
+    Path(args.out).write_text(json.dumps(both, indent=1, ensure_ascii=False), encoding="utf-8")
     missing = sorted(set(keywords) - set(resolved))
     print(f"resolved {len(resolved)} of {len(keywords)}; unresolved: {missing}")
     return 0
