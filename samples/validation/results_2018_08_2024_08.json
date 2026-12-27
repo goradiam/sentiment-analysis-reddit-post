@@ -1,0 +1,1246 @@
+{
+ "seed": 42,
+ "months": {
+  "2018-08": {
+   "denominator": 3162796,
+   "all_denominator": 4601984
+  },
+  "2024-08": {
+   "denominator": 3668054,
+   "all_denominator": 5465097
+  }
+ },
+ "grid": {
+  "skip_deleted=True,same_month=True,exempt=True": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 16,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 5.058815048457125,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.476761327288404,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=True,same_month=True,exempt=False": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 15,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 2,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 4.742639107928555,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.6323518810571406,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.259463744332879,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.4345951659110505,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=True,same_month=False,exempt=True": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 15,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 4.742639107928555,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.259463744332879,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=True,same_month=False,exempt=False": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 15,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 2,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 4.742639107928555,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.6323518810571406,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.259463744332879,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.4345951659110505,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=False,same_month=True,exempt=True": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 16,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 5.058815048457125,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.476761327288404,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=False,same_month=True,exempt=False": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 16,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 5.058815048457125,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.476761327288404,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=False,same_month=False,exempt=True": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 15,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 4.742639107928555,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.259463744332879,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  },
+  "skip_deleted=False,same_month=False,exempt=False": {
+   "2018-08": {
+    "counts": {
+     "ASML Holding": 1,
+     "CD-i": 23,
+     "CPAP": 1,
+     "Cassette tape": 5,
+     "Compact disc": 20,
+     "Eindhoven": 7,
+     "Exor (company)": 3,
+     "FDA": 1,
+     "Frits Philips": 1,
+     "Gerard Philips": 3,
+     "Grundig": 5,
+     "Health technology": 15,
+     "PSV Eindhoven": 34,
+     "Peter Navarro": 2,
+     "Philips": 4,
+     "ProPublica": 25,
+     "Respironics": 3,
+     "Sleep apnea": 9,
+     "Ventilator": 1
+    },
+    "per_million_article": {
+     "ASML Holding": 0.3161759405285703,
+     "CD-i": 7.272046632157116,
+     "CPAP": 0.3161759405285703,
+     "Cassette tape": 1.5808797026428514,
+     "Compact disc": 6.3235188105714055,
+     "Eindhoven": 2.213231583699992,
+     "Exor (company)": 0.9485278215857109,
+     "FDA": 0.3161759405285703,
+     "Frits Philips": 0.3161759405285703,
+     "Gerard Philips": 0.9485278215857109,
+     "Grundig": 1.5808797026428514,
+     "Health technology": 4.742639107928555,
+     "PSV Eindhoven": 10.74998197797139,
+     "Peter Navarro": 0.6323518810571406,
+     "Philips": 1.2647037621142811,
+     "ProPublica": 7.904398513214257,
+     "Respironics": 0.9485278215857109,
+     "Sleep apnea": 2.8455834647571328,
+     "Ventilator": 0.3161759405285703
+    },
+    "per_million_all": {
+     "ASML Holding": 0.21729758295552526,
+     "CD-i": 4.997844407977081,
+     "CPAP": 0.21729758295552526,
+     "Cassette tape": 1.0864879147776263,
+     "Compact disc": 4.345951659110505,
+     "Eindhoven": 1.5210830806886768,
+     "Exor (company)": 0.6518927488665758,
+     "FDA": 0.21729758295552526,
+     "Frits Philips": 0.21729758295552526,
+     "Gerard Philips": 0.6518927488665758,
+     "Grundig": 1.0864879147776263,
+     "Health technology": 3.259463744332879,
+     "PSV Eindhoven": 7.388117820487859,
+     "Peter Navarro": 0.4345951659110505,
+     "Philips": 0.869190331822101,
+     "ProPublica": 5.432439573888132,
+     "Respironics": 0.6518927488665758,
+     "Sleep apnea": 1.9556782465997273,
+     "Ventilator": 0.21729758295552526
+    }
+   },
+   "2024-08": {
+    "counts": {
+     "ASML Holding": 4,
+     "Cassette tape": 6,
+     "Compact disc": 20,
+     "Eindhoven": 3,
+     "Exor (company)": 2,
+     "FDA": 2,
+     "Grundig": 13,
+     "Home appliance": 2,
+     "Magnavox": 1,
+     "NXP Semiconductors": 13,
+     "PSV Eindhoven": 17,
+     "Peter Navarro": 3,
+     "Philips": 6,
+     "ProPublica": 6,
+     "Sleep apnea": 2,
+     "Ventilator": 2
+    },
+    "per_million_article": {
+     "ASML Holding": 1.090496486692944,
+     "Cassette tape": 1.635744730039416,
+     "Compact disc": 5.45248243346472,
+     "Eindhoven": 0.817872365019708,
+     "Exor (company)": 0.545248243346472,
+     "FDA": 0.545248243346472,
+     "Grundig": 3.544113581752068,
+     "Home appliance": 0.545248243346472,
+     "Magnavox": 0.272624121673236,
+     "NXP Semiconductors": 3.544113581752068,
+     "PSV Eindhoven": 4.634610068445012,
+     "Peter Navarro": 0.817872365019708,
+     "Philips": 1.635744730039416,
+     "ProPublica": 1.635744730039416,
+     "Sleep apnea": 0.545248243346472,
+     "Ventilator": 0.545248243346472
+    },
+    "per_million_all": {
+     "ASML Holding": 0.7319174755727117,
+     "Cassette tape": 1.0978762133590676,
+     "Compact disc": 3.6595873778635584,
+     "Eindhoven": 0.5489381066795338,
+     "Exor (company)": 0.36595873778635585,
+     "FDA": 0.36595873778635585,
+     "Grundig": 2.378731795611313,
+     "Home appliance": 0.36595873778635585,
+     "Magnavox": 0.18297936889317792,
+     "NXP Semiconductors": 2.378731795611313,
+     "PSV Eindhoven": 3.1106492711840246,
+     "Peter Navarro": 0.5489381066795338,
+     "Philips": 1.0978762133590676,
+     "ProPublica": 1.0978762133590676,
+     "Sleep apnea": 0.36595873778635585,
+     "Ventilator": 0.36595873778635585
+    }
+   }
+  }
+ },
+ "basket": {
+  "titles": [
+   "24_Oras",
+   "All_India_Anna_Dravida_Munnetra_Kazhagam",
+   "Amanda_Anisimova",
+   "Andreas_Weimann",
+   "Andy_Murray",
+   "Cannabidiol",
+   "Cars_(franchise)",
+   "Chile_national_football_team",
+   "Cricket_World_Cup",
+   "Dustin_Martin",
+   "Eye_color",
+   "FC_Dynamo_Kyiv",
+   "Hashtag_United_F.C.",
+   "India_A_cricket_team",
+   "Indonesia_national_football_team",
+   "Indus_Valley_Civilisation",
+   "Iran",
+   "James_Longstreet",
+   "Joint_Entrance_Examination_–_Main",
+   "Like_a_Prayer_(song)",
+   "List_of_All-Ireland_Senior_Football_Championship_finals",
+   "List_of_professional_sports_families",
+   "PAOK_FC_in_European_football",
+   "Pacific_War",
+   "Pafos_FC",
+   "Raksha_Bandhan",
+   "Stade_Rennais_F.C.",
+   "Travis_Scott_discography",
+   "Vice_President_of_the_United_States",
+   "Zurich_Airport"
+  ],
+  "rates": {
+   "2018-08": {
+    "24_Oras": 13.595565442728523,
+    "All_India_Anna_Dravida_Munnetra_Kazhagam": 26.874954944928476,
+    "Amanda_Anisimova": 8.852926334799967,
+    "Andreas_Weimann": 10.43380603744282,
+    "Andy_Murray": 11.382333859028531,
+    "Cannabidiol": 10.43380603744282,
+    "Cars_(franchise)": 7.272046632157116,
+    "Chile_national_football_team": 7.272046632157116,
+    "Cricket_World_Cup": 6.3235188105714055,
+    "Dustin_Martin": 14.544093264314233,
+    "Eye_color": 8.536750394271397,
+    "FC_Dynamo_Kyiv": 7.588222572685687,
+    "Hashtag_United_F.C.": 54.69843771144266,
+    "India_A_cricket_team": 13.911741383257093,
+    "Indonesia_national_football_team": 9.80145415638568,
+    "Indus_Valley_Civilisation": 18.02202861012851,
+    "Iran": 6.3235188105714055,
+    "James_Longstreet": 26.558779004399906,
+    "Joint_Entrance_Examination_–_Main": 10.74998197797139,
+    "Like_a_Prayer_(song)": 6.3235188105714055,
+    "List_of_All-Ireland_Senior_Football_Championship_finals": 7.272046632157116,
+    "List_of_professional_sports_families": 20.2352601938285,
+    "PAOK_FC_in_European_football": 28.455834647571326,
+    "Pacific_War": 6.3235188105714055,
+    "Pafos_FC": 9.48527821585711,
+    "Raksha_Bandhan": 36.36023316078558,
+    "Stade_Rennais_F.C.": 8.852926334799967,
+    "Travis_Scott_discography": 24.029371480171342,
+    "Vice_President_of_the_United_States": 27.823482766514186,
+    "Zurich_Airport": 8.220574453742827
+   },
+   "2024-08": {
+    "24_Oras": 9.814468380236496,
+    "All_India_Anna_Dravida_Munnetra_Kazhagam": 6.8156030418309,
+    "Amanda_Anisimova": 11.722837231949148,
+    "Andreas_Weimann": 5.725106555137956,
+    "Andy_Murray": 26.989788045650364,
+    "Cannabidiol": 6.270354798484428,
+    "Cars_(franchise)": 7.360851285177372,
+    "Chile_national_football_team": 6.270354798484428,
+    "Cricket_World_Cup": 5.997730676811192,
+    "Dustin_Martin": 8.996596015216788,
+    "Eye_color": 5.997730676811192,
+    "FC_Dynamo_Kyiv": 11.450213110275913,
+    "Hashtag_United_F.C.": 5.725106555137956,
+    "India_A_cricket_team": 5.997730676811192,
+    "Indonesia_national_football_team": 52.88907960460779,
+    "Indus_Valley_Civilisation": 6.8156030418309,
+    "Iran": 7.906099528523844,
+    "James_Longstreet": 15.539574935374452,
+    "Joint_Entrance_Examination_–_Main": 9.269220136890024,
+    "Like_a_Prayer_(song)": 12.540709596968856,
+    "List_of_All-Ireland_Senior_Football_Championship_finals": 7.360851285177372,
+    "List_of_professional_sports_families": 7.088227163504136,
+    "PAOK_FC_in_European_football": 9.269220136890024,
+    "Pacific_War": 8.996596015216788,
+    "Pafos_FC": 6.8156030418309,
+    "Raksha_Bandhan": 10.632340745256204,
+    "Stade_Rennais_F.C.": 9.54184425856326,
+    "Travis_Scott_discography": 14.176454327008273,
+    "Vice_President_of_the_United_States": 16.630071422067395,
+    "Zurich_Airport": 8.17872365019708
+   }
+  }
+ },
+ "audit": {
+  "2018-08": [
+   {
+    "keyword": "ASML Holding",
+    "title": "ASML_Holding",
+    "page_ids": [
+     2875651
+    ]
+   },
+   {
+    "keyword": "FDA",
+    "title": "Food_and_Drug_Administration",
+    "page_ids": [
+     11632
+    ]
+   },
+   {
+    "keyword": "CPAP",
+    "title": "Continuous_positive_airway_pressure",
+    "page_ids": [
+     7727600
+    ]
+   },
+   {
+    "keyword": "Exor (company)",
+    "title": "Exor_(company)",
+    "page_ids": [
+     24535812
+    ]
+   },
+   {
+    "keyword": "Respironics",
+    "title": "Philips_Respironics",
+    "page_ids": [
+     58070624
+    ]
+   },
+   {
+    "keyword": "Grundig",
+    "title": "Grundig",
+    "page_ids": [
+     1922136
+    ]
+   },
+   {
+    "keyword": "Eindhoven",
+    "title": "Eindhoven",
+    "page_ids": [
+     9420
+    ]
+   },
+   {
+    "keyword": "Health technology",
+    "title": "Health_technology",
+    "page_ids": [
+     3255966,
+     58267156
+    ]
+   },
+   {
+    "keyword": "CD-i",
+    "title": "CD-i",
+    "page_ids": [
+     24883
+    ]
+   },
+   {
+    "keyword": "PSV Eindhoven",
+    "title": "PSV_Eindhoven",
+    "page_ids": [
+     79820
+    ]
+   }
+  ],
+  "2024-08": [
+   {
+    "keyword": "Magnavox",
+    "title": "Magnavox",
+    "page_ids": [
+     39448
+    ]
+   },
+   {
+    "keyword": "Ventilator",
+    "title": "Mechanical_ventilation",
+    "page_ids": [
+     279711
+    ]
+   },
+   {
+    "keyword": "Exor (company)",
+    "title": "Exor_(company)",
+    "page_ids": [
+     24535812
+    ]
+   },
+   {
+    "keyword": "Home appliance",
+    "title": "Home_appliance",
+    "page_ids": [
+     185982
+    ]
+   },
+   {
+    "keyword": "Peter Navarro",
+    "title": "Peter_Navarro",
+    "page_ids": [
+     9736746
+    ]
+   },
+   {
+    "keyword": "ASML Holding",
+    "title": "ASML_Holding",
+    "page_ids": [
+     2875651
+    ]
+   },
+   {
+    "keyword": "Philips",
+    "title": "Philips",
+    "page_ids": [
+     23550
+    ]
+   },
+   {
+    "keyword": "ProPublica",
+    "title": "ProPublica",
+    "page_ids": [
+     13743889
+    ]
+   },
+   {
+    "keyword": "Grundig",
+    "title": "Grundig",
+    "page_ids": [
+     1922136
+    ]
+   },
+   {
+    "keyword": "Compact disc",
+    "title": "Compact_disc",
+    "page_ids": [
+     6429
+    ]
+   }
+  ]
+ }
+}

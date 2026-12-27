@@ -370,3 +370,28 @@ def test_resolve_writes_both_key_spellings(tmp_path, monkeypatch):
     written = json.loads(out.read_text(encoding="utf-8"))
     assert written["Health technology"] == 3255966
     assert written["Health_technology"] == 3255966
+
+
+def test_selection_switches_change_only_their_rule():
+    from src.data.mediawiki_history import monthly_candidates, select_article_pages
+
+    def padded(line, deleted=False, created="2018-08-04 20:07:28.0"):
+        fields = line.rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = "false"
+        fields[36] = "true" if deleted else "false"
+        fields[37] = created
+        return "\t".join(fields) + "\n"
+
+    lines = [
+        padded(row("revision", "create", 1, "Philips", "Philips"), deleted=True),
+        padded(row("revision", "create", 2, "Philips", "Philips"), created="2018-08-02 00:00:00.0"),
+        padded(row("revision", "create", 3, "Philips", "Philips"), created="2010-01-01 00:00:00.0"),
+    ]
+    titles = {"Philips": ("Philips", "Philips")}
+    candidates = monthly_candidates(lines, titles)
+    key = ("Philips", "Philips")
+    # Page 1 is deleted, page 2 is this month's article, page 3 is an older page with the title.
+    assert select_article_pages(candidates, "2018-08")[key] == [2]
+    assert select_article_pages(candidates, "2018-08", skip_deleted=False)[key] == [1, 2]
+    assert select_article_pages(candidates, "2018-08", same_month_recreations=False)[key] == [2]
