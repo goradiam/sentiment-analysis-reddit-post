@@ -153,3 +153,21 @@ def test_resolve_page_ids_batches_titles():
     keywords = {f"k{i}": f"T{i}" for i in range(120)}
     resolve_page_ids(keywords, fetch=fake_fetch, batch=50)
     assert [len(c) for c in calls] == [50, 50, 20]
+
+
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "mediawiki_history_2018_08_sample.tsv"
+
+
+def test_real_dump_rows_fixture_counts():
+    """Counts on real August 2018 rows (user and comment fields blanked)."""
+    from src.data.mediawiki_history import count_keywords, keyword_variants, revision_creates
+
+    variants = keyword_variants(TERMS)
+    page_ids = {23550: "Philips", 147968: "Respironics"}
+    with FIXTURE.open(encoding="utf-8") as fh:
+        by_title, by_page_id = count_keywords(fh, variants, page_ids)
+    assert by_title[("Philips", "revision", "create")] == 5
+    assert by_page_id[("Philips", "revision", "create")] == 4
+    assert by_page_id[("Respironics", "revision", "create")] == 2
+    with FIXTURE.open(encoding="utf-8") as fh:
+        assert revision_creates(fh) == 26
