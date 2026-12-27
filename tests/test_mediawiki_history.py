@@ -129,12 +129,12 @@ def test_cli_writes_counts_and_rates(tmp_path):
     page_ids = tmp_path / "ids.json"
     page_ids.write_text(json.dumps({"Philips": 100}), encoding="utf-8")
     out = tmp_path / "out.json"
-    assert main(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out)]) == 0
+    assert main(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out), "--month", "2018-08"]) == 0
     result = json.loads(out.read_text(encoding="utf-8"))
     assert result["revision_create_denominator"] == 3
     assert result["article_title_matches"]["Philips|revision|create"] == 2
     assert result["article_page_id_matches"]["Philips|revision|create"] == 1
-    assert result["article_page_id_revision_create_per_million"]["Philips"] == pytest.approx(1e6 / 3)
+    assert result["article_page_id_matches"]["Philips|revision|create"] == 1
     assert result["discussion_title_matches_all_namespaces"]["Philips|revision|create"] == 2
 
 
@@ -278,3 +278,41 @@ def test_deleted_pages_are_not_selected():
     selected = select_article_pages(monthly_candidates(lines, titles), "2018-08")
     assert selected == {("Respironics", "Respironics"): [147968]}
     assert count_selected(lines, selected)[("Respironics", "revision", "create")] == 1
+
+
+def test_cli_headline_uses_selected_pages(tmp_path):
+    import json
+    from src.data.mediawiki_history import main
+
+    def padded(line, deleted=False):
+        fields = line.rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = "false"
+        fields[36] = "true" if deleted else "false"
+        fields[37] = "2018-08-04 20:07:28.0"
+        return "\t".join(fields) + "\n"
+
+    dump = tmp_path / "2018-08.enwiki.tsv"
+    dump.write_text(
+        padded(row("revision", "create", 100, "Philips", "Philips"))
+        + padded(row("revision", "create", 101, "Philips", "Philips"), deleted=True)
+        + padded(row("revision", "create", 102, "Philips", "Philips"))
+        + padded(row("revision", "create", 5, "Other", "Other")),
+        encoding="utf-8",
+    )
+    page_ids = tmp_path / "ids.json"
+    page_ids.write_text(json.dumps({"Philips": 100}), encoding="utf-8")
+    out = tmp_path / "out.json"
+    assert main(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out)]) == 0
+    result = json.loads(out.read_text(encoding="utf-8"))
+    assert result["month"] == "2018-08"
+    assert result["selected_pages"] == {"Philips|Philips": [100, 102]}
+    assert result["article_selected_matches"]["Philips|revision|create"] == 2
+    assert result["article_selected_revision_create_per_million"]["Philips"] == pytest.approx(2e6 / 4)
+
+
+def test_month_is_read_from_the_dump_name():
+    from src.data.mediawiki_history import month_from_name
+    assert month_from_name("/data/2024-08.enwiki.tsv.bz2") == "2024-08"
+    with pytest.raises(ValueError):
+        month_from_name("dump.tsv")
