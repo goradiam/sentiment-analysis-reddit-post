@@ -77,7 +77,7 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 Status: exploratory. Scripts are in a scratch folder and are not in the repo yet; they need tests first.
 
 Steps:
-1. Download one monthly enwiki file from the MediaWiki history dump (`2026-11.enwiki.YYYY-MM.tsv.bz2`). Each file is 0.5 to 0.5 GB compressed. The file has no header row; columns are positional.
+1. Download one monthly enwiki file from the MediaWiki history dump (`2026-11.enwiki.YYYY-MM.tsv.bz2`). Each monthly file is about 0.5 GB compressed (the 2018-08 and 2024-08 files are 479 MB and 565 MB). The file has no header row; columns are positional.
 2. Stream the file. For each row, keep it when the entity is `revision` or `page` and the historical or current page title equals a keyword title (spaces or underscores).
 3. Count events per title, entity and event type.
 4. Count all `revision|create` events in the month to get the denominator. August 2018: 4,601,984. August 2024: 5,465,097.
