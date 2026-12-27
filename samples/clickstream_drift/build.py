@@ -21,7 +21,8 @@ from src.monitoring.clickstream_drift import (  # noqa: E402
     drift_report, load_terms, read_month, title_map,
 )
 
-DEFAULT_MONTHS = ["2018-08", "2024-08", "2026-03"]
+# Sampling months only. 2026-03 is the held-out blind month and is not used here.
+DEFAULT_MONTHS = ["2018-08", "2024-08"]
 
 
 def write_keyword_table(path: Path, terms, months: list[str], data) -> None:

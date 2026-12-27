@@ -33,7 +33,7 @@ https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/{ac
 ```
 
 - **Granularity:** `daily` takes `YYYYMMDD` dates. `monthly` takes `YYYYMMDDHH` timestamps, and the start and end must be formatted this way too. Passing `YYYYMM` returns 400.
-- **Monthly end date (pitfall):** the `end` value is inclusive and must be the last day of the month, not its first. For March 2026, use `monthly/2026030100/2026033100`. Using `2026030100` as the end returns only 1 March, so the monthly figure is one day's views. In this project this made March 2026 look like a drop of about 98% for Signify_N.V. and about 97% for ASML_Holding. Both were artifacts. To catch this, compare the monthly total with the sum of `daily` views for the same month.
+- **Monthly end date (pitfall):** the `end` value is inclusive and must be the last day of the month, not its first. For August 2024, use `monthly/2024080100/2024083100`. Using `2024080100` as the end returns only 1 August, so the monthly figure is one day's views. This is a method check only. To catch this, compare the monthly total with the sum of `daily` views for the same month.
 - **Access:** `all-access` for all platforms. Use the same value for every title you compare.
 - **Agent:** `all-agents` includes bots and automated traffic. `user` excludes them. The two differ a lot: for Philips in August 2018, `all-agents` gave 118,269 and a `user` call gave 109,737. Pick one per analysis and say which.
 - **Article names:** use underscores. Titles with parentheses, such as `Philips_(family)`, must be percent-encoded.
@@ -66,7 +66,7 @@ Files in `https://dumps.wikimedia.org/enwiki/latest/`:
 
 Titles change. Before you read a zero as a real drop, check whether the title moved:
 
-- **Example:** `ASML_Holding` had about 52,800 views in August 2024 and about 1,600 in March 2026. The clickstream report already counts the article as `ASML` in 2026. The drop is most likely a rename, not a decline. Not yet confirmed.
+- **Rename check:** a drop in views for a renamed article is most likely a rename, not a decline. Check the title history in the logging dump before reading it as a change. Not yet confirmed for any keyword in the sampling months.
 - **Method:** use the redirect dump for the current target, and the logging dump for history. Record each mapping with its period.
 - **Rule:** do not change `samples/clickstream_drift/terms.tsv` until the mapping for each period is checked.
 
@@ -90,7 +90,7 @@ The `samples/clickstream_drift/` folder is the sample CLI around the clickstream
 
 ### Worked example: Philips_Respironics
 
-The pageview series for `Philips_Respironics` jumped from about 40 a month to about 1,000 in May 2025. The logging dump explains it. On 8 May 2025 the article was moved from `Respironics` to `Philips Respironics`, and the old redirect at the new title was deleted. Before the move, the article's views were recorded under `Respironics`. Combining the two titles gives a series that stays between about 1,300 and 1,500 a month from 2024 to 2026. Check titles for moves like this before reading a change as readership.
+Moves can split one article's views across two titles. The logging dump records such moves. For example, an article moved from `Respironics` to `Philips_Respironics` (8 May 2025) has its earlier views under the old title. Combine the titles before reading a change as readership.
 
 ## 8. Licence
 

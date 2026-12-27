@@ -10,15 +10,16 @@ Files (under samples/clickstream_drift/):
 - terms_by_period.tsv: keyword, period, pipe-separated titles, evidence as date:source->target
   joined by semicolons.
 
-Periods are referenced at mid-month. A month with a move late in it (for example ASML on
-2026-03-28) is flagged in the override's evidence, because the month mixes two titles.
+Periods are referenced at mid-month. A month with a move late in it is flagged in the
+override's evidence, because the month mixes two titles.
 """
 from __future__ import annotations
 import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-PERIODS = ("2018-08", "2024-08", "2026-03")
+# Sampling months only. The held-out month is not a period here.
+PERIODS = ("2018-08", "2024-08")
 
 
 @dataclass(frozen=True)

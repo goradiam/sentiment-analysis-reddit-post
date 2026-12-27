@@ -12,18 +12,18 @@ UA = "test-client/1.0 (contact: example)"
 
 
 def test_month_bounds_end_is_last_day_of_last_month():
-    assert month_bounds("2018-08", "2026-03") == ("2018080100", "2026033100")
+    assert month_bounds("2018-08", "2024-08") == ("2018080100", "2024083100")
     assert month_bounds("2024-02", "2024-02") == ("2024020100", "2024022900")
 
 
 def test_build_url_rejects_first_day_end():
     with pytest.raises(ValueError, match="first day"):
-        build_url("Philips", "2026030100", "2026030100")
+        build_url("Philips", "2024080100", "2024080100")
 
 
 def test_build_url_encodes_titles_and_keeps_underscores():
-    url = build_url("Philips (family)", "2026030100", "2026033100")
-    assert url.endswith("/Philips_%28family%29/monthly/2026030100/2026033100")
+    url = build_url("Philips (family)", "2024080100", "2024083100")
+    assert url.endswith("/Philips_%28family%29/monthly/2024080100/2024083100")
 
 
 class FakeResponse(io.BytesIO):
@@ -45,11 +45,11 @@ def test_fetch_monthly_parses_months_in_order():
     def opener(request, timeout):
         seen["url"] = request.full_url
         seen["ua"] = request.get_header("User-agent")
-        return FakeResponse(payload(("201808", 118269), ("202603", 50265)))
+        return FakeResponse(payload(("201808", 118269), ("202408", 50265)))
 
-    result = fetch_monthly("Philips", "2018-08", "2026-03", UA, opener=opener)
-    assert result == {"2018-08": 118269, "2026-03": 50265}
-    assert seen["url"].endswith("/Philips/monthly/2018080100/2026033100")
+    result = fetch_monthly("Philips", "2018-08", "2024-08", UA, opener=opener)
+    assert result == {"2018-08": 118269, "2024-08": 50265}
+    assert seen["url"].endswith("/Philips/monthly/2018080100/2024083100")
     assert seen["ua"] == UA
 
 
