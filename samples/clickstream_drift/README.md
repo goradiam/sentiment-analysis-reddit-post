@@ -54,6 +54,8 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 
 ### Decision
 
+> Note: the click-label module (`src/data/click_labels.py`) that supported the Option A labelling step was removed from the repo. Its sample record is in `samples/click_labels/`. Restore it from git history if Option A work resumes.
+
 - **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
 - **Model work: Option A, MIND, only within its licence.** The Microsoft Research License Terms (MSR License_Data.pdf, in the MIND repository) allow:
   - use and modification for "non-commercial, non-revenue generating, research purposes" (section 1a), and analysis and testing (1b);
