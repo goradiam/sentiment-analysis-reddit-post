@@ -313,7 +313,9 @@ def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
     return counts
 
 
-def select_article_pages(candidates: Counter, month: str | None = None) -> dict[tuple[str, str], list[int]]:
+def select_article_pages(candidates: Counter, month: str | None = None, *, skip_deleted: bool = True,
+                         same_month_recreations: bool = True,
+                         exempt_pages: dict | None = None) -> dict[tuple[str, str], list[int]]:
     """For each (keyword, title), the pages that make up its article this month.
 
     Redirects and pages flagged as deleted in the dump are skipped entirely.
@@ -325,11 +327,12 @@ def select_article_pages(candidates: Counter, month: str | None = None) -> dict[
     the active page's creation month is used.
     """
     meta = candidates.meta  # type: ignore[attr-defined]
+    exempt = DELETED_EXEMPT_PAGES if exempt_pages is None else exempt_pages
     best: dict[tuple[str, str], tuple[int, str, int]] = {}
     pages: dict[tuple[str, str], list[tuple[str, int]]] = {}
     for (keyword, title, page_id), n in candidates.items():
         is_redirect, created, is_deleted = meta[(keyword, title, page_id)]
-        if is_redirect or (is_deleted and page_id not in DELETED_EXEMPT_PAGES):
+        if is_redirect or (skip_deleted and is_deleted and page_id not in exempt):
             continue
         pages.setdefault((keyword, title), []).append((created, page_id))
         rank = (n, created, page_id)
@@ -341,6 +344,8 @@ def select_article_pages(candidates: Counter, month: str | None = None) -> dict[
         members = [active]
         for created, page_id in pages[key]:
             if page_id == active:
+                continue
+            if not same_month_recreations:
                 continue
             if not created or (active_month and created[:7] == active_month):
                 members.append(page_id)
