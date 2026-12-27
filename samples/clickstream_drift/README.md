@@ -71,3 +71,70 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 - Confirm the licence for the source dataset, and whether labelled outputs can be shared.
 - Report how many rows were dropped and why (missing exposures, unknown news IDs, malformed tokens).
 - Keep the labelled set separate from the drift report, so an aggregate trend is never read as a label.
+
+## MediaWiki history: keyword edit counts (August 2018 and August 2024)
+
+Status: exploratory. Scripts are in a scratch folder and are not in the repo yet; they need tests first.
+
+Steps:
+1. Download one monthly enwiki file from the MediaWiki history dump (`2026-11.enwiki.YYYY-MM.tsv.bz2`). Each monthly file is about 0.5 GB compressed (the 2018-08 and 2024-08 files are 479 MB and 565 MB). The file has no header row; columns are positional.
+2. Stream the file. For each row, keep it when the entity is `revision` or `page` and the historical or current page title equals a keyword title (spaces or underscores).
+3. Count events per title, entity and event type.
+4. Count all `revision|create` events in the month to get the denominator. August 2018: 4,601,984. August 2024: 5,465,097.
+5. Normalise to revisions per million.
+
+Results (revision-create events per million revisions, 2018 then 2024): PSV Eindhoven 7.6 then 3.5; CD-i 5.4 then 0; ProPublica 5.9 then 1.1; Compact disc 4.3 then 3.7; Health technology 3.9 then 0; Grundig 1.3 then 2.4; NXP Semiconductors 1.1 then 2.4; Philips 1.1 then 1.5; ASML Holding 0.2 then 0.7; Respironics 0.4 then 0.
+
+Cross-validation for Philips: the Wikipedia API gives the revision IDs for the current `Philips` article.
+- August 2018: the API has 4 revisions; all 4 are in the dump. The dump has 1 extra.
+- August 2024: the API has 6 revisions; all 6 are in the dump. The dump has 2 extra.
+- The extra revisions are on different page IDs that carried the title "Philips" at the time. Matching by title alone over-counts.
+
+Fix to apply before any count is reported: match on the page ID of the current article as well as the title, and report page-ID matches separately from title matches.
+
+Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used; the 2026-03 file is held out.
+
+### Checklist: events that break keyword-to-article links
+
+Check each of these for every keyword and month before reporting counts. Items marked "seen" are confirmed in our data; the rest come from the dump documentation and still need a test.
+
+- [ ] **Rename (move)**, seen: `Respironics` to `Philips_Respironics`, 2025-05-08. Match on page ID, not only title.
+- [ ] **Delete and restore**, seen: `Health_technology` deleted and restored 2020-06-15. Keep the page ID and report the gap.
+- [ ] **Delete and recreate**, seen in the logs for several keywords. A new page ID takes over the title; report it as a new article.
+- [ ] **Redirect left behind**: clicks on the old title land on the target. Check the redirect flag, and count clicks under the target.
+- [ ] **Disambiguation page**, seen: `ASML` to `ASML_(disambiguation)`, 2026-03-28. Check whether the title now points to a disambiguation page.
+- [ ] **Split or merge**: the event type is `merge`. Not yet seen for our keywords; check each month.
+- [ ] **Title form**: case, punctuation, diacritics or suffix (for example `Compact_disc` and `Compact_Disc`). Record which form matched.
+- [ ] **Namespace change**: article moved out of the main namespace (to draft or user space). Check the namespace field before counting.
+- [ ] **Same title, different page**, seen: the extra Philips revisions in the cross-check. Match on the current page ID for the month.
+
+Pipeline rule: a keyword count is reported only with its page-ID match, and the list of move, delete, restore and merge events for the month is reported alongside it.
+
+### Results with the page-ID match (revision-create events)
+
+Page ID is the current article's ID for each keyword, from the Wikipedia API. Title counts are shown beside the page-ID counts. Rates are per million revision-create events in the month (August 2018: 4,601,984; August 2024: 5,465,097).
+
+| Keyword | Aug 2018 title | Aug 2018 page ID | per M | Aug 2024 title | Aug 2024 page ID | per M |
+|---|---:|---:|---:|---:|---:|---:|
+| PSV Eindhoven | 35 | 34 | 7.4 | 19 | 17 | 3.1 |
+| CD-i | 25 | 23 | 5.0 | 0 | 0 | 0.0 |
+| ProPublica | 27 | 25 | 5.4 | 6 | 6 | 1.1 |
+| Compact disc | 20 | 20 | 4.3 | 20 | 20 | 3.7 |
+| Health technology | 18 | 15 | 3.3 | 0 | 0 | 0.0 |
+| Sleep apnea | 9 | 9 | 2.0 | 2 | 2 | 0.4 |
+| Eindhoven | 7 | 7 | 1.5 | 3 | 3 | 0.5 |
+| Grundig | 6 | 5 | 1.1 | 13 | 13 | 2.4 |
+| Cassette tape | 6 | 5 | 1.1 | 6 | 6 | 1.1 |
+| NXP Semiconductors | 5 | 0 | 0.0 | 13 | 13 | 2.4 |
+| Philips | 5 | 4 | 0.9 | 8 | 6 | 1.1 |
+| ASML Holding | 1 | 1 | 0.2 | 4 | 4 | 0.7 |
+| Respironics | 3 | 2 | 0.4 | 0 | 0 | 0.0 |
+
+Other keywords (Exor, Gerard Philips, Peter Navarro, FDA, Ventilator, CPAP, Frits Philips, Home appliance, Magnavox) have 0 to 3 events in either month and are not separated from noise.
+
+What the page-ID match changes:
+- **Philips** now agrees with the API in both months (4 and 6).
+- **NXP Semiconductors** has 5 title matches in 2018 and none by page ID. The current article's page ID did not exist in 2018, so those 5 revisions belong to an earlier page under the same title. This is a delete-and-recreate case (checklist item 3).
+- **CD-i**, **Health technology**, **PSV Eindhoven** and **ProPublica** lose a few events each, which are title matches on other page IDs.
+
+Not yet done: the page-ID match uses only the current article's ID. A page deleted and recreated in a later month would be missed in the earlier month, so the NXP and Health technology rows need the per-month ID check from the checklist.
