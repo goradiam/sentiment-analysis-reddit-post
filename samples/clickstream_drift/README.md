@@ -138,3 +138,28 @@ What the page-ID match changes:
 - **CD-i**, **Health technology**, **PSV Eindhoven** and **ProPublica** lose a few events each, which are title matches on other page IDs.
 
 Not yet done: the page-ID match uses only the current article's ID. A page deleted and recreated in a later month would be missed in the earlier month, so the NXP and Health technology rows need the per-month ID check from the checklist.
+
+### Current results: article namespace only
+
+These replace the earlier per-million table for the headline rates. Keyword counts and the denominator are both article namespace (namespace 0). The denominator is 3,162,796 revision creates in August 2018 and 3,668,054 in August 2024 (previously 4,601,984 and 5,465,097, which included talk, user and draft namespaces).
+
+| Keyword | Aug 2018 count | per M | Aug 2024 count | per M |
+|---|---:|---:|---:|---:|
+| PSV Eindhoven | 34 | 10.7 | 17 | 4.6 |
+| CD-i | 23 | 7.3 | 0 | 0.0 |
+| ProPublica | 25 | 7.9 | 6 | 1.6 |
+| Compact disc | 20 | 6.3 | 20 | 5.5 |
+| Health technology | 15 | 4.7 | 0 | 0.0 |
+| Sleep apnea | 9 | 2.8 | 2 | 0.5 |
+| Eindhoven | 7 | 2.2 | 3 | 0.8 |
+| Grundig | 5 | 1.6 | 13 | 3.5 |
+| Cassette tape | 5 | 1.6 | 6 | 1.6 |
+| NXP Semiconductors | 0 | 0.0 | 13 | 3.5 |
+| Philips | 4 | 1.3 | 6 | 1.6 |
+| ASML Holding | 1 | 0.3 | 4 | 1.1 |
+| Respironics | 2 | 0.6 | 0 | 0.0 |
+
+What changed:
+- The page-ID counts are unchanged, because talk pages have their own page IDs. The title-match counts fall where a talk page carried the title (for example Philips, 5 to 4 in 2018).
+- The rates rise, because the denominator is smaller.
+- Discussion activity (all namespaces) is kept in the module output as `discussion_*` fields, for the talk-page and controversy analysis.
