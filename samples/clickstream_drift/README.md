@@ -126,7 +126,7 @@ The selection rule, applied per title and per month:
 | ProPublica | 25 | 7.9 | 6 | 1.6 |
 | CD-i | 23 | 7.3 | 0 | 0.0 |
 | Compact disc | 20 | 6.3 | 20 | 5.5 |
-| Health technology | 15 | 4.7 | 0 | 0.0 |
+| Health technology | 16 | 5.1 | 0 | 0.0 |
 | Sleep apnea | 9 | 2.8 | 2 | 0.5 |
 | Eindhoven | 7 | 2.2 | 3 | 0.8 |
 | Cassette tape | 5 | 1.6 | 6 | 1.6 |
@@ -135,7 +135,7 @@ The selection rule, applied per title and per month:
 | Gerard Philips | 3 | 0.9 | 0 | 0.0 |
 | Exor (company) | 3 | 0.9 | 2 | 0.5 |
 | Peter Navarro | 2 | 0.6 | 3 | 0.8 |
-| Respironics | 2 | 0.6 | 0 | 0.0 |
+| Respironics | 3 | 0.9 | 0 | 0.0 |
 | FDA | 1 | 0.3 | 2 | 0.5 |
 | Ventilator | 1 | 0.3 | 2 | 0.5 |
 | ASML Holding | 1 | 0.3 | 4 | 1.1 |
@@ -148,7 +148,7 @@ The selection rule, applied per title and per month:
 What changed from the earlier tables:
 - **Philips** agrees with the Wikipedia API in both months (4 and 6 revisions).
 - **NXP Semiconductors** is 0 in 2018 and 13 in 2024. The 5 title matches in 2018 were on talk, template and archive pages, not article edits, so they are not counted.
-- **Health technology** is 15 in 2018, including a page created and deleted on 2018-08-25. The deleted page is skipped, so the count is 15, not 16.
-- **Respironics** is 2 in 2018. Its `Philips_Respironics` page (created and deleted in August 2018) is also skipped.
+- **Health technology** is 16 in 2018. The page created and deleted on 2018-08-25 (`Health_technology`, page 58267156) is on the exemption list, so it is counted. Without the exemption the count is 15.
+- **Respironics** is 3 in 2018. Its `Philips_Respironics` page (page 58070624, created 2018-08-04 and deleted later) is on the exemption list, so it is counted. Without the exemption the count is 2.
 - **Cassette tape** is 5 in 2018 and 6 in 2024. Its April 2020 recreated pages are the case that the rule was built for; that month is a test only and is not reported here.
 - Discussion activity (all namespaces) is kept in the module output as `discussion_*` fields, for the talk-page and controversy analysis.
