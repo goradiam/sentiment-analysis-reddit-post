@@ -77,6 +77,21 @@ Titles change. Before you read a zero as a real drop, check whether the title mo
 - Run one API request at a time, with pauses, and stop on the first 429.
 - Keep downloads in the scratchpad or `data/`, never in git.
 
+## 9. Code in this repository
+
+| Module | Purpose | Guide section |
+|---|---|---|
+| `src/data/wiki_titles.py` | Resolve old titles to current redirect targets from the page and redirect dumps | 5, 6 |
+| `src/data/wiki_logging.py` | Stream the pages-logging dump and return log events (moves, deletions) for given titles | 5, 6 |
+| `src/data/wiki_pageviews.py` | Monthly pageview client with the correct inclusive end date and `Retry-After` handling | 3 |
+| `src/monitoring/clickstream_drift.py` | Read clickstream dumps, count keyword traffic, and report TVD and JSD | 2 |
+
+The `samples/clickstream_drift/` folder is the sample CLI around the clickstream module. Its `terms.tsv` is the title mapping, and it should be checked against `wiki_titles` before changes.
+
+### Worked example: Philips_Respironics
+
+The pageview series for `Philips_Respironics` jumped from about 40 a month to about 1,000 in May 2025. The logging dump explains it. On 8 May 2025 the article was moved from `Respironics` to `Philips Respironics`, and the old redirect at the new title was deleted. Before the move, the article's views were recorded under `Respironics`. Combining the two titles gives a series that stays between about 1,300 and 1,500 a month from 2024 to 2026. Check titles for moves like this before reading a change as readership.
+
 ## 8. Licence
 
 Wikipedia text and dumps are published under CC BY-SA 4.0. Check the licence before publishing anything derived from them, including labelled datasets.

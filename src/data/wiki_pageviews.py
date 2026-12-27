@@ -1,5 +1,7 @@
 """Monthly pageview client for the Wikimedia REST API, with the rate-limit rules built in.
 
+See docs/WIKIPEDIA_DATA.md, section 3, for the endpoint and rate-limit notes.
+
 Rules this module follows (from the Wikimedia rate-limit policy and project experience):
 - The monthly endpoint takes YYYYMMDDHH timestamps. The end timestamp is inclusive and must
   fall in the last month being requested. Using the first day of the last month returns one
