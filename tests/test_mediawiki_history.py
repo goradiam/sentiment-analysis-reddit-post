@@ -97,3 +97,59 @@ def test_per_million_normalises_counts():
 def test_per_million_rejects_zero_denominator():
     with pytest.raises(ValueError):
         per_million(1, 0)
+
+
+def test_cli_writes_counts_and_rates(tmp_path):
+    import json
+    from src.data.mediawiki_history import main
+
+    dump = tmp_path / "month.tsv"
+    dump.write_text(
+        row("revision", "create", 100, "Philips", "Philips")
+        + row("revision", "create", 999, "Philips", "Philips")
+        + row("revision", "create", 5, "Other", "Other"),
+        encoding="utf-8",
+    )
+    page_ids = tmp_path / "ids.json"
+    page_ids.write_text(json.dumps({"Philips": 100}), encoding="utf-8")
+    out = tmp_path / "out.json"
+    assert main(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out)]) == 0
+    result = json.loads(out.read_text(encoding="utf-8"))
+    assert result["revision_create_denominator"] == 3
+    assert result["title_matches"]["Philips|revision|create"] == 2
+    assert result["page_id_matches"]["Philips|revision|create"] == 1
+    assert result["page_id_revision_create_per_million"]["Philips"] == pytest.approx(1e6 / 3)
+
+
+def test_cli_requires_all_inputs():
+    from src.data.mediawiki_history import main
+    with pytest.raises(SystemExit):
+        main(["--dump", "x.tsv"])
+
+
+def test_resolve_page_ids_follows_redirects_and_omits_missing_titles():
+    from src.data.mediawiki_history import resolve_page_ids
+
+    def fake_fetch(params):
+        return {"query": {
+            "redirects": [{"from": "ASML Holding", "to": "ASML"}],
+            "pages": [{"title": "ASML", "pageid": 42}, {"title": "Philips", "pageid": 7},
+                      {"title": "Nowhere", "missing": True}],
+        }}
+
+    keywords = {"ASML Holding": "ASML_Holding", "Philips": "Philips", "Gone": "Nowhere"}
+    assert resolve_page_ids(keywords, fetch=fake_fetch) == {"ASML Holding": 42, "Philips": 7}
+
+
+def test_resolve_page_ids_batches_titles():
+    from src.data.mediawiki_history import resolve_page_ids
+
+    calls = []
+
+    def fake_fetch(params):
+        calls.append(params["titles"].split("|"))
+        return {"query": {"pages": []}}
+
+    keywords = {f"k{i}": f"T{i}" for i in range(120)}
+    resolve_page_ids(keywords, fetch=fake_fetch, batch=50)
+    assert [len(c) for c in calls] == [50, 50, 20]
