@@ -35,7 +35,9 @@ Read from the repository's `afinn/data` folder (the `master` branch):
 - **Licence file in the folder:** none. A separate `AFINN-LICENSE.txt` returned 404. The repository-level licence is Apache 2.0 (code). The ODbL 1.0 claim for the word list still rests on the corpus package documentation, and the `CITATION` file was not read.
 - **Content note:** the list contains slurs and strong profanity scored -4 and -5. Filter them, or keep them out of any published output, before use in a shared sample.
 
-Open: the `CITATION` file, and a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
+**CITATION file, read:** it asks scientists who use the word lists to cite Nielsen (2011), "A new ANEW: evaluation of a word list for sentiment analysis in microblogs", ESWC2011 Workshop, CEUR Vol. 718. It contains no licence statement, and no licence is named there.
+
+Open: a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
 
 ## Decisions
 
