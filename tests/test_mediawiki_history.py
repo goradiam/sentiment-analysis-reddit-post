@@ -220,8 +220,8 @@ def test_selection_prefers_the_active_non_redirect_page():
         page_row(11, "NXP_Semiconductors", "false", "2010-01-01 00:00:00.0"),  # article
         page_row(11, "NXP_Semiconductors", "false", "2010-01-01 00:00:00.0"),
     ]
-    variants = {"NXP": "NXP Semiconductors", "NXP_Semiconductors": "NXP Semiconductors"}
-    assert select_article_pages(monthly_candidates(lines, variants)) == {"NXP Semiconductors": 11}
+    titles = {"NXP": ("NXP Semiconductors", "NXP"), "NXP_Semiconductors": ("NXP Semiconductors", "NXP_Semiconductors")}
+    assert select_article_pages(monthly_candidates(lines, titles)) == {("NXP Semiconductors", "NXP_Semiconductors"): 11}
 
 
 def test_count_selected_counts_only_the_chosen_page():
@@ -230,5 +230,29 @@ def test_count_selected_counts_only_the_chosen_page():
         row("revision", "create", 11, "NXP_Semiconductors", "NXP_Semiconductors"),
         row("revision", "create", 99, "NXP_Semiconductors", "NXP_Semiconductors"),
     ]
-    counts = count_selected(lines, {}, {"NXP Semiconductors": 11})
+    counts = count_selected(lines, {("NXP Semiconductors", "NXP_Semiconductors"): 11})
     assert counts[("NXP Semiconductors", "revision", "create")] == 1
+
+
+def test_each_title_of_a_keyword_keeps_its_own_article():
+    from src.data.mediawiki_history import count_selected, monthly_candidates, select_article_pages
+
+    def padded(line):
+        fields = line.rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = "false"
+        fields[37] = "2003-07-05 00:00:00.0"
+        return "\t".join(fields) + "\n"
+
+    lines = [
+        row("revision", "create", 261803, "Ventilator", "Ventilator"),
+        row("revision", "create", 261803, "Ventilator", "Ventilator"),
+        row("revision", "create", 279711, "Mechanical_ventilation", "Mechanical_ventilation"),
+    ]
+    lines = [padded(line) for line in lines]
+    titles = {"Ventilator": ("Ventilator", "Ventilator"),
+              "Mechanical_ventilation": ("Ventilator", "Mechanical_ventilation")}
+    selected = select_article_pages(monthly_candidates(lines, titles))
+    assert selected == {("Ventilator", "Ventilator"): 261803, ("Ventilator", "Mechanical_ventilation"): 279711}
+    counts = count_selected(lines, selected)
+    assert counts[("Ventilator", "revision", "create")] == 3

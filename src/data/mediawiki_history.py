@@ -48,6 +48,21 @@ def keyword_variants(terms_path: str | Path) -> dict[str, str]:
     return variants
 
 
+def title_map(terms_path: str | Path) -> dict[str, tuple[str, str]]:
+    """Map every spelling to (keyword, canonical title with underscores)."""
+    mapping: dict[str, tuple[str, str]] = {}
+    with Path(terms_path).open(encoding="utf-8") as fh:
+        for row in csv.reader(fh, delimiter="\t"):
+            if len(row) < 2:
+                continue
+            for title in row[1].split("|"):
+                if title:
+                    canonical = title.replace(" ", "_")
+                    mapping[canonical] = (row[0], canonical)
+                    mapping[title] = (row[0], canonical)
+    return mapping
+
+
 def parse_row(line: str) -> Event | None:
     """Return the event for a row, or None if the row is too short."""
     fields = line.rstrip("\n").split("\t")
@@ -240,14 +255,14 @@ REDIRECT_FIELD = 35  # page_is_redirect (1-based 36)
 CREATED_FIELD = 37  # page_creation_timestamp (1-based 38)
 
 
-def monthly_candidates(lines, variants: dict[str, str]) -> Counter:
-    """Count article revision creates per (keyword, page ID) for one month.
+def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
+    """Count article revision creates per (keyword, title, page ID) for one month.
 
     Only namespace 0 revision creates count. Each candidate also records whether the page
-    is a redirect and when it was created, so the article for the month can be selected.
+    is a redirect and when it was created, so the active article for each title can be chosen.
     """
     counts: Counter = Counter()
-    meta: dict[tuple[str, int], tuple[bool, str]] = {}
+    meta: dict[tuple[str, str, int], tuple[bool, str]] = {}
     for line in lines:
         fields = line.rstrip("\n").split("\t")
         if len(fields) <= CREATED_FIELD or fields[ENTITY] != "revision" or fields[EVENT_TYPE] != "create":
@@ -255,38 +270,38 @@ def monthly_candidates(lines, variants: dict[str, str]) -> Counter:
         event = parse_row(line)
         if event is None or event.namespace != ARTICLE_NAMESPACE or event.page_id is None:
             continue
-        keyword = variants.get(event.title_historical) or variants.get(event.title_current)
-        if not keyword:
+        hit = titles.get(event.title_historical) or titles.get(event.title_current)
+        if not hit:
             continue
-        key = (keyword, event.page_id)
+        key = (hit[0], hit[1], event.page_id)
         counts[key] += 1
         meta.setdefault(key, (fields[REDIRECT_FIELD] == "true", fields[CREATED_FIELD]))
     counts.meta = meta  # type: ignore[attr-defined]
     return counts
 
 
-def select_article_pages(candidates: Counter) -> dict[str, int]:
-    """For each keyword, the non-redirect page with the most revision creates this month.
+def select_article_pages(candidates: Counter) -> dict[tuple[str, str], int]:
+    """For each (keyword, title), the non-redirect page with the most revision creates.
 
-    Ties go to the page created most recently. Keywords with only redirect candidates
-    get no entry, so the caller can report them.
+    Ties go to the most recently created page. Each title is selected separately, so a
+    keyword that lists several articles keeps each of them.
     """
     meta = candidates.meta  # type: ignore[attr-defined]
-    best: dict[str, tuple[int, str, int]] = {}
-    for (keyword, page_id), n in candidates.items():
-        is_redirect, created = meta[(keyword, page_id)]
+    best: dict[tuple[str, str], tuple[int, str, int]] = {}
+    for (keyword, title, page_id), n in candidates.items():
+        is_redirect, created = meta[(keyword, title, page_id)]
         if is_redirect:
             continue
         rank = (n, created, page_id)
-        if keyword not in best or rank > best[keyword]:
-            best[keyword] = rank
-    return {keyword: rank[2] for keyword, rank in best.items()}
+        if (keyword, title) not in best or rank > best[(keyword, title)]:
+            best[(keyword, title)] = rank
+    return {key: rank[2] for key, rank in best.items()}
 
 
-def count_selected(lines, variants: dict[str, str], selected: dict[str, int]) -> Counter:
-    """Article-namespace page events on each keyword's selected page for the month."""
+def count_selected(lines, selected: dict[tuple[str, str], int]) -> Counter:
+    """Article-namespace page events on each selected page, summed per keyword."""
     by_selected: Counter = Counter()
-    page_to_keyword = {pid: kw for kw, pid in selected.items()}
+    page_to_keyword = {page_id: keyword for (keyword, _), page_id in selected.items()}
     for line in lines:
         event = parse_row(line)
         if event is None or event.entity not in PAGE_ENTITIES or event.namespace != ARTICLE_NAMESPACE:
