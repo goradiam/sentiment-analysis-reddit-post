@@ -74,7 +74,7 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 
 ## MediaWiki history: keyword edit counts (August 2018 and August 2024)
 
-Status: exploratory. Scripts are in a scratch folder and are not in the repo yet; they need tests first.
+Status: the counting module is in `src/data/mediawiki_history.py` and is tested (`tests/test_mediawiki_history.py`). Its CLI produces the headline numbers below. Results are for the two sampling months only; the held-out month is not used.
 
 Steps:
 1. Download one monthly enwiki file from the MediaWiki history dump (`2026-11.enwiki.YYYY-MM.tsv.bz2`). Each monthly file is about 0.5 GB compressed (the 2018-08 and 2024-08 files are 479 MB and 565 MB). The file has no header row; columns are positional.
