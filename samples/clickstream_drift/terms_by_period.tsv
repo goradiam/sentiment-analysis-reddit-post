@@ -1,14 +1,9 @@
 keyword	period	titles	evidence
 CD-i	2018-08	Philips_CD-i|CD-i	2012-03-04:CD-i->Philips_CD-i
 CD-i	2024-08	CD-i	2019-10-24:Philips_CD-i->CD-i
-CD-i	2026-03	CD-i	2019-10-24:Philips_CD-i->CD-i
 Signify N.V.	2018-08	Signify_(company)|Philips_Lighting	2022-09-13:Signify_(company)->Signify_N.V.
 Signify N.V.	2024-08	Signify_N.V.|Philips_Lighting	2022-09-13:Signify_(company)->Signify_N.V.
-Signify N.V.	2026-03	Signify_N.V.|Philips_Lighting	2022-09-13:Signify_(company)->Signify_N.V.
 Philips Norelco	2018-08	Norelco	2023-03-07:Norelco->Philips_Norelco
 Philips Norelco	2024-08	Philips_Norelco	2023-03-07:Norelco->Philips_Norelco
-Philips Norelco	2026-03	Philips_Norelco	2023-03-07:Norelco->Philips_Norelco
 Health technology	2018-08	Health_technology|Health_technology_in_the_United_States	2018-08-25:Health_technology->Health_technology_in_the_United_States
 Health technology	2024-08	Health_technology	2020-06-15:Health_technology_in_the_United_States->Health_technology
-Health technology	2026-03	Health_technology	2020-06-15:Health_technology_in_the_United_States->Health_technology
-ASML Holding	2026-03	ASML_Holding|ASML	2026-03-28:ASML_Holding->ASML

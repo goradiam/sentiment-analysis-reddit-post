@@ -5,15 +5,15 @@ Tracks how traffic to Philips-related Wikipedia pages changes between months, us
 Files:
 - `terms.tsv`: each keyword, the Wikipedia titles it maps to, and its group. Titles change over time (for example `ASML` vs `ASML_Holding`, `Philips_Lighting` vs `Signify_N.V.`), so check this mapping before reading a zero as a real drop.
 - `build.py`: counts inbound and outbound clicks per keyword and month, then writes the outputs below.
-- `philips_keywords.tsv`: counts for 2018-08, 2024-08 and 2026-03, sorted by 2026-03 inbound clicks, with a final `TOTAL_ALL_CLICKS` row.
+- `philips_keywords.tsv`: counts for the sampling months, 2018-08 and 2024-08, with a final `TOTAL_ALL_CLICKS` row. The held-out month is not included.
 - `drift_summary.md` and `drift_metrics.json`: inbound clicks per million total clicks, plus total variation (TVD) and Jensen-Shannon divergence (JSD) between months.
 
 Run from the repository root after downloading the dumps (about 350-500 MB each, not committed):
 
 ```text
 mkdir -p data/clickstream
-# download clickstream-enwiki-2018-08.tsv.gz, clickstream-enwiki-2024-08.tsv.gz and
-# clickstream-enwiki-2026-03.tsv.gz from https://dumps.wikimedia.org/other/clickstream/
+# download clickstream-enwiki-2018-08.tsv.gz and clickstream-enwiki-2024-08.tsv.gz
+# from https://dumps.wikimedia.org/other/clickstream/
 python samples/clickstream_drift/build.py --dumps-dir data/clickstream
 ```
 
@@ -102,7 +102,7 @@ Cross-validation for Philips: the Wikipedia API gives the revision IDs for the c
 
 Applied: the counts now use the selected article pages for each title and month, not title matches alone (see the current results below).
 
-Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used; the 2026-03 file is held out.
+Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used. The held-out month (2026-03) is not used for any output, label, threshold or title choice.
 
 ### Checklist: events that break keyword-to-article links
 
@@ -113,7 +113,6 @@ Check each of these for every keyword and month before reporting counts. Items m
 - [ ] **Delete and restore**, seen: `Health_technology` deleted and restored 2020-06-15. Keep the page ID and report the gap.
 - [ ] **Delete and recreate**, seen in the logs for several keywords. A new page ID takes over the title; report it as a new article.
 - [ ] **Redirect left behind**: clicks on the old title land on the target. Limit: the dump flags redirects only at their current state (`page_is_redirect`), not per revision, so redirect revision creates cannot be separated from article creates from the dump alone. Redirect-creates are an upper bound on article creates until the revision text is parsed for redirect markup. The counts keep redirects as they are. Treat the redirect share as a robustness check, not a correction.
-- [ ] **Disambiguation page**, seen: `ASML` to `ASML_(disambiguation)`, 2026-03-28. Check whether the title now points to a disambiguation page.
 - [ ] **Split or merge**: the event type is `merge`. Not yet seen for our keywords; check each month.
 - [ ] **Title form**: case, punctuation, diacritics or suffix (for example `Compact_disc` and `Compact_Disc`). Record which form matched.
 - [ ] **Namespace change**: article moved out of the main namespace (to draft or user space). Check the namespace field before counting.

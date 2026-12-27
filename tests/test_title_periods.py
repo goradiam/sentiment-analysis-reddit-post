@@ -48,7 +48,7 @@ def test_2024_titles_use_current_names():
 def test_unchanged_keywords_keep_base_titles():
     base, _, overrides, _ = setup()
     base_map = {k: t for k, t, _ in base}
-    terms = {k: t for k, t, _ in period_terms(base, overrides, "2026-03")}
+    terms = {k: t for k, t, _ in period_terms(base, overrides, "2024-08")}
     assert terms["Philips"] == base_map["Philips"]
     assert terms["Respironics"] == base_map["Respironics"]
 
