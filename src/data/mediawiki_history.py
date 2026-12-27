@@ -126,16 +126,29 @@ def per_million(count: int, denominator: int) -> float:
     return count * 1_000_000 / denominator
 
 
-def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) -> dict:
-    """Count one month's dump against the keyword terms and a keyword page-ID file.
+def month_from_name(dump: str | Path) -> str:
+    """The YYYY-MM month in a dump file name such as 2018-08.enwiki.tsv.bz2."""
+    import re
 
-    Headline counts and rates use article namespace only, matching the article-namespace
-    denominator. Discussion counts (all namespaces) are reported separately, for the
-    talk-page and controversy analysis.
+    found = re.search(r"(\d{4}-\d{2})", Path(dump).name)
+    if not found:
+        raise ValueError(f"no YYYY-MM month in dump name {Path(dump).name!r}; pass month explicitly")
+    return found.group(1)
+
+
+def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path, month: str | None = None) -> dict:
+    """Count one month's dump against the keyword terms.
+
+    Headline counts and rates use article namespace only, and use the selected article
+    pages for each title that month (see select_article_pages). The current-page-ID counts
+    and the title-only counts are kept for comparison. Discussion counts (all namespaces)
+    are reported separately.
     """
     import json
 
+    month = month or month_from_name(dump)
     variants = keyword_variants(terms)
+    titles = title_map(terms)
     page_ids_raw = json.loads(Path(page_ids_path).read_text(encoding="utf-8"))
     page_ids = {int(pid): variants.get(keyword, keyword) for keyword, pid in page_ids_raw.items()}
     with open_dump(dump) as fh:
@@ -143,19 +156,28 @@ def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) ->
     with open_dump(dump) as fh:
         all_title, all_pid = count_keywords(fh, variants, page_ids, namespace=None)
     with open_dump(dump) as fh:
+        candidates = monthly_candidates(fh, titles)
+    selected = select_article_pages(candidates, month)
+    with open_dump(dump) as fh:
+        selected_counts = count_selected(fh, selected)
+    with open_dump(dump) as fh:
         denominator = revision_creates(fh, namespace=ARTICLE_NAMESPACE)
     rate = {}
-    for (keyword, entity, event_type), count in article_pid.items():
+    for (keyword, entity, event_type), count in selected_counts.items():
         if entity == "revision" and event_type == "create":
             rate[keyword] = per_million(count, denominator)
     as_json = lambda c: {"|".join(k): v for k, v in sorted(c.items())}
     return {
         "dump": str(dump),
+        "month": month,
+        "selection": "per title: active non-redirect page, plus same-month or undated pages with the title; deleted pages skipped",
         "revision_create_denominator": denominator,
         "denominator_namespace": ARTICLE_NAMESPACE,
+        "selected_pages": {f"{k[0]}|{k[1]}": v for k, v in sorted(selected.items())},
+        "article_selected_matches": as_json(selected_counts),
+        "article_selected_revision_create_per_million": dict(sorted(rate.items())),
         "article_title_matches": as_json(article_title),
         "article_page_id_matches": as_json(article_pid),
-        "article_page_id_revision_create_per_million": dict(sorted(rate.items())),
         "discussion_title_matches_all_namespaces": as_json(all_title),
         "discussion_page_id_matches_all_namespaces": as_json(all_pid),
     }
@@ -170,15 +192,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--terms", required=True, help="terms.tsv: keyword, pipe-separated titles, group")
     parser.add_argument("--page-ids", required=True, help="JSON {keyword: current page ID}")
     parser.add_argument("--out", required=True, help="output JSON path")
+    parser.add_argument("--month", help="YYYY-MM of the dump; read from the file name if omitted")
     args = parser.parse_args(argv)
-    result = run_month(args.dump, args.terms, args.page_ids)
+    result = run_month(args.dump, args.terms, args.page_ids, month=args.month)
     Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"denominator {result['revision_create_denominator']} -> {args.out}")
     return 0
 
-
-if __name__ == "__main__":
-    raise SystemExit(main())
 
 
 API_URL = "https://en.wikipedia.org/w/api.php"
@@ -328,3 +348,7 @@ def count_selected(lines, selected: dict[tuple[str, str], list[int]]) -> Counter
         if keyword:
             by_selected[(keyword, event.entity, event.event_type)] += 1
     return by_selected
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
