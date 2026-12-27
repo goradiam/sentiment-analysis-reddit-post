@@ -52,5 +52,5 @@ def test_disjoint_mixes_have_maximum_drift():
 def test_terms_file_loads_and_maps_titles():
     terms = build.load_terms(build.HERE / "terms.tsv")
     titles = {t for _, ts, _ in terms for t in ts}
-    assert "Philips_(company)" in titles
+    assert "Philips_Electronics" in titles and "Philips_(company)" not in titles
     assert "ASML" in titles and "Philips_Lighting" in titles
