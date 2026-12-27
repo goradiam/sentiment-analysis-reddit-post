@@ -253,6 +253,7 @@ def resolve_main(argv: list[str] | None = None) -> int:
 
 REDIRECT_FIELD = 35  # page_is_redirect (1-based 36)
 CREATED_FIELD = 37  # page_creation_timestamp (1-based 38)
+DELETED_FIELD = 36  # page_deleted (1-based 37)
 
 
 def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
@@ -275,13 +276,15 @@ def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
             continue
         key = (hit[0], hit[1], event.page_id)
         counts[key] += 1
-        meta.setdefault(key, (fields[REDIRECT_FIELD] == "true", fields[CREATED_FIELD]))
+        meta.setdefault(key, (fields[REDIRECT_FIELD] == "true", fields[CREATED_FIELD], fields[DELETED_FIELD] == "true"))
     counts.meta = meta  # type: ignore[attr-defined]
     return counts
 
 
 def select_article_pages(candidates: Counter, month: str | None = None) -> dict[tuple[str, str], list[int]]:
     """For each (keyword, title), the pages that make up its article this month.
+
+    Redirects and pages flagged as deleted in the dump are skipped entirely.
 
     The active page is the non-redirect page with the most revision creates; ties go to the
     most recently created page. Other non-redirect pages with the same title count too when
@@ -293,8 +296,8 @@ def select_article_pages(candidates: Counter, month: str | None = None) -> dict[
     best: dict[tuple[str, str], tuple[int, str, int]] = {}
     pages: dict[tuple[str, str], list[tuple[str, int]]] = {}
     for (keyword, title, page_id), n in candidates.items():
-        is_redirect, created = meta[(keyword, title, page_id)]
-        if is_redirect:
+        is_redirect, created, is_deleted = meta[(keyword, title, page_id)]
+        if is_redirect or is_deleted:
             continue
         pages.setdefault((keyword, title), []).append((created, page_id))
         rank = (n, created, page_id)
