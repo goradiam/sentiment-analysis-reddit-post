@@ -109,6 +109,7 @@ Caveats: the counts are edits, not readership. They can't be compared across mon
 Check each of these for every keyword and month before reporting counts. Items marked "seen" are confirmed in our data; the rest come from the dump documentation and still need a test.
 
 - [ ] **Rename (move)**, seen: `Respironics` to `Philips_Respironics`, 2025-05-08. Match on page ID, not only title.
+- [x] **Move into a keyword title**, checked in August 2018 and August 2024. 2018: `Health_technology_in_the_United_States` moved to `Health_technology` (page 3255966), the page the Health technology count uses. 2024: none into or out of a keyword title. Counts are keyed by page ID, so revisions made under the old title are still counted. No code change; the match on the moved page is the same page ID.
 - [ ] **Delete and restore**, seen: `Health_technology` deleted and restored 2020-06-15. Keep the page ID and report the gap.
 - [ ] **Delete and recreate**, seen in the logs for several keywords. A new page ID takes over the title; report it as a new article.
 - [ ] **Redirect left behind**: clicks on the old title land on the target. Check the redirect flag, and count clicks under the target.
