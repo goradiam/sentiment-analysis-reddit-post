@@ -109,3 +109,32 @@ Check each of these for every keyword and month before reporting counts. Items m
 - [ ] **Same title, different page**, seen: the extra Philips revisions in the cross-check. Match on the current page ID for the month.
 
 Pipeline rule: a keyword count is reported only with its page-ID match, and the list of move, delete, restore and merge events for the month is reported alongside it.
+
+### Results with the page-ID match (revision-create events)
+
+Page ID is the current article's ID for each keyword, from the Wikipedia API. Title counts are shown beside the page-ID counts. Rates are per million revision-create events in the month (August 2018: 4,601,984; August 2024: 5,465,097).
+
+| Keyword | Aug 2018 title | Aug 2018 page ID | per M | Aug 2024 title | Aug 2024 page ID | per M |
+|---|---:|---:|---:|---:|---:|---:|
+| PSV Eindhoven | 35 | 34 | 7.4 | 19 | 17 | 3.1 |
+| CD-i | 25 | 23 | 5.0 | 0 | 0 | 0.0 |
+| ProPublica | 27 | 25 | 5.4 | 6 | 6 | 1.1 |
+| Compact disc | 20 | 20 | 4.3 | 20 | 20 | 3.7 |
+| Health technology | 18 | 15 | 3.3 | 0 | 0 | 0.0 |
+| Sleep apnea | 9 | 9 | 2.0 | 2 | 2 | 0.4 |
+| Eindhoven | 7 | 7 | 1.5 | 3 | 3 | 0.5 |
+| Grundig | 6 | 5 | 1.1 | 13 | 13 | 2.4 |
+| Cassette tape | 6 | 5 | 1.1 | 6 | 6 | 1.1 |
+| NXP Semiconductors | 5 | 0 | 0.0 | 13 | 13 | 2.4 |
+| Philips | 5 | 4 | 0.9 | 8 | 6 | 1.1 |
+| ASML Holding | 1 | 1 | 0.2 | 4 | 4 | 0.7 |
+| Respironics | 3 | 2 | 0.4 | 0 | 0 | 0.0 |
+
+Other keywords (Exor, Gerard Philips, Peter Navarro, FDA, Ventilator, CPAP, Frits Philips, Home appliance, Magnavox) have 0 to 3 events in either month and are not separated from noise.
+
+What the page-ID match changes:
+- **Philips** now agrees with the API in both months (4 and 6).
+- **NXP Semiconductors** has 5 title matches in 2018 and none by page ID. The current article's page ID did not exist in 2018, so those 5 revisions belong to an earlier page under the same title. This is a delete-and-recreate case (checklist item 3).
+- **CD-i**, **Health technology**, **PSV Eindhoven** and **ProPublica** lose a few events each, which are title matches on other page IDs.
+
+Not yet done: the page-ID match uses only the current article's ID. A page deleted and recreated in a later month would be missed in the earlier month, so the NXP and Health technology rows need the per-month ID check from the checklist.
