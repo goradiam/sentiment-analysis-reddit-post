@@ -93,3 +93,19 @@ Cross-validation for Philips: the Wikipedia API gives the revision IDs for the c
 Fix to apply before any count is reported: match on the page ID of the current article as well as the title, and report page-ID matches separately from title matches.
 
 Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used; the 2026-03 file is held out.
+
+### Checklist: events that break keyword-to-article links
+
+Check each of these for every keyword and month before reporting counts. Items marked "seen" are confirmed in our data; the rest come from the dump documentation and still need a test.
+
+- [ ] **Rename (move)**, seen: `Respironics` to `Philips_Respironics`, 2025-05-08. Match on page ID, not only title.
+- [ ] **Delete and restore**, seen: `Health_technology` deleted and restored 2020-06-15. Keep the page ID and report the gap.
+- [ ] **Delete and recreate**, seen in the logs for several keywords. A new page ID takes over the title; report it as a new article.
+- [ ] **Redirect left behind**: clicks on the old title land on the target. Check the redirect flag, and count clicks under the target.
+- [ ] **Disambiguation page**, seen: `ASML` to `ASML_(disambiguation)`, 2026-03-28. Check whether the title now points to a disambiguation page.
+- [ ] **Split or merge**: the event type is `merge`. Not yet seen for our keywords; check each month.
+- [ ] **Title form**: case, punctuation, diacritics or suffix (for example `Compact_disc` and `Compact_Disc`). Record which form matched.
+- [ ] **Namespace change**: article moved out of the main namespace (to draft or user space). Check the namespace field before counting.
+- [ ] **Same title, different page**, seen: the extra Philips revisions in the cross-check. Match on the current page ID for the month.
+
+Pipeline rule: a keyword count is reported only with its page-ID match, and the list of move, delete, restore and merge events for the month is reported alongside it.
