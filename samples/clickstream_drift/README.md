@@ -52,6 +52,12 @@ Keep the sample as a traffic-share and drift report, and do not train on it.
 
 Recommend Option A for any model work, and Option C for this sample. Option B needs a stated definition of positive before it is built, and a caveat in every output that uses it.
 
+### Decision
+
+- **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
+- **Model work: Option A, MIND.** Use MIND only under its Microsoft Research License Terms. Its documentation describes the data as free for non-commercial research use, with no licence for other IP rights, and says it may not be redistributed. The licence text itself was not retrieved, so read it before downloading. Keep MIND files out of git, and publish only aggregate results, not labelled rows.
+- **Option B: not adopted.** It needs a written definition of positive first.
+
 ### Checks before any labelled output is used
 
 - Confirm the licence for the source dataset, and whether labelled outputs can be shared.
