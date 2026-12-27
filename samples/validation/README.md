@@ -64,11 +64,16 @@ Keyword changes of 2 or more between the months, matched to logged moves in the 
 
 ## 5. Pageview check
 
-Not completed. The pageview fetch for the two sampling months was stopped after repeated HTTP 429 responses (the rate limit). The retries were exhausted and were not worked around. The pageview comparison needs a rerun after the rate limit resets.
+Monthly pageviews (all-access, all-agents) for each keyword's first title in `terms.tsv`, for 2018-08 and 2024-08 only. Results: `pageviews.json` is kept in the scratchpad (not committed). Only two months are compared, so this is a descriptive comparison, not a correlation.
+
+- 28 keywords have views in both months. Three have no article under their current title in 2018-08 (Hillhouse Investment, Philips Norelco, Signify N.V.).
+- Among the keywords whose count changed between the months, the direction of the count change matches the direction of the pageview change in 12 cases and differs in 9.
+- The sharpest disagreements are where counts and views move against each other, such as Respironics (views 247 to 29; counts 3 to 0, consistent) and CD-i (views 2,088 to 9,966; counts 23 to 0, not consistent). CD-i's views rose while its count fell to zero, which fits the 2019 title move (Philips_CD-i to CD-i) splitting its edits from its readers.
+- Edit counts and pageviews measure different things. The comparison shows where they diverge, not which one is right.
 
 ## Reading the results
 
 - The headline counts are stable under the selection rules. Two keywords (Health technology and Respironics, 2018-08) depend on the rules by one event each.
 - The common change across all articles (the basket) is larger than most keyword changes. Keyword changes should be read against the basket.
 - Low-count keywords are not reliable for ratios.
-- These are edit counts, not readership.
+- These are edit counts, not readership. The pageview comparison is two points per keyword and does not establish a relationship.
