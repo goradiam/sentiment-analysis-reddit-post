@@ -137,11 +137,17 @@ def read_month(path: str | Path, title_to_keyword: dict[str, str], month: str = 
 
 
 def unmatched_titles(terms: list[tuple[str, list[str], str]],
-                     counts: dict[str, MonthCounts]) -> dict[str, list[str]]:
-    """Titles from terms.tsv that never appear in a dump. Zeros may be title changes."""
+                     counts: dict[str, MonthCounts],
+                     terms_by_month: dict[str, list[tuple[str, list[str], str]]] | None = None
+                     ) -> dict[str, list[str]]:
+    """Titles that never appear in a dump. Zeros may be title changes.
+
+    Uses the month's own terms when `terms_by_month` gives them, otherwise `terms`.
+    """
     missing: dict[str, list[str]] = {}
     for month, month_counts in counts.items():
-        absent = [title for _, titles, _ in terms for title in titles
+        month_terms = (terms_by_month or {}).get(month, terms)
+        absent = [title for _, titles, _ in month_terms for title in titles
                   if title not in month_counts.report.titles_seen]
         if absent:
             missing[month] = sorted(set(absent))
@@ -175,7 +181,8 @@ def per_million(counts: MonthCounts, keyword: str) -> float:
 
 
 def drift_report(terms: list[tuple[str, list[str], str]], months: list[str],
-                 data: dict[str, MonthCounts]) -> dict:
+                 data: dict[str, MonthCounts],
+                 terms_by_month: dict[str, list[tuple[str, list[str], str]]] | None = None) -> dict:
     """Term-mix distances between months, per-million rates and data-quality notes."""
     keywords = [t[0] for t in terms]
     shares = {m: inbound_shares(data[m], keywords) for m in months}
@@ -195,4 +202,4 @@ def drift_report(terms: list[tuple[str, list[str], str]], months: list[str],
     return {"months": months, "pairs": pairs, "per_million_inbound": movers,
             "total_clicks": {m: data[m].total for m in months},
             "skipped_lines": {m: data[m].report.skipped for m in months},
-            "unmatched_titles": unmatched_titles(terms, data)}
+            "unmatched_titles": unmatched_titles(terms, data, terms_by_month)}
