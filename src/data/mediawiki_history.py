@@ -234,3 +234,64 @@ def resolve_main(argv: list[str] | None = None) -> int:
     missing = sorted(set(keywords) - set(resolved))
     print(f"resolved {len(resolved)} of {len(keywords)}; unresolved: {missing}")
     return 0
+
+
+REDIRECT_FIELD = 35  # page_is_redirect (1-based 36)
+CREATED_FIELD = 37  # page_creation_timestamp (1-based 38)
+
+
+def monthly_candidates(lines, variants: dict[str, str]) -> Counter:
+    """Count article revision creates per (keyword, page ID) for one month.
+
+    Only namespace 0 revision creates count. Each candidate also records whether the page
+    is a redirect and when it was created, so the article for the month can be selected.
+    """
+    counts: Counter = Counter()
+    meta: dict[tuple[str, int], tuple[bool, str]] = {}
+    for line in lines:
+        fields = line.rstrip("\n").split("\t")
+        if len(fields) <= CREATED_FIELD or fields[ENTITY] != "revision" or fields[EVENT_TYPE] != "create":
+            continue
+        event = parse_row(line)
+        if event is None or event.namespace != ARTICLE_NAMESPACE or event.page_id is None:
+            continue
+        keyword = variants.get(event.title_historical) or variants.get(event.title_current)
+        if not keyword:
+            continue
+        key = (keyword, event.page_id)
+        counts[key] += 1
+        meta.setdefault(key, (fields[REDIRECT_FIELD] == "true", fields[CREATED_FIELD]))
+    counts.meta = meta  # type: ignore[attr-defined]
+    return counts
+
+
+def select_article_pages(candidates: Counter) -> dict[str, int]:
+    """For each keyword, the non-redirect page with the most revision creates this month.
+
+    Ties go to the page created most recently. Keywords with only redirect candidates
+    get no entry, so the caller can report them.
+    """
+    meta = candidates.meta  # type: ignore[attr-defined]
+    best: dict[str, tuple[int, str, int]] = {}
+    for (keyword, page_id), n in candidates.items():
+        is_redirect, created = meta[(keyword, page_id)]
+        if is_redirect:
+            continue
+        rank = (n, created, page_id)
+        if keyword not in best or rank > best[keyword]:
+            best[keyword] = rank
+    return {keyword: rank[2] for keyword, rank in best.items()}
+
+
+def count_selected(lines, variants: dict[str, str], selected: dict[str, int]) -> Counter:
+    """Article-namespace page events on each keyword's selected page for the month."""
+    by_selected: Counter = Counter()
+    page_to_keyword = {pid: kw for kw, pid in selected.items()}
+    for line in lines:
+        event = parse_row(line)
+        if event is None or event.entity not in PAGE_ENTITIES or event.namespace != ARTICLE_NAMESPACE:
+            continue
+        keyword = page_to_keyword.get(event.page_id)
+        if keyword:
+            by_selected[(keyword, event.entity, event.event_type)] += 1
+    return by_selected
