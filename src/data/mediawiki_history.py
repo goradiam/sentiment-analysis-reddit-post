@@ -67,13 +67,19 @@ def open_dump(path: str | Path):
     return open(path, encoding="utf-8", errors="replace")
 
 
-def count_keywords(lines, variants: dict[str, str], page_ids: dict[int, str]) -> tuple[Counter, Counter]:
-    """Count page events by title match and by page-ID match, per (keyword, entity, type)."""
+def count_keywords(lines, variants: dict[str, str], page_ids: dict[int, str],
+                   namespace: int | None = None) -> tuple[Counter, Counter]:
+    """Count page events by title match and by page-ID match, per (keyword, entity, type).
+
+    With namespace set (for example ARTICLE_NAMESPACE), only events in that namespace count.
+    """
     by_title: Counter = Counter()
     by_page_id: Counter = Counter()
     for line in lines:
         event = parse_row(line)
         if event is None or event.entity not in PAGE_ENTITIES:
+            continue
+        if namespace is not None and event.namespace != namespace:
             continue
         keyword = variants.get(event.title_historical) or variants.get(event.title_current)
         if keyword:
@@ -108,9 +114,9 @@ def per_million(count: int, denominator: int) -> float:
 def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) -> dict:
     """Count one month's dump against the keyword terms and a keyword page-ID file.
 
-    The page-ID file maps each keyword to the current article's page ID, as JSON
-    {"keyword": page_id}. Returns counts by title and by page ID, the revision-create
-    denominator and the per-million rates for revision creates.
+    Headline counts and rates use article namespace only, matching the article-namespace
+    denominator. Discussion counts (all namespaces) are reported separately, for the
+    talk-page and controversy analysis.
     """
     import json
 
@@ -118,20 +124,25 @@ def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) ->
     page_ids_raw = json.loads(Path(page_ids_path).read_text(encoding="utf-8"))
     page_ids = {int(pid): variants.get(keyword, keyword) for keyword, pid in page_ids_raw.items()}
     with open_dump(dump) as fh:
-        by_title, by_page_id = count_keywords(fh, variants, page_ids)
+        article_title, article_pid = count_keywords(fh, variants, page_ids, namespace=ARTICLE_NAMESPACE)
     with open_dump(dump) as fh:
-        denominator = revision_creates(fh)  # article namespace
+        all_title, all_pid = count_keywords(fh, variants, page_ids, namespace=None)
+    with open_dump(dump) as fh:
+        denominator = revision_creates(fh, namespace=ARTICLE_NAMESPACE)
     rate = {}
-    for (keyword, entity, event_type), count in by_page_id.items():
+    for (keyword, entity, event_type), count in article_pid.items():
         if entity == "revision" and event_type == "create":
             rate[keyword] = per_million(count, denominator)
+    as_json = lambda c: {"|".join(k): v for k, v in sorted(c.items())}
     return {
         "dump": str(dump),
         "revision_create_denominator": denominator,
         "denominator_namespace": ARTICLE_NAMESPACE,
-        "title_matches": {"|".join(k): v for k, v in sorted(by_title.items())},
-        "page_id_matches": {"|".join(k): v for k, v in sorted(by_page_id.items())},
-        "page_id_revision_create_per_million": dict(sorted(rate.items())),
+        "article_title_matches": as_json(article_title),
+        "article_page_id_matches": as_json(article_pid),
+        "article_page_id_revision_create_per_million": dict(sorted(rate.items())),
+        "discussion_title_matches_all_namespaces": as_json(all_title),
+        "discussion_page_id_matches_all_namespaces": as_json(all_pid),
     }
 
 

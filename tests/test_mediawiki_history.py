@@ -132,9 +132,10 @@ def test_cli_writes_counts_and_rates(tmp_path):
     assert main(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out)]) == 0
     result = json.loads(out.read_text(encoding="utf-8"))
     assert result["revision_create_denominator"] == 3
-    assert result["title_matches"]["Philips|revision|create"] == 2
-    assert result["page_id_matches"]["Philips|revision|create"] == 1
-    assert result["page_id_revision_create_per_million"]["Philips"] == pytest.approx(1e6 / 3)
+    assert result["article_title_matches"]["Philips|revision|create"] == 2
+    assert result["article_page_id_matches"]["Philips|revision|create"] == 1
+    assert result["article_page_id_revision_create_per_million"]["Philips"] == pytest.approx(1e6 / 3)
+    assert result["discussion_title_matches_all_namespaces"]["Philips|revision|create"] == 2
 
 
 def test_cli_requires_all_inputs():
@@ -189,3 +190,16 @@ def test_real_dump_rows_fixture_counts():
         assert revision_creates(fh) == 23  # article namespace; three talk-page creates excluded
     with FIXTURE.open(encoding="utf-8") as fh:
         assert revision_creates(fh, namespace=None) == 26
+
+
+def test_count_keywords_restricts_to_namespace():
+    from src.data.mediawiki_history import count_keywords
+    lines = [
+        row("revision", "create", 100, "Philips", "Philips", namespace=0),
+        row("revision", "create", 100, "Talk:Philips", "Talk:Philips", namespace=1),
+    ]
+    variants = {"Philips": "Philips"}
+    article, _ = count_keywords(lines, variants, {100: "Philips"}, namespace=0)
+    everything, _ = count_keywords(lines, variants, {100: "Philips"})
+    assert article[("Philips", "revision", "create")] == 1
+    assert everything[("Philips", "revision", "create")] == 1
