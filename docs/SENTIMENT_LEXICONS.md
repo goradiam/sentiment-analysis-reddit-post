@@ -37,6 +37,22 @@ Read from the repository's `afinn/data` folder (the `master` branch):
 
 **CITATION file, read:** it asks scientists who use the word lists to cite Nielsen (2011), "A new ANEW: evaluation of a word list for sentiment analysis in microblogs", ESWC2011 Workshop, CEUR Vol. 718. It contains no licence statement, and no licence is named there.
 
+## AFINN word list: licence search
+
+Searched for a licence statement from the authors (Finn Årup Nielsen, DTU).
+
+- **Author's DTU publication page** (pubs/6010): lists the zip download and BibTeX, with no licence or usage terms.
+- **Distribution zip** (`imm6010.zip`): could not be read by the fetch tool, so any README or licence inside it is unchecked.
+- **Author's blog (2011):** says the list was distributed for use, with no licence named.
+- **GitHub repository:** licensed Apache 2.0 (code). Its CITATION file asks for a citation, with no licence.
+
+Secondary statements disagree:
+- The R `corpus` package documentation says **ODbL 1.0**.
+- The `stdlib` documentation says the data is under **ODC-By 1.0** (Open Data Commons Attribution), with the contents under **CC BY 4.0**, and the software under Apache 2.0.
+- The DTU open-data portal (sprogteknologi.dk) lists the AFINN dataset as **Apache 2.0**.
+
+So the authors have not published a licence statement that we could find. The three secondary sources give different licences. Before any use in a shared output, get a written statement from the authors or read the zip's contents. Until then, the working assumption stays ODbL (the most restrictive of the sources), and we should not publish a derivative word list.
+
 Open: a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
 
 ## SentiWordNet word-list file: read
