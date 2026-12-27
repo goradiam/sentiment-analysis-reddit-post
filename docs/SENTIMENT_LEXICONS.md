@@ -9,7 +9,7 @@ How each entry was read: from search excerpts (summaries of the licence, or quot
 | VADER lexicon | MIT License | Yes | Yes, with the copyright notice | GitHub LICENSE.txt (quoted), VADER docs | Usable with the notice |
 | WordNet 3.0 | Princeton permissive licence (no fee, any purpose, keep the notice) | Yes | Yes, with the notice | Princeton WordNet licence page (primary; the licence text quoted from an earlier excerpt) | Usable with the notice. The page advises attorney review for commercial use |
 | SentiWordNet 3.0 | CC BY-SA 4.0 (the repository's licence section, read on the main repository page; the LICENSE and README file URLs return 404) | Yes, with attribution to the authors | Yes, under the same licence (share-alike); user feedback data is also CC BY-SA 4.0 | GitHub repository main page, licence section (primary, checked) | Checked. Share-alike applies to derived lexicons |
-| AFINN-165 word list | ODbL 1.0 (open database licence), per the corpus package documentation. The `fnielsen/afinn` code repository is Apache 2.0, which covers the code only. | Yes, with attribution | Yes; derived databases must stay open under a similar licence | corpus package documentation (excerpt); repository LICENSE read (Apache 2.0, code) | Word list: share-alike applies. Read the ODbL text from the AFINN source before adoption |
+| AFINN-165 word list | Likely Apache 2.0 (the repository licence covers the data folder; the DTU portal also lists Apache 2.0). ODbL 1.0 is a third-party reading (R `corpus` package) and is the cautious assumption until the authors confirm. | Yes, with attribution (Apache) | Yes, with the licence and notices kept (Apache); ODbL would also require share-alike | Repository LICENSE (Apache 2.0, read); DTU portal; corpus package (third party) | Likely Apache 2.0, unconfirmed by the authors. Confirm in writing before publishing a derivative |
 | NRC Emotion / Sentiment lexicons | Non-commercial research use free; commercial use needs a paid NRC licence | No (free licence) | Do not redistribute; point others to the NRC page | NRC access page (primary, read this check) | **Not usable in a commercial output without the commercial licence** |
 | Wikidata structured data | CC0 1.0 (public domain dedication), per Wikidata:Licensing | Yes | Yes | Wikidata:Licensing page (primary, read this check) | Checked. Text in other namespaces is CC BY-SA 4.0, not used here |
 
@@ -57,7 +57,7 @@ So the authors have not published a licence statement for the word list that we 
 
 Working position: Apache 2.0 is the likely authors' licence, and ODbL is the cautious reading until the authors confirm it in writing or the zip's contents are read. The three secondary sources give different licences. Before any use in a shared output, get a written statement from the authors or read the zip's contents. Until then, the working assumption stays ODbL (the most restrictive of the sources), and we should not publish a derivative word list.
 
-Open: a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
+Open: a licence statement from the authors for the word list itself. Until one is found, the most restrictive reading (ODbL) is the cautious assumption, and a legal read is needed before publishing a derivative.
 
 ## SentiWordNet word-list file: read
 
