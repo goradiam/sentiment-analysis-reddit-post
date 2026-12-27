@@ -33,6 +33,7 @@ https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/{ac
 ```
 
 - **Granularity:** `daily` takes `YYYYMMDD` dates. `monthly` takes `YYYYMMDDHH` timestamps, and the start and end must be formatted this way too. Passing `YYYYMM` returns 400.
+- **Monthly end date (pitfall):** the `end` value is inclusive and must be the last day of the month, not its first. For March 2026, use `monthly/2026030100/2026033100`. Using `2026030100` as the end returns only 1 March, so the monthly figure is one day's views. In this project this made March 2026 look like a drop of about 98% for Signify_N.V. and about 97% for ASML_Holding. Both were artifacts. To catch this, compare the monthly total with the sum of `daily` views for the same month.
 - **Access:** `all-access` for all platforms. Use the same value for every title you compare.
 - **Agent:** `all-agents` includes bots and automated traffic. `user` excludes them. The two differ a lot: for Philips in August 2018, `all-agents` gave 118,269 and a `user` call gave 109,737. Pick one per analysis and say which.
 - **Article names:** use underscores. Titles with parentheses, such as `Philips_(family)`, must be percent-encoded.
