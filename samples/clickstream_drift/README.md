@@ -55,7 +55,15 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 ### Decision
 
 - **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
-- **Model work: Option A, MIND.** Use MIND only under its Microsoft Research License Terms. Its documentation describes the data as free for non-commercial research use, with no licence for other IP rights, and says it may not be redistributed. The licence text itself was not retrieved, so read it before downloading. Keep MIND files out of git, and publish only aggregate results, not labelled rows.
+- **Model work: Option A, MIND, only within its licence.** The Microsoft Research License Terms (MSR License_Data.pdf, in the MIND repository) allow:
+  - use and modification for "non-commercial, non-revenue generating, research purposes" (section 1a), and analysis and testing (1b);
+  - publishing papers or presentations on results, "provided that no material portion of the Dataset is included" (1c).
+
+  They forbid distributing the dataset (section 2a), and they cover derived copies. So:
+  - Do not commit MIND files or labelled MIND rows to git.
+  - Publish only aggregate results, with no material portion of the data.
+  - Do not use MIND for any revenue-generating purpose. This project is for Philips, so confirm the use is non-commercial before any MIND work.
+  - The licence is "as is", with damages capped at US$5. Section 7 requires individual arbitration for US users.
 - **Option B: not adopted.** It needs a written definition of positive first.
 
 ### Checks before any labelled output is used
