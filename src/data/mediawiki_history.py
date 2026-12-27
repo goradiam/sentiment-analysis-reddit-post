@@ -358,5 +358,15 @@ def count_selected(lines, selected: dict[tuple[str, str], list[int]]) -> Counter
     return by_selected
 
 
+def cli(argv: list[str] | None = None) -> int:
+    """Entry point: `resolve` writes keyword page IDs from the API; otherwise count one month."""
+    import sys
+
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "resolve":
+        return resolve_main(args[1:])
+    return main(args)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(cli())

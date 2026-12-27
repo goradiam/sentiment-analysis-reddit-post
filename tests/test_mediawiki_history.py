@@ -335,3 +335,26 @@ def test_exempt_deleted_pages_are_still_selected():
     assert select_article_pages(monthly_candidates(lines, titles), "2018-08") == {("Respironics", "Philips_Respironics"): [58070624]}
     other = [padded(row("revision", "create", 999, "Other", "Other"), deleted=True)]
     assert select_article_pages(monthly_candidates(other, {"Other": ("Other", "Other")}), "2018-08") == {}
+
+
+def test_cli_resolve_subcommand_writes_page_ids(tmp_path, monkeypatch):
+    import json
+    import src.data.mediawiki_history as mh
+
+    monkeypatch.setattr(mh, "resolve_page_ids", lambda keywords: {"Philips": 7})
+    out = tmp_path / "ids.json"
+    assert mh.cli(["resolve", "--terms", str(TERMS), "--out", str(out)]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == {"Philips": 7}
+
+
+def test_cli_without_resolve_still_counts(tmp_path):
+    import json
+    import src.data.mediawiki_history as mh
+
+    dump = tmp_path / "2018-08.tsv"
+    dump.write_text(row("revision", "create", 100, "Philips", "Philips"), encoding="utf-8")
+    page_ids = tmp_path / "ids.json"
+    page_ids.write_text(json.dumps({"Philips": 100}), encoding="utf-8")
+    out = tmp_path / "out.json"
+    assert mh.cli(["--dump", str(dump), "--terms", str(TERMS), "--page-ids", str(page_ids), "--out", str(out), "--month", "2018-08"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["revision_create_denominator"] == 1
