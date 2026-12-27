@@ -59,12 +59,12 @@ Decision: the labelled data for model work comes from MIND (news clicks, with im
 - **MIND track (labelling):** use the MIND impression log to build click labels. Each shown item becomes one row with a 0 or 1 label. Results are aggregate only (rates by category and position), under the MIND licence above.
 - **Wikipedia track (counts):** the keyword counts in the sections above. No labels are created from Wikipedia data here. Any Wikipedia-derived text would fall under CC BY-SA and needs its own licence check first.
 - **Held-out rule:** the blind month (2026-03) is not used to build labels, choose thresholds or report results on either track.
-- **Code:** the labelling code is not in the repo now (see the note above). It is rebuilt on a branch when the MIND files are available locally. No MIND file is committed.
+- **Code:** the labelling module and its tests are restored (`claude/rebuild-labelling-code`). No MIND file is committed.
 - **Before any MIND run:** confirm the use is non-commercial research, and that only aggregate outputs will be published.
 
 ### Decision
 
-> Note: the click-label module (`src/data/click_labels.py`) that supported the Option A labelling step was removed from the repo. Its sample record is in `samples/click_labels/`. Restore it from git history if Option A work resumes.
+> Note: the click-label module (`src/data/click_labels.py`) for the Option A labelling step is restored on `claude/rebuild-labelling-code`. Its sample is in `samples/click_labels/`.
 
 - **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
 - **Model work: Option A, MIND, only within its licence.** The Microsoft Research License Terms (MSR License_Data.pdf, in the MIND repository) allow:
