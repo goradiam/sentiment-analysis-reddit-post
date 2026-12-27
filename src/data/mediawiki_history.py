@@ -275,6 +275,14 @@ REDIRECT_FIELD = 35  # page_is_redirect (1-based 36)
 CREATED_FIELD = 37  # page_creation_timestamp (1-based 38)
 DELETED_FIELD = 36  # page_deleted (1-based 37)
 
+# Pages flagged deleted in the dump that are still counted, because they were the article
+# for their title in the month. Each entry: page ID -> reason. Add to this list only after
+# checking the page in the sampling months; never tune it on the held-out month.
+DELETED_EXEMPT_PAGES = {
+    58070624: "Philips_Respironics, created 2018-08-04 under a Respironics title, deleted later",
+    58267156: "Health_technology, created 2018-08-25 and deleted the same month",
+}
+
 
 def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
     """Count article revision creates per (keyword, title, page ID) for one month.
@@ -317,7 +325,7 @@ def select_article_pages(candidates: Counter, month: str | None = None) -> dict[
     pages: dict[tuple[str, str], list[tuple[str, int]]] = {}
     for (keyword, title, page_id), n in candidates.items():
         is_redirect, created, is_deleted = meta[(keyword, title, page_id)]
-        if is_redirect or is_deleted:
+        if is_redirect or (is_deleted and page_id not in DELETED_EXEMPT_PAGES):
             continue
         pages.setdefault((keyword, title), []).append((created, page_id))
         rank = (n, created, page_id)

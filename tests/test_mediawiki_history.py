@@ -270,7 +270,7 @@ def test_deleted_pages_are_not_selected():
         return "\t".join(fields) + "\n"
 
     lines = [
-        padded(row("revision", "create", 58070624, "Philips_Respironics", "Philips_Respironics"), deleted=True),
+        padded(row("revision", "create", 77777, "Philips_Respironics", "Philips_Respironics"), deleted=True),
         padded(row("revision", "create", 147968, "Respironics", "Respironics"), deleted=False),
     ]
     titles = {"Respironics": ("Respironics", "Respironics"),
@@ -316,3 +316,22 @@ def test_month_is_read_from_the_dump_name():
     assert month_from_name("/data/2024-08.enwiki.tsv.bz2") == "2024-08"
     with pytest.raises(ValueError):
         month_from_name("dump.tsv")
+
+
+def test_exempt_deleted_pages_are_still_selected():
+    from src.data.mediawiki_history import DELETED_EXEMPT_PAGES, monthly_candidates, select_article_pages
+
+    def padded(line, deleted):
+        fields = line.rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = "false"
+        fields[36] = "true" if deleted else "false"
+        fields[37] = "2018-08-04 20:07:28.0"
+        return "\t".join(fields) + "\n"
+
+    assert 58070624 in DELETED_EXEMPT_PAGES and 58267156 in DELETED_EXEMPT_PAGES
+    lines = [padded(row("revision", "create", 58070624, "Philips_Respironics", "Philips_Respironics"), deleted=True)]
+    titles = {"Philips_Respironics": ("Respironics", "Philips_Respironics")}
+    assert select_article_pages(monthly_candidates(lines, titles), "2018-08") == {("Respironics", "Philips_Respironics"): [58070624]}
+    other = [padded(row("revision", "create", 999, "Other", "Other"), deleted=True)]
+    assert select_article_pages(monthly_candidates(other, {"Other": ("Other", "Other")}), "2018-08") == {}
