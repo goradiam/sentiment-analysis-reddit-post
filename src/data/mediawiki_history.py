@@ -280,28 +280,43 @@ def monthly_candidates(lines, titles: dict[str, tuple[str, str]]) -> Counter:
     return counts
 
 
-def select_article_pages(candidates: Counter) -> dict[tuple[str, str], int]:
-    """For each (keyword, title), the non-redirect page with the most revision creates.
+def select_article_pages(candidates: Counter, month: str | None = None) -> dict[tuple[str, str], list[int]]:
+    """For each (keyword, title), the pages that make up its article this month.
 
-    Ties go to the most recently created page. Each title is selected separately, so a
-    keyword that lists several articles keeps each of them.
+    The active page is the non-redirect page with the most revision creates; ties go to the
+    most recently created page. Other non-redirect pages with the same title count too when
+    they were created in the counted month (a recreated article, `month` as YYYY-MM) or have
+    no creation date. Older pages that merely carried the title are left out. Without `month`,
+    the active page's creation month is used.
     """
     meta = candidates.meta  # type: ignore[attr-defined]
     best: dict[tuple[str, str], tuple[int, str, int]] = {}
+    pages: dict[tuple[str, str], list[tuple[str, int]]] = {}
     for (keyword, title, page_id), n in candidates.items():
         is_redirect, created = meta[(keyword, title, page_id)]
         if is_redirect:
             continue
+        pages.setdefault((keyword, title), []).append((created, page_id))
         rank = (n, created, page_id)
         if (keyword, title) not in best or rank > best[(keyword, title)]:
             best[(keyword, title)] = rank
-    return {key: rank[2] for key, rank in best.items()}
+    selected: dict[tuple[str, str], list[int]] = {}
+    for key, (_, active_created, active) in best.items():
+        active_month = month or active_created[:7]
+        members = [active]
+        for created, page_id in pages[key]:
+            if page_id == active:
+                continue
+            if not created or (active_month and created[:7] == active_month):
+                members.append(page_id)
+        selected[key] = sorted(members)
+    return selected
 
 
-def count_selected(lines, selected: dict[tuple[str, str], int]) -> Counter:
-    """Article-namespace page events on each selected page, summed per keyword."""
+def count_selected(lines, selected: dict[tuple[str, str], list[int]]) -> Counter:
+    """Article-namespace page events on each keyword's selected pages, summed per keyword."""
     by_selected: Counter = Counter()
-    page_to_keyword = {page_id: keyword for (keyword, _), page_id in selected.items()}
+    page_to_keyword = {page_id: keyword for (keyword, _), pages in selected.items() for page_id in pages}
     for line in lines:
         event = parse_row(line)
         if event is None or event.entity not in PAGE_ENTITIES or event.namespace != ARTICLE_NAMESPACE:
