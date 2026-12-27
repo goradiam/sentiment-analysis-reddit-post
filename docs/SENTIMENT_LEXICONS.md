@@ -26,7 +26,16 @@ Read from the primary ODbL 1.0 page (opendatacommons.org). Not legal advice.
 
 What this means for the project: if we publish a derivative of AFINN (an edited or extended word list), we must share it under ODbL and offer the alteration file. Using AFINN only to score text, with no published copy of the list, does not trigger s.4.4 for the list itself. Whether a word list counts as a database under ODbL depends on the jurisdiction. Get a legal read before publishing a derivative list.
 
-Open: the AFINN word-list file itself (`afinn/data`) was listed but not read. The repository licence is Apache 2.0 and covers the code. The ODbL claim for the word list comes from the corpus package documentation, and the repository's own data folder has not been checked.
+## AFINN word list: file read
+
+Read from the repository's `afinn/data` folder (the `master` branch):
+
+- **Files in the folder:** AFINN-111, AFINN-96, AFINN-da-32, AFINN-emoticon-8, AFINN-en-165 (the English list used here), AFINN-fi-165, AFINN-fr-165, AFINN-pl-165, AFINN-sv-165, AFINN-tr-165, and a `CITATION` file.
+- **Format of AFINN-en-165:** one entry per line, a word or phrase, a tab, then an integer score from -5 to 5. Entries are lowercase, with some multi-word phrases.
+- **Licence file in the folder:** none. A separate `AFINN-LICENSE.txt` returned 404. The repository-level licence is Apache 2.0 (code). The ODbL 1.0 claim for the word list still rests on the corpus package documentation, and the `CITATION` file was not read.
+- **Content note:** the list contains slurs and strong profanity scored -4 and -5. Filter them, or keep them out of any published output, before use in a shared sample.
+
+Open: the `CITATION` file, and a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
 
 ## Decisions
 
