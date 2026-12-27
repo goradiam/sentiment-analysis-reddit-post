@@ -68,7 +68,7 @@ Monthly pageviews (all-access, all-agents) for each keyword's first title in `te
 
 - 28 keywords have views in both months. Three have no article under their current title in 2018-08 (Hillhouse Investment, Philips Norelco, Signify N.V.).
 - Among the keywords whose count changed between the months, the direction of the count change matches the direction of the pageview change in 12 cases and differs in 9.
-- The sharpest disagreements are where counts and views move against each other, such as Respironics (views 247 to 29; counts 3 to 0, consistent) and CD-i (views 2,088 to 9,966; counts 23 to 0, not consistent). CD-i's views rose while its count fell to zero, which fits the 2019 title move (Philips_CD-i to CD-i) splitting its edits from its readers.
+- The largest disagreements: CD-i (views 2,088 to 9,966, count 23 to 0) and Cassette tape (views 1,419 to 30,637, count 5 to 6). Respironics (views 247 to 29) and Health technology (views 4,280 to 7,432, count 16 to 0) also disagree in direction. The dump does not say why; the logged move for CD-i (2019) is one candidate, not a confirmed cause.
 - Edit counts and pageviews measure different things. The comparison shows where they diverge, not which one is right.
 
 ## Reading the results
