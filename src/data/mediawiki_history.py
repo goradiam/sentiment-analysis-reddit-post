@@ -93,3 +93,122 @@ def per_million(count: int, denominator: int) -> float:
     if denominator <= 0:
         raise ValueError("denominator must be positive")
     return count * 1_000_000 / denominator
+
+
+def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) -> dict:
+    """Count one month's dump against the keyword terms and a keyword page-ID file.
+
+    The page-ID file maps each keyword to the current article's page ID, as JSON
+    {"keyword": page_id}. Returns counts by title and by page ID, the revision-create
+    denominator and the per-million rates for revision creates.
+    """
+    import json
+
+    variants = keyword_variants(terms)
+    page_ids_raw = json.loads(Path(page_ids_path).read_text(encoding="utf-8"))
+    page_ids = {int(pid): variants.get(keyword, keyword) for keyword, pid in page_ids_raw.items()}
+    with open_dump(dump) as fh:
+        by_title, by_page_id = count_keywords(fh, variants, page_ids)
+    with open_dump(dump) as fh:
+        denominator = revision_creates(fh)
+    rate = {}
+    for (keyword, entity, event_type), count in by_page_id.items():
+        if entity == "revision" and event_type == "create":
+            rate[keyword] = per_million(count, denominator)
+    return {
+        "dump": str(dump),
+        "revision_create_denominator": denominator,
+        "title_matches": {"|".join(k): v for k, v in sorted(by_title.items())},
+        "page_id_matches": {"|".join(k): v for k, v in sorted(by_page_id.items())},
+        "page_id_revision_create_per_million": dict(sorted(rate.items())),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Keyword counts from one MediaWiki history dump month.")
+    parser.add_argument("--dump", required=True, help="monthly .tsv.bz2 history file")
+    parser.add_argument("--terms", required=True, help="terms.tsv: keyword, pipe-separated titles, group")
+    parser.add_argument("--page-ids", required=True, help="JSON {keyword: current page ID}")
+    parser.add_argument("--out", required=True, help="output JSON path")
+    args = parser.parse_args(argv)
+    result = run_month(args.dump, args.terms, args.page_ids)
+    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"denominator {result['revision_create_denominator']} -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+API_URL = "https://en.wikipedia.org/w/api.php"
+API_USER_AGENT = "pageview-research-client/1.0 (generic research sample; contact not provided)"
+
+
+def _api_fetch(params: dict) -> dict:
+    """GET one Wikimedia API query, honouring Retry-After on HTTP 429."""
+    import json
+    import time
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    url = API_URL + "?" + urllib.parse.urlencode(params)
+    for attempt in range(5):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": API_USER_AGENT})
+            return json.load(urllib.request.urlopen(request, timeout=60))
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 4:
+                raise
+            time.sleep(min(int(error.headers.get("Retry-After", "30")), 600))
+    raise RuntimeError("unreachable")
+
+
+def resolve_page_ids(keywords: dict[str, str], fetch=_api_fetch, batch: int = 50) -> dict[str, int]:
+    """Map each keyword to the page ID of its current article, following redirects.
+
+    `keywords` maps keyword name to its current title. Titles that do not resolve to an
+    existing page are left out of the result, so the caller can report them.
+    """
+    def norm(title: str) -> str:
+        return title.replace("_", " ")
+
+    titles = list(keywords.values())
+    resolved: dict[str, int] = {}
+    for start in range(0, len(titles), batch):
+        chunk = titles[start:start + batch]
+        data = fetch({"action": "query", "titles": "|".join(chunk), "redirects": "1",
+                      "format": "json", "formatversion": "2"})
+        redirects = {norm(r["from"]): norm(r["to"]) for r in data.get("query", {}).get("redirects", [])}
+        pages = {norm(p["title"]): p["pageid"] for p in data.get("query", {}).get("pages", []) if "pageid" in p}
+        for keyword, title in keywords.items():
+            if title not in chunk:
+                continue
+            target = redirects.get(norm(title), norm(title))
+            if target in pages:
+                resolved[keyword] = pages[target]
+    return resolved
+
+
+def resolve_main(argv: list[str] | None = None) -> int:
+    """Write a keyword page-ID JSON file from a terms file."""
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Resolve keyword page IDs from the Wikipedia API.")
+    parser.add_argument("--terms", required=True, help="terms.tsv: keyword, pipe-separated titles, group")
+    parser.add_argument("--out", required=True, help="output JSON path {keyword: page ID}")
+    args = parser.parse_args(argv)
+    keywords = {}
+    for row in csv.reader(Path(args.terms).open(encoding="utf-8"), delimiter="\t"):
+        if len(row) >= 2 and row[1]:
+            keywords[row[0]] = row[1].split("|")[0]
+    resolved = resolve_page_ids(keywords)
+    Path(args.out).write_text(json.dumps(resolved, indent=1, ensure_ascii=False), encoding="utf-8")
+    missing = sorted(set(keywords) - set(resolved))
+    print(f"resolved {len(resolved)} of {len(keywords)}; unresolved: {missing}")
+    return 0
