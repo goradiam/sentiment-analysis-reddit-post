@@ -71,3 +71,25 @@ Recommend Option A for any model work, and Option C for this sample. Option B ne
 - Confirm the licence for the source dataset, and whether labelled outputs can be shared.
 - Report how many rows were dropped and why (missing exposures, unknown news IDs, malformed tokens).
 - Keep the labelled set separate from the drift report, so an aggregate trend is never read as a label.
+
+## MediaWiki history: keyword edit counts (August 2018 and August 2024)
+
+Status: exploratory. Scripts are in a scratch folder and are not in the repo yet; they need tests first.
+
+Steps:
+1. Download one monthly enwiki file from the MediaWiki history dump (`2026-11.enwiki.YYYY-MM.tsv.bz2`). Each file is 0.5 to 0.5 GB compressed. The file has no header row; columns are positional.
+2. Stream the file. For each row, keep it when the entity is `revision` or `page` and the historical or current page title equals a keyword title (spaces or underscores).
+3. Count events per title, entity and event type.
+4. Count all `revision|create` events in the month to get the denominator. August 2018: 4,601,984. August 2024: 5,465,097.
+5. Normalise to revisions per million.
+
+Results (revision-create events per million revisions, 2018 then 2024): PSV Eindhoven 7.6 then 3.5; CD-i 5.4 then 0; ProPublica 5.9 then 1.1; Compact disc 4.3 then 3.7; Health technology 3.9 then 0; Grundig 1.3 then 2.4; NXP Semiconductors 1.1 then 2.4; Philips 1.1 then 1.5; ASML Holding 0.2 then 0.7; Respironics 0.4 then 0.
+
+Cross-validation for Philips: the Wikipedia API gives the revision IDs for the current `Philips` article.
+- August 2018: the API has 4 revisions; all 4 are in the dump. The dump has 1 extra.
+- August 2024: the API has 6 revisions; all 6 are in the dump. The dump has 2 extra.
+- The extra revisions are on different page IDs that carried the title "Philips" at the time. Matching by title alone over-counts.
+
+Fix to apply before any count is reported: match on the page ID of the current article as well as the title, and report page-ID matches separately from title matches.
+
+Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used; the 2026-03 file is held out.
