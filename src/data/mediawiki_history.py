@@ -18,7 +18,9 @@ EVENT_TYPE = 3
 PAGE_ID = 28
 TITLE_HISTORICAL = 29
 TITLE_CURRENT = 30
-MIN_FIELDS = TITLE_CURRENT + 1
+NAMESPACE_HISTORICAL = 31  # 0 is the article (main) namespace
+ARTICLE_NAMESPACE = 0
+MIN_FIELDS = NAMESPACE_HISTORICAL + 1
 PAGE_ENTITIES = ("revision", "page")
 
 
@@ -29,6 +31,7 @@ class Event:
     page_id: int | None
     title_historical: str
     title_current: str
+    namespace: int
 
 
 def keyword_variants(terms_path: str | Path) -> dict[str, str]:
@@ -51,8 +54,9 @@ def parse_row(line: str) -> Event | None:
     if len(fields) < MIN_FIELDS:
         return None
     page_id = int(fields[PAGE_ID]) if fields[PAGE_ID].isdigit() else None
+    namespace = int(fields[NAMESPACE_HISTORICAL]) if fields[NAMESPACE_HISTORICAL].isdigit() else -1
     return Event(fields[ENTITY], fields[EVENT_TYPE], page_id,
-                 fields[TITLE_HISTORICAL], fields[TITLE_CURRENT])
+                 fields[TITLE_HISTORICAL], fields[TITLE_CURRENT], namespace)
 
 
 def open_dump(path: str | Path):
@@ -79,12 +83,18 @@ def count_keywords(lines, variants: dict[str, str], page_ids: dict[int, str]) ->
     return by_title, by_page_id
 
 
-def revision_creates(lines) -> int:
-    """Number of revision-create events: the denominator for normalisation."""
+def revision_creates(lines, namespace: int | None = ARTICLE_NAMESPACE) -> int:
+    """Revision-create events in one namespace (article namespace by default).
+
+    The article namespace is the denominator: talk, user and draft edits are not
+    article activity. Pass namespace=None to count every namespace.
+    """
     total = 0
     for line in lines:
         event = parse_row(line)
-        if event is not None and event.entity == "revision" and event.event_type == "create":
+        if event is None or event.entity != "revision" or event.event_type != "create":
+            continue
+        if namespace is None or event.namespace == namespace:
             total += 1
     return total
 
@@ -110,7 +120,7 @@ def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) ->
     with open_dump(dump) as fh:
         by_title, by_page_id = count_keywords(fh, variants, page_ids)
     with open_dump(dump) as fh:
-        denominator = revision_creates(fh)
+        denominator = revision_creates(fh)  # article namespace
     rate = {}
     for (keyword, entity, event_type), count in by_page_id.items():
         if entity == "revision" and event_type == "create":
@@ -118,6 +128,7 @@ def run_month(dump: str | Path, terms: str | Path, page_ids_path: str | Path) ->
     return {
         "dump": str(dump),
         "revision_create_denominator": denominator,
+        "denominator_namespace": ARTICLE_NAMESPACE,
         "title_matches": {"|".join(k): v for k, v in sorted(by_title.items())},
         "page_id_matches": {"|".join(k): v for k, v in sorted(by_page_id.items())},
         "page_id_revision_create_per_million": dict(sorted(rate.items())),
