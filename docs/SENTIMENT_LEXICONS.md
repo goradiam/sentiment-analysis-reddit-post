@@ -39,6 +39,17 @@ Read from the repository's `afinn/data` folder (the `master` branch):
 
 Open: a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
 
+## SentiWordNet word-list file: read
+
+Read from `data/SentiWordNet_3.0.0.txt` on the `master` branch (13 MB; read through its raw file URL):
+
+- **Licence in the file header:** "SentiWordNet is distributed under the Attribution-ShareAlike 4.0 Unported (CC BY-SA 4.0) license", with the CC BY-SA 4.0 URL. The file itself names the licence, so this is the primary statement for the data file.
+- **Format:** tab-separated, one synset per line, after `#` comment lines. Columns: POS (a, n, v, r), synset ID, PosScore, NegScore, SynsetTerms (words with sense numbers, e.g. `word#1`), and Gloss (a dictionary definition, often with example sentences).
+- **Note on glosses:** the glosses and synset terms come from WordNet. Using them, we keep WordNet's attribution with SentiWordNet's.
+- **Scores:** PosScore and NegScore are per synset, each from 0 to 1. ObjScore = 1 − (PosScore + NegScore).
+
+Consequence: any derived sentiment list from this file must carry CC BY-SA 4.0 and attribute SentiWordNet (Esuli, Sebastiani) and WordNet.
+
 ## Decisions
 
 - The project's current outputs use no lexicon, so nothing changes in `main` by this document.
