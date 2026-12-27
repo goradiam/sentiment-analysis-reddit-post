@@ -256,3 +256,25 @@ def test_each_title_of_a_keyword_keeps_its_own_article():
     assert selected == {("Ventilator", "Ventilator"): [261803], ("Ventilator", "Mechanical_ventilation"): [279711]}
     counts = count_selected(lines, selected)
     assert counts[("Ventilator", "revision", "create")] == 3
+
+
+def test_deleted_pages_are_not_selected():
+    from src.data.mediawiki_history import count_selected, monthly_candidates, select_article_pages
+
+    def padded(line, deleted):
+        fields = line.rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = "false"
+        fields[36] = "true" if deleted else "false"
+        fields[37] = "2018-08-04 20:07:28.0"
+        return "\t".join(fields) + "\n"
+
+    lines = [
+        padded(row("revision", "create", 58070624, "Philips_Respironics", "Philips_Respironics"), deleted=True),
+        padded(row("revision", "create", 147968, "Respironics", "Respironics"), deleted=False),
+    ]
+    titles = {"Respironics": ("Respironics", "Respironics"),
+              "Philips_Respironics": ("Respironics", "Philips_Respironics")}
+    selected = select_article_pages(monthly_candidates(lines, titles), "2018-08")
+    assert selected == {("Respironics", "Respironics"): [147968]}
+    assert count_selected(lines, selected)[("Respironics", "revision", "create")] == 1
