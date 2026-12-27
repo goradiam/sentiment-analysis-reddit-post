@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "samples" / "article_pipeline"))
 
-from run_sample import CANDIDATE_SPECS, choose_best, run_candidates  # noqa: E402
+from src.models.actor_critic import CANDIDATE_SPECS, choose_best, run_candidates  # noqa: E402
 from src.data.ingestion import demo_frame  # noqa: E402
 from src.models.critic import VERDICTS  # noqa: E402
 
