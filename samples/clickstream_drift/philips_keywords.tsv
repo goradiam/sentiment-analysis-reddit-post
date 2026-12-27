@@ -10,7 +10,7 @@ Exor (company)	shareholder	Exor_(company)	19997	10741	22294	14451	15493	9820
 Eindhoven	place	Eindhoven	20074	4258	16579	4932	13538	4050
 NXP Semiconductors	partner/peer	NXP_Semiconductors	16291	2952	13185	2454	11311	1744
 Peter Navarro	politics	Peter_Navarro	32204	7338	19114	1869	10736	1001
-CD-i	product	CD-i	0	0	10113	3451	8984	3183
+CD-i	product	CD-i	9141	3584	10113	3451	8984	3183
 Ventilator	device	Ventilator|Mechanical_ventilation	22295	2525	16457	1866	7841	990
 CPAP	device	Continuous_positive_airway_pressure	25964	3661	12740	1754	7785	1147
 Home appliance	category	Home_appliance	16686	3365	15178	3186	7425	2959
@@ -20,9 +20,9 @@ Grundig	competitor	Grundig	6113	1247	6220	1526	4069	1017
 Signify N.V.	company	Signify_N.V.|Philips_Lighting	0	0	4099	730	3263	570
 Hillhouse Investment	investor	Hillhouse_Investment	0	0	3551	640	3079	611
 Gerard Philips	founder family	Gerard_Philips	2932	722	2926	966	2733	1014
-Health technology	category	Health_technology	0	0	4554	169	2006	136
+Health technology	category	Health_technology	5866	10	4554	169	2006	136
 Anton Philips	founder family	Anton_Philips	1059	282	1921	678	1871	720
-Philips Norelco	consumer product	Philips_Norelco	0	0	2221	408	1312	342
+Philips Norelco	consumer product	Philips_Norelco	2201	350	2221	408	1312	342
 Frits Philips	founder family	Frits_Philips	1300	219	1566	362	1054	236
 Lumileds	lighting	Lumileds	2985	324	1375	126	1044	113
 Respironics	recall/product	Philips_Respironics|Respironics	1785	122	793	77	867	43

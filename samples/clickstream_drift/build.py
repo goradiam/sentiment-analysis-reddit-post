@@ -16,6 +16,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from src.data.title_periods import PERIODS, load_overrides, period_terms  # noqa: E402
 from src.monitoring.clickstream_drift import (  # noqa: E402
     drift_report, load_terms, read_month, title_map,
 )
@@ -74,16 +75,20 @@ def main() -> None:
     parser.add_argument("--months", nargs="+", default=DEFAULT_MONTHS)
     args = parser.parse_args()
     terms = load_terms(HERE / "terms.tsv")
-    mapping = title_map(terms)
+    overrides = load_overrides(HERE / "terms_by_period.tsv")
+    terms_by_month = {}
     data = {}
     for month in args.months:
+        # Months in the title map use their own titles; other months use terms.tsv.
+        month_terms = period_terms(terms, overrides, month) if month in PERIODS else terms
+        terms_by_month[month] = month_terms
         path = Path(args.dumps_dir) / f"clickstream-enwiki-{month}.tsv.gz"
-        data[month] = read_month(path, mapping, month=month)
+        data[month] = read_month(path, title_map(month_terms), month=month)
         print(f"{month}: total clicks {data[month].total:,}")
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     write_keyword_table(out / "philips_keywords.tsv", terms, args.months, data)
-    report = drift_report(terms, args.months, data)
+    report = drift_report(terms, args.months, data, terms_by_month)
     (out / "drift_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     write_summary(out / "drift_summary.md", report)
     print(f"wrote {out / 'philips_keywords.tsv'}, drift_summary.md, drift_metrics.json")

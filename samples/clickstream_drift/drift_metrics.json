@@ -6,12 +6,12 @@
   ],
   "pairs": {
     "2018-08_vs_2024-08": {
-      "total_variation": 0.2184,
-      "jensen_shannon": 0.0955
+      "total_variation": 0.1937,
+      "jensen_shannon": 0.0758
     },
     "2018-08_vs_2026-03": {
-      "total_variation": 0.2781,
-      "jensen_shannon": 0.1221
+      "total_variation": 0.2597,
+      "jensen_shannon": 0.1028
     },
     "2024-08_vs_2026-03": {
       "total_variation": 0.0911,
@@ -100,14 +100,6 @@
       }
     },
     {
-      "keyword": "CD-i",
-      "per_million_inbound": {
-        "2018-08": 0.0,
-        "2024-08": 1.45,
-        "2026-03": 1.46
-      }
-    },
-    {
       "keyword": "Home appliance",
       "per_million_inbound": {
         "2018-08": 2.44,
@@ -148,6 +140,14 @@
       }
     },
     {
+      "keyword": "Health technology",
+      "per_million_inbound": {
+        "2018-08": 0.86,
+        "2024-08": 0.65,
+        "2026-03": 0.33
+      }
+    },
+    {
       "keyword": "Hillhouse Investment",
       "per_million_inbound": {
         "2018-08": 0.0,
@@ -164,14 +164,6 @@
       }
     },
     {
-      "keyword": "Health technology",
-      "per_million_inbound": {
-        "2018-08": 0.0,
-        "2024-08": 0.65,
-        "2026-03": 0.33
-      }
-    },
-    {
       "keyword": "Lumileds",
       "per_million_inbound": {
         "2018-08": 0.44,
@@ -185,14 +177,6 @@
         "2018-08": 0.89,
         "2024-08": 0.89,
         "2026-03": 0.66
-      }
-    },
-    {
-      "keyword": "Philips Norelco",
-      "per_million_inbound": {
-        "2018-08": 0.0,
-        "2024-08": 0.32,
-        "2026-03": 0.21
       }
     },
     {
@@ -217,6 +201,22 @@
         "2018-08": 0.26,
         "2024-08": 0.11,
         "2026-03": 0.14
+      }
+    },
+    {
+      "keyword": "CD-i",
+      "per_million_inbound": {
+        "2018-08": 1.34,
+        "2024-08": 1.45,
+        "2026-03": 1.46
+      }
+    },
+    {
+      "keyword": "Philips Norelco",
+      "per_million_inbound": {
+        "2018-08": 0.32,
+        "2024-08": 0.32,
+        "2026-03": 0.21
       }
     },
     {
@@ -286,9 +286,8 @@
       "Hillhouse_Investment",
       "Philips_Electronics",
       "Philips_Lighting",
-      "Philips_Norelco",
       "Philips_Respironics",
-      "Signify_N.V.",
+      "Signify_(company)",
       "Ventilator"
     ],
     "2024-08": [
