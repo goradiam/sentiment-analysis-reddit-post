@@ -203,3 +203,32 @@ def test_count_keywords_restricts_to_namespace():
     everything, _ = count_keywords(lines, variants, {100: "Philips"})
     assert article[("Philips", "revision", "create")] == 1
     assert everything[("Philips", "revision", "create")] == 1
+
+
+def test_selection_prefers_the_active_non_redirect_page():
+    from src.data.mediawiki_history import monthly_candidates, select_article_pages
+
+    def page_row(page_id, title, redirect, created):
+        fields = row("revision", "create", page_id, title, title).rstrip("\n").split("\t")
+        fields += [""] * (40 - len(fields))
+        fields[35] = redirect
+        fields[37] = created
+        return "\t".join(fields) + "\n"
+
+    lines = [
+        page_row(10, "NXP", "true", "2005-01-01 00:00:00.0"),                 # old redirect
+        page_row(11, "NXP_Semiconductors", "false", "2010-01-01 00:00:00.0"),  # article
+        page_row(11, "NXP_Semiconductors", "false", "2010-01-01 00:00:00.0"),
+    ]
+    variants = {"NXP": "NXP Semiconductors", "NXP_Semiconductors": "NXP Semiconductors"}
+    assert select_article_pages(monthly_candidates(lines, variants)) == {"NXP Semiconductors": 11}
+
+
+def test_count_selected_counts_only_the_chosen_page():
+    from src.data.mediawiki_history import count_selected
+    lines = [
+        row("revision", "create", 11, "NXP_Semiconductors", "NXP_Semiconductors"),
+        row("revision", "create", 99, "NXP_Semiconductors", "NXP_Semiconductors"),
+    ]
+    counts = count_selected(lines, {}, {"NXP Semiconductors": 11})
+    assert counts[("NXP Semiconductors", "revision", "create")] == 1
