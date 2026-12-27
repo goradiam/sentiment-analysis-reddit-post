@@ -9,9 +9,9 @@ from src.data.mediawiki_history import (
 TERMS = Path(__file__).resolve().parents[1] / "samples" / "clickstream_drift" / "terms.tsv"
 
 
-def row(entity, etype, page_id, title_hist, title_now, comment="x"):
+def row(entity, etype, page_id, title_hist, title_now, comment="x", namespace=0):
     """Build a row with the fields the module reads, at their schema positions."""
-    fields = [""] * 31
+    fields = [""] * 32
     fields[0] = "enwiki"
     fields[2] = entity
     fields[3] = etype
@@ -20,12 +20,13 @@ def row(entity, etype, page_id, title_hist, title_now, comment="x"):
     fields[28] = str(page_id) if page_id is not None else ""
     fields[29] = title_hist
     fields[30] = title_now
+    fields[31] = str(namespace)
     return "\t".join(fields) + "\n"
 
 
 def test_parse_row_reads_the_documented_positions():
     event = parse_row(row("revision", "create", 953786, "Philips", "Philips"))
-    assert event == Event("revision", "create", 953786, "Philips", "Philips")
+    assert event == Event("revision", "create", 953786, "Philips", "Philips", 0)
 
 
 def test_parse_row_returns_none_for_short_rows():
@@ -87,6 +88,21 @@ def test_revision_creates_counts_only_revision_create_events():
         row("user", "create", None, "", ""),
     ]
     assert revision_creates(lines) == 2
+
+
+def test_denominator_counts_article_namespace_only():
+    lines = [
+        row("revision", "create", 1, "A", "A", namespace=0),
+        row("revision", "create", 2, "Talk:A", "Talk:A", namespace=1),
+        row("revision", "create", 3, "User:A", "User:A", namespace=2),
+    ]
+    assert revision_creates(lines) == 1
+    assert revision_creates(lines, namespace=None) == 3
+
+
+def test_namespace_is_read_from_its_position():
+    event = parse_row(row("revision", "create", 9, "X", "X", namespace=4))
+    assert event.namespace == 4
 
 
 def test_per_million_normalises_counts():
@@ -170,4 +186,6 @@ def test_real_dump_rows_fixture_counts():
     assert by_page_id[("Philips", "revision", "create")] == 4
     assert by_page_id[("Respironics", "revision", "create")] == 2
     with FIXTURE.open(encoding="utf-8") as fh:
-        assert revision_creates(fh) == 26
+        assert revision_creates(fh) == 23  # article namespace; three talk-page creates excluded
+    with FIXTURE.open(encoding="utf-8") as fh:
+        assert revision_creates(fh, namespace=None) == 26
