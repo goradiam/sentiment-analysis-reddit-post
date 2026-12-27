@@ -51,7 +51,11 @@ Secondary statements disagree:
 - The `stdlib` documentation says the data is under **ODC-By 1.0** (Open Data Commons Attribution), with the contents under **CC BY 4.0**, and the software under Apache 2.0.
 - The DTU open-data portal (sprogteknologi.dk) lists the AFINN dataset as **Apache 2.0**.
 
-So the authors have not published a licence statement that we could find. The three secondary sources give different licences. Before any use in a shared output, get a written statement from the authors or read the zip's contents. Until then, the working assumption stays ODbL (the most restrictive of the sources), and we should not publish a derivative word list.
+So the authors have not published a licence statement for the word list that we could find.
+
+**Likely licence: Apache 2.0.** The repository licence (Apache 2.0) covers every file in it, including `afinn/data`, and the folder has no licence file of its own. The DTU portal also lists Apache 2.0. The ODbL claim comes only from a third-party package. Under Apache 2.0 the word list may be used, modified and redistributed, including derived lists, with no share-alike. We must keep the licence and copyright notices and mark changes. Apache 2.0 is normally a software licence, so the authors should confirm that it applies to the word-list data.
+
+Working position: Apache 2.0 is the likely authors' licence, and ODbL is the cautious reading until the authors confirm it in writing or the zip's contents are read. The three secondary sources give different licences. Before any use in a shared output, get a written statement from the authors or read the zip's contents. Until then, the working assumption stays ODbL (the most restrictive of the sources), and we should not publish a derivative word list.
 
 Open: a licence statement from the authors for the word list itself. Until one is found, treat the ODbL terms as the working assumption and get a legal read before publishing a derivative.
 
