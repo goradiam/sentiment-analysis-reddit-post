@@ -77,7 +77,8 @@ socialpulse-ai/
 ├── docs/
 │   ├── NLP_README.md                  # NLP approach, pros/cons, language support
 │   ├── SENTIMENT_DATA_OPTIONS.md      # Reddit's rules and which datasets may be used
-│   └── SENTIMENT_MODEL_REVIEW.md      # What the model numbers can and cannot support
+│   ├── SENTIMENT_MODEL_REVIEW.md      # What the model numbers can and cannot support
+│   └── UNUSED_WIKIPEDIA_METHODS.md    # Papers, blogs and tools not used yet
 ├── docker/                            # Optional container packaging
 │   ├── Dockerfile.api
 │   ├── Dockerfile.dashboard
