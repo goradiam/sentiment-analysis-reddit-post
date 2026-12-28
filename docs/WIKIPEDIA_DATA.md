@@ -94,4 +94,4 @@ Moves can split one article's views across two titles. The logging dump records 
 
 ## 8. Licence
 
-Wikipedia text and dumps are published under CC BY-SA 4.0. Check the licence before publishing anything derived from them, including labelled datasets.
+Wikipedia text, including the text dumps, is published under CC BY-SA 4.0. The analytics datasets (clickstream, pageviews, MediaWiki history) are CC0. See `docs/LICENCE_RISK_REGISTER.md`. Check the licence before publishing anything derived from them, including labelled datasets.

@@ -66,14 +66,16 @@ Keyword changes of 2 or more between the months, matched to logged moves in the 
 
 Monthly pageviews (all-access, all-agents) for each keyword's first title in `terms.tsv`, for 2018-08 and 2024-08 only. Results: `pageviews.json` is kept in the scratchpad (not committed). Only two months are compared, so this is a descriptive comparison, not a correlation.
 
-- 28 keywords have views in both months. Three have no article under their current title in 2018-08 (Hillhouse Investment, Philips Norelco, Signify N.V.).
+- 28 keywords have views in both months. Three returned no pageview data for that title in 2018-08 (Hillhouse Investment, Philips Norelco, Signify N.V.).
 - Among the keywords whose count changed between the months, the direction of the count change matches the direction of the pageview change in 12 cases and differs in 9.
-- The largest disagreements: CD-i (views 2,088 to 9,966, count 23 to 0) and Cassette tape (views 1,419 to 30,637, count 5 to 6). Respironics (views 247 to 29) and Health technology (views 4,280 to 7,432, count 16 to 0) also disagree in direction. The dump does not say why; the logged move for CD-i (2019) is one candidate, not a confirmed cause.
+- Directions differ for CD-i, Exor (company), FDA, Frits Philips, Gerard Philips, Health technology, NXP Semiconductors, Peter Navarro and Philips. Most of these rest on changes of one to three edits.
+- **Title limit:** views were fetched for the first title in `terms.tsv` only, not for the title in use that month. CD-i was at `Philips_CD-i` in 2018-08, so its 2018 views (2,088) are not the article's full views. Ventilator, ASML Holding, Respironics and Philips also have a second title that was not added. Read the view changes for these keywords as unreliable until the titles are combined.
 - Edit counts and pageviews measure different things. The comparison shows where they diverge, not which one is right.
 
 ## Reading the results
 
 - The headline counts are stable under the selection rules. Two keywords (Health technology and Respironics, 2018-08) depend on the rules by one event each.
-- The common change across all articles (the basket) is larger than most keyword changes. Keyword changes should be read against the basket.
+- The basket's median fell by about 28%, but single basket articles range from 0.10 to 5.4 times their 2018 rate. Every keyword ratio (0.19 to 3.45 before adjustment) falls inside that range, so no keyword change stands out from ordinary article-level variation.
+- The basket only holds articles with at least 20 edits in both months, so it is busier than most keywords and is not a like-for-like control.
 - Low-count keywords are not reliable for ratios.
 - These are edit counts, not readership. The pageview comparison is two points per keyword and does not establish a relationship.
