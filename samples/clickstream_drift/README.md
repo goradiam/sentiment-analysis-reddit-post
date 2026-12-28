@@ -59,7 +59,7 @@ Decision: the labelled data for model work comes from MIND (news clicks, with im
 
 - **MIND track (labelling):** use the MIND impression log to build click labels. Each shown item becomes one row with a 0 or 1 label. Results are aggregate only (rates by category and position), under the MIND licence above.
 - **Wikipedia track (counts):** the keyword counts in the sections above. No labels are created from Wikipedia data here. Any Wikipedia-derived text would fall under CC BY-SA and needs its own licence check first.
-- **Held-out rule:** the blind month (2026-03) is not used to build labels, choose thresholds or report results on either track.
+- **Held-out rule:** the blind month (2026-08, see `docs/BLIND_MONTH_TEST_PLAN.md`) is not used to build labels, choose thresholds or report results on either track.
 - **Code:** the labelling module and its tests are restored (`claude/rebuild-labelling-code`). No MIND file is committed.
 - **Before any MIND run:** confirm the use is non-commercial research, and that only aggregate outputs will be published.
 
@@ -103,7 +103,7 @@ Cross-validation for Philips: the Wikipedia API gives the revision IDs for the c
 
 Applied: the counts now use the selected article pages for each title and month, not title matches alone (see the current results below).
 
-Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used. The held-out month (2026-03) is not used for any output, label, threshold or title choice.
+Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used. The blind month (2026-08) and the retired one (2026-03) are not used for any output, label, threshold or title choice.
 
 ### Checklist: events that break keyword-to-article links
 

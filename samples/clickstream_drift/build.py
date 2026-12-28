@@ -21,7 +21,7 @@ from src.monitoring.clickstream_drift import (  # noqa: E402
     drift_report, load_terms, read_month, title_map,
 )
 
-# Sampling months only. 2026-03 is the held-out blind month and is not used here.
+# Sampling months only. The blind month is 2026-08 (docs/BLIND_MONTH_TEST_PLAN.md); 2026-03 is retired and unused.
 DEFAULT_MONTHS = ["2018-08", "2024-08"]
 
 

@@ -1,10 +1,10 @@
 # Blind-month test plan
 
-Status: **DRAFT, not frozen.** Written 2026-12-28 from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write it. The plan takes effect once the owner approves it and the freeze steps below are done.
+Status: **APPROVED 2026-12-28 by the repository owner, not yet frozen.** Blind month: **2026-08**. Written from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write it. The pass rules below are fixed. The plan takes effect once the freeze steps are done.
 
-## Decision needed: which month is blind
+## Why 2026-08 and not 2026-03
 
-**Recommendation: use 2026-08, and retire 2026-03 as the blind month.**
+**Decision: use 2026-08. 2026-03 is retired as the blind month.** It stays unused in outputs.
 
 | | 2026-03 | 2026-08 |
 |---|---|---|
@@ -14,10 +14,6 @@ Status: **DRAFT, not frozen.** Written 2026-12-28 from the two sampling months o
 | Titles | One title was once chosen using March evidence | Untouched |
 | Season | March, against two Augusts | August, like both sampling months |
 | Files available | Yes | Yes |
-
-If 2026-03 is kept, tests 1 and 2 are only partly blind, because readership was seen and edits were not. Test 3 is not blind at all and must be reported as descriptive. The report must say so.
-
-The rest of this plan assumes 2026-08.
 
 ## What is being tested
 
