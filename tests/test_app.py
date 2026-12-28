@@ -82,7 +82,13 @@ def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     notes = pd.read_csv(ROOT / "data" / "static" / "wikipedia_peak_notes.csv", keep_default_na=False)
     trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")
     assert len(notes.merge(trends, on=["keyword", "month"])) == len(notes)
-    assert set(notes["status"]) <= {"likely", "not found"}
+    assert set(notes["status"]) <= {"likely", "not found", "article created"}
     assert all(note.source.startswith("https://") for note in notes.itertuples() if note.status == "likely")
     app = _run(workdir)
     assert any("June 2020 (likely cause)" in item.value for item in app.markdown)
+
+
+def test_signify_chart_says_its_article_is_new(workdir):
+    app = _run(workdir)
+    next(box for box in app.multiselect if box.label == "Topics to compare").set_value(["Signify N.V."]).run()
+    assert not app.exception and any("created on 26 January 2021" in item.value for item in app.markdown)
