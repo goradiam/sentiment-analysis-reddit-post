@@ -1,5 +1,7 @@
 # Wikipedia ideas we found but have not used
 
+> Work on this list has started. See `WIKIPEDIA_METHODS_PLAN.md`.
+
 Listed 2026-12-28 from this project's own notes and searches. No new sources were read for this list.
 
 **How each was read:** *Extract* = long excerpts of the paper. *Snippet* = only a short search excerpt or abstract. **Nothing here was read in full, so read the source before building on it.**
