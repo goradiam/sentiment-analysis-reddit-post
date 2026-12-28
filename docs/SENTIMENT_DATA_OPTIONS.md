@@ -47,7 +47,7 @@ A CC BY label covers what the dataset's makers own. It may not cover text that o
 
 | Step | What | Why |
 |---|---|---|
-| 1 | Write labelling rules for mixed posts, questions and sarcasm | Labels are only useful if two people would agree on them |
+| 1 | Write labelling rules for mixed posts, questions and sarcasm ([draft](LABELLING_RULES.md)) | Labels are only useful if two people would agree on them |
 | 2 | Build a test set of **300 short product comments**, about 100 per class, written by several people who agree in writing to their use | Clear rights, and it is about our products. It measures accuracy to about 5 points either way |
 | 3 | Have a second person label at least 100 of them without seeing the first labels | Shows how reliable the labels are |
 | 4 | Train on DynaSent round 2, kept outside the repository | Far more examples than 24 |

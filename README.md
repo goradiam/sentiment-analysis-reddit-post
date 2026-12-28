@@ -42,6 +42,7 @@ socialpulse-ai/
 │   ├── data/
 │   │   ├── __init__.py
 │   │   ├── ingestion.py               # Static dataset ingestion
+│   │   ├── labelling.py               # Checks the test set's comment and label files
 │   │   ├── preprocessing.py           # Text cleaning (regex)
 │   │   ├── prompt_guard.py            # Regex screening for bad input text
 │   │   └── validation.py              # Dataset checks
@@ -60,6 +61,7 @@ socialpulse-ai/
 │       ├── drift.py                   # Data and prediction drift checks
 │       └── metrics.py                 # Prometheus counters
 ├── data/
+│   ├── labelling/                     # Blank templates; real comments are ignored by git
 │   └── static/
 │       ├── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
 │       ├── wikipedia_attention.csv    # Real Wikipedia page views and edits per topic
@@ -76,6 +78,7 @@ socialpulse-ai/
 │   └── model_config.yaml
 ├── docs/
 │   ├── NLP_README.md                  # NLP approach, pros/cons, language support
+│   ├── LABELLING_RULES.md             # Draft rules for a 300-comment test set
 │   ├── SENTIMENT_DATA_OPTIONS.md      # Reddit's rules and which datasets may be used
 │   └── SENTIMENT_MODEL_REVIEW.md      # What the model numbers can and cannot support
 ├── docker/                            # Optional container packaging

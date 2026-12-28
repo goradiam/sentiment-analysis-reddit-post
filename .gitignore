@@ -37,3 +37,6 @@ data/clickstream/
 # Licence-restricted downloads: never commit (docs/LICENCE_RISK_REGISTER.md)
 data/mind/
 data/lexicons/
+
+# Real comments and labels for the test set: may contain personal data
+data/labelling/private/
