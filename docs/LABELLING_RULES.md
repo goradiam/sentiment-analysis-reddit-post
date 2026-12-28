@@ -94,6 +94,6 @@ python -m src.data.labelling --comments data/labelling/private/comments.csv --la
 
 It reports missing permission, duplicates, possible personal details, writers with too many comments, people labelling their own comments, the agreement between the two labellers, and which comments need a third person. It catches obvious email addresses, phone numbers and usernames only, so read the comments too.
 
-## The 24 bundled posts
+## The 24 invented example posts
 
-These rules differ from the labels in `data/static/reddit_posts.csv`. Five posts marked neutral there (005, 008, 016, 018 and 022) would be `mixed` here. They have not been changed, because the teaching demo and the published review rely on them.
+These rules differ from the labels in `tests/fixtures/made_up_posts.csv`. Five posts marked neutral there (005, 008, 016, 018 and 022) would be `mixed` here. They have not been changed, because the tests, the `learning` branch and the published review rely on them.

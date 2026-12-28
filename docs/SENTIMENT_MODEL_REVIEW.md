@@ -1,5 +1,7 @@
 # Sentiment model review
 
+> This reviews the classroom version, now on the [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) branch. The posts, dashboard tabs and `samples/sentiment_review/` files it names are there, not on `main`. It is kept here because it explains why `main` has no sentiment feature.
+
 Reviewed 2026-12-28.
 
 > **Update, same day: findings 3, 5 and 6 and part of 1 and 4 are fixed.** The text below describes the code as it was reviewed, and its line numbers refer to that version.

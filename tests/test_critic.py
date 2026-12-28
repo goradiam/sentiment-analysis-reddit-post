@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from src.data.ingestion import demo_frame, static_frame
+from made_up import posts_frame, tiny_frame
 from src.models.critic import placebo_macro_f1, review
 from src.models.train import build_model, train_model
 
@@ -36,7 +36,7 @@ def test_no_signal_over_placebo_is_not_satisfactory():
 
 
 def test_placebo_is_deterministic_and_uses_shuffled_labels():
-    frame = static_frame()
+    frame = posts_frame()
     x = frame["text"].astype(str)
     y = frame["sentiment"]
     first = placebo_macro_f1(build_model, x, y, x, y)
@@ -45,7 +45,7 @@ def test_placebo_is_deterministic_and_uses_shuffled_labels():
 
 
 def test_train_writes_audit_record(tmp_path):
-    train_model(demo_frame(), tmp_path / "model.joblib", permutations=3)
+    train_model(tiny_frame(), tmp_path / "model.joblib", permutations=3)
     record = json.loads((tmp_path / "audit.json").read_text(encoding="utf-8"))
     assert record["verdict"] in {"not_satisfactory", "satisfactory_with_caveats", "fully_satisfactory"}
     assert set(record["checks"]) == {
@@ -59,7 +59,7 @@ def test_train_writes_audit_record(tmp_path):
 def test_placebo_summary_averages_over_seeds():
     from src.models.critic import PLACEBO_SEEDS, placebo_summary
 
-    frame = static_frame()
+    frame = posts_frame()
     x = frame["text"].astype(str)
     y = frame["sentiment"]
     summary = placebo_summary(build_model, x, y, x, y)

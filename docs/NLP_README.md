@@ -2,6 +2,8 @@
 
 This note describes the text-processing and modelling choices in the project, what each one is good for, what it costs, and which languages it actually handles.
 
+> `main` keeps this code but ships no trained model. The demo model, its 24 invented posts and the sentiment dashboard are on the [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) branch.
+
 ## 1. What the pipeline does
 
 | Stage | Where | What it does |
@@ -17,14 +19,14 @@ This note describes the text-processing and modelling choices in the project, wh
 ## 2. Why these choices
 
 - **Regex cleaning** is deterministic, fast, and easy to test (`tests/test_core.py` checks it).
-- **TF-IDF + logistic regression** works on a very small labelled set, trains in seconds on CPU, needs no GPU or model download, and its coefficients can be shown in the dashboard's feature-importance tab.
+- **TF-IDF + logistic regression** works on a very small labelled set, trains in seconds on CPU, needs no GPU or model download, and its coefficients can be read directly.
 - **Bigrams** capture short phrases such as "not good" and "easy to clean" that single words miss.
-- **`class_weight="balanced"`** stops the majority class from dominating when labels are uneven (the bundled data has 9 positive, 8 neutral, 7 negative rows).
+- **`class_weight="balanced"`** stops the majority class from dominating when labels are uneven (the invented examples have 9 positive, 8 neutral, 7 negative rows).
 
 ## 3. Pros
 
 - Transparent: every prediction can be traced to weighted words and phrases.
-- Lightweight: no external model or network call at inference, which keeps the API and Streamlit app simple to deploy.
+- Lightweight: no external model or network call at inference, which keeps the API simple to deploy.
 - Reproducible: fixed `random_state=42` and stratified splits.
 - Easy to extend: the cleaning and feature steps are small, separate functions.
 - Guarded input: the regex screening in `prompt_guard.py` blocks obvious junk before it reaches the model.
@@ -32,7 +34,7 @@ This note describes the text-processing and modelling choices in the project, wh
 ## 4. Cons and limitations
 
 ### Modelling
-- **Very small training data.** The bundled dataset has 24 labelled posts. Accuracy and F1 numbers from it are not reliable estimates of real performance.
+- **Very small training data.** The only labelled posts so far are 24 invented ones. Accuracy and F1 numbers from them are not reliable estimates of real performance.
 - **No understanding of context.** TF-IDF ignores word order beyond bigrams, so negation further apart than two words ("not what I expected at all") and sarcasm are missed.
 - **Vocabulary limit.** `max_features=10000` silently drops rarer terms, which matters for product names, slang and misspellings.
 - **Out-of-vocabulary words** get no weight. New product models or new slang are invisible until retraining.
@@ -43,7 +45,7 @@ This note describes the text-processing and modelling choices in the project, wh
 - **URLs and mentions are replaced by placeholder words** (`url`, `user`). They become features, which can make the model learn that "a post has a link" means something about sentiment.
 - **Emoji and punctuation** are mostly discarded by the default tokenizer. 😍 and 😡 carry strong sentiment that this pipeline cannot see.
 - **No spelling normalisation, stemming or lemmatisation.** "cleaned", "cleaning" and "clean" are separate features.
-- **No stopword handling in the model**, so common words add noise. The dashboard's word cloud uses the `wordcloud` package's English stopword list only for display.
+- **No stopword handling in the model**, so common words add noise.
 
 ### Monitoring
 - The drift tests use simple text statistics, not vocabulary or embedding drift. A change in topic can go unnoticed if the lengths and punctuation counts stay similar.
@@ -54,7 +56,7 @@ This note describes the text-processing and modelling choices in the project, wh
 
 | Language or script | Status | Why |
 |---|---|---|
-| English | Supported (intended) | Stopwords, examples, dataset and the tokenizer's word rules are all English-oriented. |
+| English | Supported (intended) | Examples and the tokenizer's word rules are all English-oriented. |
 | Other Latin-script European languages (French, German, Spanish, Portuguese, Italian) | Weak | The tokenizer handles accented letters as word characters, so text is not corrupted. But there is no language-specific stopword list, no stemming, and no training data, so the model has no learned knowledge of those words. Output is effectively random for these texts. |
 | Hindi, Chinese, Japanese, Arabic, Korean, Russian and other non-Latin scripts | Not supported | The default TF-IDF tokenizer splits on whitespace and `\w\w+`. Chinese and Japanese have no spaces between words, so they become huge single tokens or get dropped. Results are not meaningful. |
 | Code-mixed text (for example Hinglish, Spanglish) | Weak | English tokens are learned, but the other-language words are unknown and carry no weight. Sentiment words in the second language are ignored. |
@@ -70,7 +72,7 @@ Things that would be required before claiming multilingual support:
 ## 6. Practical advice for users of this project
 
 - Treat the sentiment output as a rough signal for English posts, and as a reviewed label for anything else.
-- Check the dashboard's "Feature importance" tab before trusting a surprising prediction. The weighted terms show what drove it.
+- Check the model's word weights before trusting a surprising prediction. They show what drove it.
 - If you add data, add labels for each language and class, and retrain; do not only add more English rows.
 - Keep the guard in `src/data/prompt_guard.py` in place. It is a regex filter, not a language check, so it will not catch non-English abuse or spam.
 

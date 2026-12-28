@@ -15,11 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: mkdir -p reports artifacts data/raw
-      - run: python -m src.data.ingestion --static --output data/raw/philips_social.csv
-      - run: python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
-      - name: Critic verdict gate
-        run: python -m src.models.gate --audit artifacts/audit.json --minimum satisfactory_with_caveats
+      - run: mkdir -p reports
       - name: Verify package imports
         run: python -c "from src.data.preprocessing import clean_text; from src.models.predict import predict; print(clean_text('CI import check'))"
       - name: Pylint report
@@ -32,21 +28,12 @@ jobs:
         with:
           name: quality-reports
           path: reports/
-      - name: Upload trained model
-        uses: actions/upload-artifact@v4
-        with:
-          name: trained-model
-          path: artifacts/
 
   docker:
     needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: trained-model
-          path: artifacts
       - run: docker build -f docker/Dockerfile.api -t socialpulse-ai-api:test .
       - run: docker build -f docker/Dockerfile.dashboard -t socialpulse-ai-dashboard:test .
       - run: docker compose -f docker/docker-compose.yml config

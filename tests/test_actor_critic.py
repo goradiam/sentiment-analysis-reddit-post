@@ -24,10 +24,10 @@ def test_choose_best_keeps_the_first_of_equal_runs():
 
 
 def test_run_candidates_on_static_data_is_deterministic_and_audited():
-    from src.data.ingestion import static_frame
+    from made_up import posts_frame
 
-    first = run_candidates(static_frame(), permutations=3)
-    second = run_candidates(static_frame(), permutations=3)
+    first = run_candidates(posts_frame(), permutations=3)
+    second = run_candidates(posts_frame(), permutations=3)
     assert [run["macro_f1"] for run in first] == [run["macro_f1"] for run in second]
     assert len(first) == len(CANDIDATE_SPECS)
     for run in first:

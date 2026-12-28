@@ -5,7 +5,7 @@ the run is checked against a placebo (shuffled labels) and simple sanity rules,
 and the result is written as an audit record next to the model.
 
 Training and CI use review_cross_validated(). The older review() scores a single holdout and is
-kept only for the cross-period sample: on 24 posts it passed about 1 in 4 runs with random labels.
+kept only for the cross-period check in evaluate.py: on 24 posts it passed about 1 in 4 runs with random labels.
 """
 from __future__ import annotations
 from collections.abc import Callable

@@ -8,8 +8,8 @@ WORKDIR /app
 
 # 1. Create the runtime user (with a home directory, used by Streamlit) and the writable runtime folders.
 RUN addgroup --system app && adduser --system --ingroup app --home /home/app app \
- && mkdir -p /app/artifacts /app/data \
- && chown -R app:app /app/artifacts /app/data
+ && mkdir -p /app/data \
+ && chown -R app:app /app/data
 
 COPY requirements-dashboard.txt ./requirements.txt
 
@@ -20,10 +20,8 @@ RUN python -m venv /home/app/.venv \
 
 # 3. Copy application code. COPY writes root-owned files, so the app user can read but not change them.
 COPY app.py ./app.py
-COPY src ./src
 COPY data/static ./data/static
 COPY .streamlit ./.streamlit
-COPY artifacts ./artifacts
 
 EXPOSE 8501
 HEALTHCHECK --interval=10s --timeout=3s --start-period=15s --retries=5 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2)"
