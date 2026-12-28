@@ -85,6 +85,19 @@ def test_monthly_table_shows_views_including_other_names(workdir):
     assert _run(workdir).dataframe[-1].value.loc["FDA", "2026-08"] == fda["views"] + fda["redirect_views"]
 
 
+def test_monthly_table_leaves_out_views_that_went_to_another_article(workdir):
+    saved = pd.read_csv(ROOT / "data" / "static" / "wikipedia_attention.csv").set_index(["keyword", "month"])
+    assert set(saved[saved["misdirected_views"] > 0].index) == {
+        ("Signify N.V.", "2018-08"), ("ASML Holding", "2018-08"), ("ASML Holding", "2024-08")}
+    app = _run(workdir)
+    table = app.dataframe[-1].value
+    assert pd.isna(table.loc["Signify N.V.", "2018-08"]) and table.loc["ASML Holding", "2018-08"] == 14390
+    assert table.loc["CPAP", "2018-08"] == 27274
+    next(box for box in app.selectbox if box.label == "Month").set_value("2018-08").run()
+    app.multiselect[0].set_value(["company"]).run()
+    assert not app.exception
+
+
 def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     notes = pd.read_csv(ROOT / "data" / "static" / "wikipedia_peak_notes.csv", keep_default_na=False)
     trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")

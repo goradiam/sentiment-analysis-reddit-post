@@ -35,6 +35,7 @@ from samples.validation.pageview_trends import RAW, titles
 from samples.validation.redirect_views import (
     LISTS, MIN_GAIN, MIN_TREND_SHIFT, PAUSE, VIEWS, by_month, change, underscore)
 
+END = "2026-12-01T00:00:00Z"
 TARGETS, RESULT = HERE / "redirect_targets.json", HERE / "redirect_targets_result.json"
 LOGGED = {
     "ASML": [["2010-01-01T00:00:00Z", "ASML"], ["2018-05-24T00:00:00Z", "ASML_(disambiguation)"], ["2026-03-28T00:00:00Z", "ASML"]],
@@ -109,6 +110,29 @@ def disagreements(history: dict, ids: dict, pages: dict, own: dict[str, set[str]
     return result
 
 
+def time_away(history: list[list], own: set[str], end: str) -> list[dict]:
+    """The stretches elsewhere, or none if they add up to less than a week."""
+    found = elsewhere(history, own, end)
+    return found if sum(stretch["days"] for stretch in found) >= MAX_ARTICLE_DAYS else []
+
+
+def was_away(month: str, stretches: list[dict]) -> bool:
+    """Whether a name led elsewhere in a month, even for one day."""
+    return any(s["start"][:7] <= month <= s["end"][:7] for s in stretches)
+
+
+def misdirected() -> dict[str, dict[str, list[dict]]]:
+    """Per topic, the names that led elsewhere and when. The dashboard leaves those months out."""
+    history, own = _load(TARGETS) | LOGGED, same_topic_names(_load(LISTS))
+    result: dict[str, dict[str, list[dict]]] = {}
+    for topic, added in saved_counted().items():
+        for name in titles()[topic] + added:
+            away = time_away(history[name], own[topic], END) if name in history else []
+            if away:
+                result.setdefault(topic, {})[name] = away
+    return result
+
+
 def fetch() -> None:
     saved = _load(TARGETS)
     wanted = wanted_names(_load(LISTS))
@@ -135,11 +159,10 @@ def report(lists: dict, views: dict, raw: dict, history: dict, end: str) -> dict
             before = sum(v for month, v in views[name].items() if month < first)
             if before and name in added:  # a main title was the article itself before it moved
                 early.append({"topic": topic, "name": name, "first_edit": history[name][0][0][:10], "views_before": before})
-            away = elsewhere(history[name], own[topic], end)
-            if sum(stretch["days"] for stretch in away) < MAX_ARTICLE_DAYS:
+            away = time_away(history[name], own[topic], end)
+            if not away:
                 continue
-            kept = {month: v for month, v in views[name].items()
-                    if not any(s["start"][:7] <= month <= s["end"][:7] for s in away)}
+            kept = {month: v for month, v in views[name].items() if not was_away(month, away)}
             cleaned[name] = kept
             moved.append({"topic": topic, "name": name, "elsewhere": away, "views": sum(views[name].values()),
                           "views_elsewhere": sum(views[name].values()) - sum(kept.values())})
@@ -166,7 +189,7 @@ def main(argv=None) -> None:
     missing = set(wanted_names(_load(LISTS))) - set(history)
     if missing:
         raise SystemExit(f"{len(missing)} names have no saved history yet; run --fetch")
-    result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history | LOGGED, "2026-12-01T00:00:00Z")
+    result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history | LOGGED, END)
     result["history_and_page_id_disagree"] = disagreements(
         history, _load(HERE / "redirect_page_ids.json"), _load(HERE / "redirect_pages.json"), same_topic_names(_load(LISTS)))
     RESULT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

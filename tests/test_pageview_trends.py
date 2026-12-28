@@ -50,8 +50,19 @@ def test_saved_table_matches_the_raw_data_and_the_august_results():
     assert saved.to_dict("records") == trends.saved_rows()
     plain = pd.DataFrame(trends.rows(raw))
     everything = pd.DataFrame(trends.rows(raw, "all-agents"))
-    assert len(saved) == len(plain) == len(everything)
-    assert (plain["views"] <= everything["views"]).all() and (plain["views"] <= saved["views"]).all()
+    assert len(plain) == len(everything) and (plain["views"] <= everything["views"]).all()
+    assert saved[saved["keyword"] == "Signify N.V."]["month"].min() == "2021-01"
+    corrected = {"Signify N.V.", "ASML Holding"}  # a main title led elsewhere for part of the time
+    both = saved.merge(plain, on=["keyword", "month"], how="outer")
+    both = both[~both["keyword"].isin(corrected)]
+    assert (both["views_x"] >= both["views_y"]).all()
     augusts = pd.read_csv("data/static/wikipedia_attention.csv").merge(everything, on=["keyword", "month"])
     assert len(augusts) == 93
     assert (augusts["views_x"] == augusts["views_y"]).all()
+
+
+def test_misdirected_months_of_a_main_title_are_left_out(monkeypatch):
+    from samples.validation import redirect_targets
+    monkeypatch.setattr(redirect_targets, "misdirected", lambda: {"T": {"Old": [{"start": "2018-02-03", "end": "2018-03-01"}]}})
+    raw = {"user": {"total": {}, "titles": {"Old": {"2018-01": 1, "2018-02": 2, "2018-03": 3, "2018-04": 4}, "New": {"2018-02": 5}}}}
+    assert trends.without_misdirected(raw)["user"]["titles"] == {"Old": {"2018-01": 1, "2018-04": 4}, "New": {"2018-02": 5}}

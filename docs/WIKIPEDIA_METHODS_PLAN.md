@@ -47,9 +47,10 @@ This differs slightly from the table above, which leaves out nothing but section
 
 In the monthly table, Compact disc now ranks just above Philips in August 2026 (54,051 against 53,938 views). Without the other names it was 45,010 against 52,015. The table includes bots, so a gap this small says nothing about readers.
 
-- **Some names led to a different article for part of the time.** See the next section. The dashboard still counts those views.
+- **Some names led to a different article for part of the time.** Those months are left out; see the next section.
 - **Steps 2 and 3 still use the main titles only**, so their results stay as first recorded.
-- **In `wikipedia_attention.csv` the recorded views are unchanged.** The added views are in their own column.
+- **In `wikipedia_attention.csv` the recorded views are unchanged.** The added views are in their own column, and so are the views that a main title sent elsewhere (`misdirected_views`).
+- **Steps 2 and 3 also still count the misdirected views** of "ASML" and "Philips Lighting". They were not rerun.
 
 ### Did the names always lead to the same topic?
 
@@ -81,6 +82,8 @@ Every main title was checked, and every added name with 500 views or more. Witho
 
 - **Signify has no 2018 figure without them.** What was counted for 2018 were visits to the Philips page. This confirms the advice not to compare it before and after January 2021.
 - **A list of meanings is not a different topic for every reader.** Many who looked up "ASML" probably wanted the company. The views are removed because we cannot tell.
+
+**The dashboard now leaves these months out**, since 2026-12-28. A month counts as misdirected even if the name led elsewhere for one day of it. Signify is blank for August 2018, and its chart starts in January 2021. "Change now" in the table above means before this correction.
 
 **How it was checked.** Three sources, because each one misses something:
 
