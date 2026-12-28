@@ -1,0 +1,47 @@
+import io
+import json
+from email.message import Message
+from urllib.error import HTTPError
+
+import pandas as pd
+
+from samples.validation import pageview_trends as trends
+
+
+def test_months_cross_year_ends():
+    assert trends.months("2018-11", "2019-02") == ["2018-11", "2018-12", "2019-01", "2019-02"]
+    assert len(trends.months()) == 107
+
+
+def test_missing_months_are_left_out_and_titles_are_summed(monkeypatch):
+    monkeypatch.setattr(trends, "titles", lambda: {"Philips": ["New", "Old"]})
+    monkeypatch.setattr(trends, "months", lambda: ["2018-01", "2018-02", "2018-03"])
+    raw = {"user": {"total": {"2018-01": 1_000_000, "2018-02": 2_000_000, "2018-03": 1},
+                          "titles": {"New": {"2018-02": 5}, "Old": {"2018-01": 4, "2018-02": 3}}}}
+    found = [(r["month"], r["views"], r["per_million"]) for r in trends.rows(raw)]
+    assert found == [("2018-01", 4, 4.0), ("2018-02", 8, 4.0)]
+
+
+def test_totals_wait_when_rate_limited():
+    headers, waits, calls = Message(), [], []
+    headers["Retry-After"] = "12"
+
+    def opener(request, timeout):
+        calls.append(request)
+        if len(calls) == 1:
+            raise HTTPError(request.full_url, 429, "slow down", headers, None)
+        return io.BytesIO(json.dumps({"items": [{"timestamp": "2018010100", "views": 9}]}).encode())
+
+    assert trends.fetch_totals("user", opener, waits.append) == {"2018-01": 9}
+    assert waits == [13]
+
+
+def test_saved_table_matches_the_raw_data_and_the_august_results():
+    saved = pd.read_csv(trends.OUTPUT)
+    raw = json.loads(trends.RAW.read_text(encoding="utf-8"))
+    assert saved.to_dict("records") == trends.rows(raw)
+    everything = pd.DataFrame(trends.rows(raw, "all-agents"))
+    assert len(saved) == len(everything) and (saved["views"] <= everything["views"]).all()
+    augusts = pd.read_csv("data/static/wikipedia_attention.csv").merge(everything, on=["keyword", "month"])
+    assert len(augusts) == 93
+    assert (augusts["views_x"] == augusts["views_y"]).all()

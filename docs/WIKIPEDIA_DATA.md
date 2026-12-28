@@ -95,3 +95,14 @@ Moves can split one article's views across two titles. The logging dump records 
 ## 8. Licence
 
 Wikipedia text, including the text dumps, is published under CC BY-SA 4.0. The analytics datasets (clickstream, pageviews, MediaWiki history) are CC0. See `docs/LICENCE_RISK_REGISTER.md`. Check the licence before publishing anything derived from them, including labelled datasets.
+
+## Pitfall: bots can look like public interest
+
+`agent=all-agents` counts bots. In July 2022, Magnavox had 66,417 views, about ten times its usual level, but only 7% came from people. For trends, use `agent=user`.
+
+Two things to know about `user`:
+
+- **It changes meaning around late April 2020.** Wikimedia began separating undeclared bots (`agent=automated`) then. Earlier `user` figures still include them, so be careful when comparing across that date.
+- **Divide by total traffic for the same agent.** English Wikipedia's `user` views went from 8.4 billion in January 2018 to 5.6 billion in November 2026, so raw views fall even when interest does not.
+
+The August comparison and the blind test used `all-agents`, as fixed in the plan. A check made afterwards with `user` views gives almost the same result: 0.66 for test 1 and 0.97 for test 3. That check was not blind.

@@ -24,6 +24,8 @@ h1, h2, h3 { color: #173b35; }
 """, unsafe_allow_html=True)
 
 
+TREND_START, TREND_END = pd.Timestamp("2017-12-01"), pd.Timestamp("2027-01-01")
+BOT_FILTER_START = pd.Timestamp("2020-05-01")  # Wikimedia began separating automated traffic
 MIN_DRIFT_ROWS = 50  # per period; below this a drift chart is mostly noise
 
 
@@ -49,6 +51,23 @@ def chart_sentiment_counts(frame: pd.DataFrame) -> None:
     st.pyplot(fig, clear_figure=True)
 
 
+def chart_trend(series: pd.DataFrame, topic: str) -> None:
+    """One topic on its own scale, with a fixed time axis so the charts line up."""
+    fig, axis = plt.subplots(figsize=(10, 2.4))
+    axis.plot(series["month"], series["per_million"], color="#0e7c66", linewidth=1.8)
+    peak = series.loc[series["per_million"].idxmax()]
+    axis.plot(peak["month"], peak["per_million"], "o", color="#c94c4c", markersize=6)
+    axis.set_title(f"Peak: {peak['month']:%b %Y}, {peak['views']:,} views", loc="right", fontsize=9, color="#c94c4c")
+    axis.axvline(BOT_FILTER_START, color="#8a948f", linestyle="--", linewidth=1)
+    axis.set_xlim(TREND_START, TREND_END)
+    axis.set_ylim(0, series["per_million"].max() * 1.15)
+    axis.set_title(topic, loc="left", fontsize=11)
+    axis.set_ylabel("Views per million", fontsize=9)
+    axis.grid(axis="y", alpha=0.25)
+    axis.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(); st.pyplot(fig, clear_figure=True)
+
+
 def metric_card(label: str, value: str, help_text: str) -> None:
     st.metric(label, value, help=help_text)
 
@@ -60,6 +79,7 @@ model_path = Path("artifacts/model.joblib")
 data_path = Path("data/raw/philips_social.csv")
 static_path = Path("data/static/reddit_posts.csv")
 attention_path = Path("data/static/wikipedia_attention.csv")
+trends_path = Path("data/static/wikipedia_trends.csv")
 if not data_path.exists():
     data_path = static_path
 if not model_path.exists() and data_path.exists():
@@ -240,5 +260,18 @@ with tab_wiki:
         st.write("Views by month")
         st.dataframe(table.style.format("{:,.0f}"), use_container_width=True)
         st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
-                   "traffic, so compare topics within a month rather than one topic across months. "
+                   "traffic and include bots, so compare topics within a month rather than one topic across months. "
                    "Source: Wikimedia pageviews (CC0).")
+    if trends_path.exists():
+        st.divider()
+        st.subheader("How attention changed over time")
+        trends = pd.read_csv(trends_path, parse_dates=["month"])
+        topics = st.multiselect("Topics to compare", sorted(trends["keyword"].unique()),
+                                default=["Philips", "Respironics", "Sleep apnea"], max_selections=6)
+        for topic in topics:
+            chart_trend(trends[trends["keyword"] == topic], topic)
+        st.caption("Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
+                   "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
+                   "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "
+                   "Old and new article titles are added together. "
+                   "A peak shows that people looked, not why. Source: Wikimedia pageviews (CC0).")

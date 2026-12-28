@@ -1,0 +1,3318 @@
+keyword,group,month,views,per_million
+Philips,company,2018-01,57010,6.8103
+Philips,company,2018-02,50125,6.8102
+Philips,company,2018-03,56393,7.0358
+Philips,company,2018-04,51167,6.6534
+Philips,company,2018-05,54185,6.9782
+Philips,company,2018-06,50002,6.8907
+Philips,company,2018-07,56100,7.2639
+Philips,company,2018-08,110574,14.5751
+Philips,company,2018-09,71118,9.5963
+Philips,company,2018-10,66702,8.6464
+Philips,company,2018-11,60144,8.0385
+Philips,company,2018-12,53958,7.0361
+Philips,company,2019-01,60724,7.3931
+Philips,company,2019-02,51431,7.0812
+Philips,company,2019-03,55519,7.0755
+Philips,company,2019-04,50092,6.5981
+Philips,company,2019-05,50813,6.5323
+Philips,company,2019-06,58766,8.0805
+Philips,company,2019-07,69601,9.0415
+Philips,company,2019-08,62531,8.3245
+Philips,company,2019-09,69152,9.2211
+Philips,company,2019-10,68395,8.449
+Philips,company,2019-11,64173,8.3086
+Philips,company,2019-12,57744,7.5469
+Philips,company,2020-01,61462,7.4296
+Philips,company,2020-02,52967,6.9736
+Philips,company,2020-03,61324,7.572
+Philips,company,2020-04,74048,7.9586
+Philips,company,2020-05,81814,9.8455
+Philips,company,2020-06,98745,13.5354
+Philips,company,2020-07,77906,10.4591
+Philips,company,2020-08,65990,8.8979
+Philips,company,2020-09,58981,8.2444
+Philips,company,2020-10,64657,8.3125
+Philips,company,2020-11,65276,8.1926
+Philips,company,2020-12,60516,7.8878
+Philips,company,2021-01,57895,7.0589
+Philips,company,2021-02,50841,6.9657
+Philips,company,2021-03,64063,7.9328
+Philips,company,2021-04,53662,7.0222
+Philips,company,2021-05,53242,6.825
+Philips,company,2021-06,50942,7.1846
+Philips,company,2021-07,51237,6.7913
+Philips,company,2021-08,50265,6.7059
+Philips,company,2021-09,48618,6.8862
+Philips,company,2021-10,51929,7.246
+Philips,company,2021-11,51948,7.6915
+Philips,company,2021-12,46792,6.8502
+Philips,company,2022-01,51827,6.8491
+Philips,company,2022-02,43675,6.2769
+Philips,company,2022-03,46953,6.3661
+Philips,company,2022-04,44920,6.418
+Philips,company,2022-05,43804,6.1985
+Philips,company,2022-06,42893,6.3706
+Philips,company,2022-07,43504,6.2127
+Philips,company,2022-08,52593,7.2837
+Philips,company,2022-09,47758,6.4485
+Philips,company,2022-10,59373,7.9267
+Philips,company,2022-11,50745,6.7893
+Philips,company,2022-12,49512,6.7817
+Philips,company,2023-01,53451,6.7607
+Philips,company,2023-02,46205,6.6321
+Philips,company,2023-03,89348,11.4789
+Philips,company,2023-04,47759,6.5938
+Philips,company,2023-05,51468,6.6381
+Philips,company,2023-06,48001,6.4146
+Philips,company,2023-07,53403,6.7788
+Philips,company,2023-08,56509,7.2449
+Philips,company,2023-09,55118,7.4301
+Philips,company,2023-10,59189,7.4936
+Philips,company,2023-11,63692,8.3932
+Philips,company,2023-12,60798,7.8131
+Philips,company,2024-01,68001,7.8299
+Philips,company,2024-02,62296,8.1737
+Philips,company,2024-03,61480,7.6066
+Philips,company,2024-04,58261,7.5913
+Philips,company,2024-05,56280,7.3756
+Philips,company,2024-06,51385,7.1406
+Philips,company,2024-07,51538,6.7579
+Philips,company,2024-08,49894,6.5951
+Philips,company,2024-09,51090,7.1278
+Philips,company,2024-10,54828,7.3664
+Philips,company,2024-11,51987,7.0651
+Philips,company,2024-12,50845,6.8019
+Philips,company,2025-01,54874,6.7955
+Philips,company,2025-02,49564,6.994
+Philips,company,2025-03,58813,7.5985
+Philips,company,2025-04,46168,6.6227
+Philips,company,2025-05,49568,6.9487
+Philips,company,2025-06,41804,6.2982
+Philips,company,2025-07,45832,6.5771
+Philips,company,2025-08,45308,6.3703
+Philips,company,2025-09,44373,6.4159
+Philips,company,2025-10,53545,7.4855
+Philips,company,2025-11,55024,7.9459
+Philips,company,2025-12,47614,6.9788
+Philips,company,2026-01,49639,6.8654
+Philips,company,2026-02,39365,6.1968
+Philips,company,2026-03,40113,5.9041
+Philips,company,2026-04,40721,6.2887
+Philips,company,2026-05,41384,6.1742
+Philips,company,2026-06,40066,6.311
+Philips,company,2026-07,39800,6.1942
+Philips,company,2026-08,38700,6.0667
+Philips,company,2026-09,38442,6.3448
+Philips,company,2026-10,37462,6.2556
+Philips,company,2026-11,40425,7.2147
+Eindhoven,place,2018-01,20579,2.4583
+Eindhoven,place,2018-02,17196,2.3363
+Eindhoven,place,2018-03,21056,2.627
+Eindhoven,place,2018-04,20592,2.6776
+Eindhoven,place,2018-05,20775,2.6755
+Eindhoven,place,2018-06,19527,2.691
+Eindhoven,place,2018-07,20265,2.6239
+Eindhoven,place,2018-08,21981,2.8974
+Eindhoven,place,2018-09,21344,2.8801
+Eindhoven,place,2018-10,23684,3.0701
+Eindhoven,place,2018-11,21813,2.9154
+Eindhoven,place,2018-12,18751,2.4451
+Eindhoven,place,2019-01,21063,2.5644
+Eindhoven,place,2019-02,18236,2.5108
+Eindhoven,place,2019-03,20085,2.5597
+Eindhoven,place,2019-04,19837,2.6129
+Eindhoven,place,2019-05,23537,3.0258
+Eindhoven,place,2019-06,20720,2.849
+Eindhoven,place,2019-07,22098,2.8706
+Eindhoven,place,2019-08,21653,2.8826
+Eindhoven,place,2019-09,21174,2.8235
+Eindhoven,place,2019-10,20736,2.5616
+Eindhoven,place,2019-11,19727,2.5541
+Eindhoven,place,2019-12,17467,2.2829
+Eindhoven,place,2020-01,19986,2.4159
+Eindhoven,place,2020-02,18270,2.4054
+Eindhoven,place,2020-03,16983,2.097
+Eindhoven,place,2020-04,16456,1.7687
+Eindhoven,place,2020-05,15667,1.8854
+Eindhoven,place,2020-06,13895,1.9046
+Eindhoven,place,2020-07,16186,2.173
+Eindhoven,place,2020-08,15979,2.1546
+Eindhoven,place,2020-09,15358,2.1468
+Eindhoven,place,2020-10,15763,2.0265
+Eindhoven,place,2020-11,15777,1.9801
+Eindhoven,place,2020-12,15108,1.9692
+Eindhoven,place,2021-01,19187,2.3394
+Eindhoven,place,2021-02,13805,1.8914
+Eindhoven,place,2021-03,14927,1.8484
+Eindhoven,place,2021-04,14172,1.8545
+Eindhoven,place,2021-05,16147,2.0699
+Eindhoven,place,2021-06,15279,2.1549
+Eindhoven,place,2021-07,17567,2.3285
+Eindhoven,place,2021-08,18858,2.5159
+Eindhoven,place,2021-09,17967,2.5448
+Eindhoven,place,2021-10,18399,2.5673
+Eindhoven,place,2021-11,16820,2.4904
+Eindhoven,place,2021-12,15133,2.2154
+Eindhoven,place,2022-01,17364,2.2947
+Eindhoven,place,2022-02,15854,2.2785
+Eindhoven,place,2022-03,18283,2.4789
+Eindhoven,place,2022-04,20265,2.8954
+Eindhoven,place,2022-05,19811,2.8034
+Eindhoven,place,2022-06,18558,2.7563
+Eindhoven,place,2022-07,21514,3.0724
+Eindhoven,place,2022-08,30646,4.2442
+Eindhoven,place,2022-09,24517,3.3104
+Eindhoven,place,2022-10,30632,4.0896
+Eindhoven,place,2022-11,28115,3.7616
+Eindhoven,place,2022-12,27591,3.7792
+Eindhoven,place,2023-01,25729,3.2543
+Eindhoven,place,2023-02,23346,3.351
+Eindhoven,place,2023-03,27601,3.546
+Eindhoven,place,2023-04,23186,3.2011
+Eindhoven,place,2023-05,26103,3.3666
+Eindhoven,place,2023-06,24799,3.314
+Eindhoven,place,2023-07,23481,2.9806
+Eindhoven,place,2023-08,26786,3.4342
+Eindhoven,place,2023-09,27258,3.6745
+Eindhoven,place,2023-10,25157,3.185
+Eindhoven,place,2023-11,22800,3.0045
+Eindhoven,place,2023-12,23148,2.9747
+Eindhoven,place,2024-01,27738,3.1939
+Eindhoven,place,2024-02,23350,3.0637
+Eindhoven,place,2024-03,23682,2.9301
+Eindhoven,place,2024-04,22139,2.8847
+Eindhoven,place,2024-05,21451,2.8112
+Eindhoven,place,2024-06,20268,2.8165
+Eindhoven,place,2024-07,20637,2.706
+Eindhoven,place,2024-08,18569,2.4545
+Eindhoven,place,2024-09,19642,2.7403
+Eindhoven,place,2024-10,18109,2.433
+Eindhoven,place,2024-11,18342,2.4927
+Eindhoven,place,2024-12,16838,2.2525
+Eindhoven,place,2025-01,21267,2.6337
+Eindhoven,place,2025-02,20811,2.9367
+Eindhoven,place,2025-03,21631,2.7947
+Eindhoven,place,2025-04,16459,2.361
+Eindhoven,place,2025-05,18434,2.5842
+Eindhoven,place,2025-06,15399,2.32
+Eindhoven,place,2025-07,15582,2.2361
+Eindhoven,place,2025-08,18128,2.5488
+Eindhoven,place,2025-09,17087,2.4706
+Eindhoven,place,2025-10,17378,2.4294
+Eindhoven,place,2025-11,22949,3.314
+Eindhoven,place,2025-12,16649,2.4403
+Eindhoven,place,2026-01,17519,2.423
+Eindhoven,place,2026-02,13745,2.1637
+Eindhoven,place,2026-03,15341,2.258
+Eindhoven,place,2026-04,15220,2.3505
+Eindhoven,place,2026-05,16496,2.4611
+Eindhoven,place,2026-06,20732,3.2656
+Eindhoven,place,2026-07,16427,2.5566
+Eindhoven,place,2026-08,15286,2.3963
+Eindhoven,place,2026-09,14985,2.4733
+Eindhoven,place,2026-10,13308,2.2222
+Eindhoven,place,2026-11,13366,2.3855
+Signify N.V.,company,2018-01,283,0.0338
+Signify N.V.,company,2018-02,299,0.0406
+Signify N.V.,company,2018-03,341,0.0425
+Signify N.V.,company,2018-04,302,0.0393
+Signify N.V.,company,2018-05,285,0.0367
+Signify N.V.,company,2018-06,210,0.0289
+Signify N.V.,company,2018-07,291,0.0377
+Signify N.V.,company,2018-08,262,0.0345
+Signify N.V.,company,2018-09,286,0.0386
+Signify N.V.,company,2018-10,264,0.0342
+Signify N.V.,company,2018-11,246,0.0329
+Signify N.V.,company,2018-12,203,0.0265
+Signify N.V.,company,2019-01,174,0.0212
+Signify N.V.,company,2019-02,99,0.0136
+Signify N.V.,company,2019-03,100,0.0127
+Signify N.V.,company,2019-04,119,0.0157
+Signify N.V.,company,2019-05,93,0.012
+Signify N.V.,company,2019-06,72,0.0099
+Signify N.V.,company,2019-07,119,0.0155
+Signify N.V.,company,2019-08,86,0.0114
+Signify N.V.,company,2019-09,98,0.0131
+Signify N.V.,company,2019-10,106,0.0131
+Signify N.V.,company,2019-11,144,0.0186
+Signify N.V.,company,2019-12,104,0.0136
+Signify N.V.,company,2020-01,233,0.0282
+Signify N.V.,company,2020-02,150,0.0197
+Signify N.V.,company,2020-03,229,0.0283
+Signify N.V.,company,2020-04,131,0.0141
+Signify N.V.,company,2020-05,192,0.0231
+Signify N.V.,company,2020-06,60,0.0082
+Signify N.V.,company,2020-07,46,0.0062
+Signify N.V.,company,2020-08,46,0.0062
+Signify N.V.,company,2020-09,44,0.0062
+Signify N.V.,company,2020-10,56,0.0072
+Signify N.V.,company,2020-11,68,0.0085
+Signify N.V.,company,2020-12,61,0.008
+Signify N.V.,company,2021-01,294,0.0358
+Signify N.V.,company,2021-02,1393,0.1909
+Signify N.V.,company,2021-03,3850,0.4767
+Signify N.V.,company,2021-04,3816,0.4994
+Signify N.V.,company,2021-05,4563,0.5849
+Signify N.V.,company,2021-06,4552,0.642
+Signify N.V.,company,2021-07,4884,0.6474
+Signify N.V.,company,2021-08,4818,0.6428
+Signify N.V.,company,2021-09,5192,0.7354
+Signify N.V.,company,2021-10,5147,0.7182
+Signify N.V.,company,2021-11,5135,0.7603
+Signify N.V.,company,2021-12,4872,0.7132
+Signify N.V.,company,2022-01,5745,0.7592
+Signify N.V.,company,2022-02,5188,0.7456
+Signify N.V.,company,2022-03,5170,0.701
+Signify N.V.,company,2022-04,5166,0.7381
+Signify N.V.,company,2022-05,4888,0.6917
+Signify N.V.,company,2022-06,5317,0.7897
+Signify N.V.,company,2022-07,4959,0.7082
+Signify N.V.,company,2022-08,6731,0.9322
+Signify N.V.,company,2022-09,6467,0.8732
+Signify N.V.,company,2022-10,6083,0.8121
+Signify N.V.,company,2022-11,5546,0.742
+Signify N.V.,company,2022-12,4514,0.6183
+Signify N.V.,company,2023-01,5865,0.7418
+Signify N.V.,company,2023-02,4990,0.7162
+Signify N.V.,company,2023-03,9340,1.1999
+Signify N.V.,company,2023-04,5486,0.7574
+Signify N.V.,company,2023-05,5229,0.6744
+Signify N.V.,company,2023-06,4831,0.6456
+Signify N.V.,company,2023-07,4672,0.593
+Signify N.V.,company,2023-08,5158,0.6613
+Signify N.V.,company,2023-09,5207,0.7019
+Signify N.V.,company,2023-10,4960,0.628
+Signify N.V.,company,2023-11,5140,0.6773
+Signify N.V.,company,2023-12,5119,0.6578
+Signify N.V.,company,2024-01,5081,0.585
+Signify N.V.,company,2024-02,4716,0.6188
+Signify N.V.,company,2024-03,4817,0.596
+Signify N.V.,company,2024-04,4489,0.5849
+Signify N.V.,company,2024-05,4222,0.5533
+Signify N.V.,company,2024-06,3879,0.539
+Signify N.V.,company,2024-07,4988,0.654
+Signify N.V.,company,2024-08,4205,0.5558
+Signify N.V.,company,2024-09,4903,0.684
+Signify N.V.,company,2024-10,5276,0.7089
+Signify N.V.,company,2024-11,4814,0.6542
+Signify N.V.,company,2024-12,4631,0.6195
+Signify N.V.,company,2025-01,5427,0.6721
+Signify N.V.,company,2025-02,4276,0.6034
+Signify N.V.,company,2025-03,4648,0.6005
+Signify N.V.,company,2025-04,4065,0.5831
+Signify N.V.,company,2025-05,4003,0.5612
+Signify N.V.,company,2025-06,3416,0.5147
+Signify N.V.,company,2025-07,3609,0.5179
+Signify N.V.,company,2025-08,3420,0.4808
+Signify N.V.,company,2025-09,3892,0.5627
+Signify N.V.,company,2025-10,4085,0.5711
+Signify N.V.,company,2025-11,4314,0.623
+Signify N.V.,company,2025-12,3955,0.5797
+Signify N.V.,company,2026-01,4144,0.5731
+Signify N.V.,company,2026-02,3375,0.5313
+Signify N.V.,company,2026-03,3388,0.4987
+Signify N.V.,company,2026-04,3123,0.4823
+Signify N.V.,company,2026-05,3068,0.4577
+Signify N.V.,company,2026-06,3259,0.5133
+Signify N.V.,company,2026-07,2798,0.4355
+Signify N.V.,company,2026-08,2653,0.4159
+Signify N.V.,company,2026-09,2637,0.4352
+Signify N.V.,company,2026-10,2679,0.4474
+Signify N.V.,company,2026-11,2567,0.4581
+Respironics,recall/product,2018-01,1776,0.2122
+Respironics,recall/product,2018-02,1622,0.2204
+Respironics,recall/product,2018-03,1748,0.2181
+Respironics,recall/product,2018-04,1767,0.2298
+Respironics,recall/product,2018-05,1631,0.21
+Respironics,recall/product,2018-06,1582,0.218
+Respironics,recall/product,2018-07,1780,0.2305
+Respironics,recall/product,2018-08,1806,0.2381
+Respironics,recall/product,2018-09,1606,0.2167
+Respironics,recall/product,2018-10,1803,0.2337
+Respironics,recall/product,2018-11,1696,0.2267
+Respironics,recall/product,2018-12,1676,0.2185
+Respironics,recall/product,2019-01,1798,0.2189
+Respironics,recall/product,2019-02,1594,0.2195
+Respironics,recall/product,2019-03,1845,0.2351
+Respironics,recall/product,2019-04,1803,0.2375
+Respironics,recall/product,2019-05,1819,0.2338
+Respironics,recall/product,2019-06,1677,0.2306
+Respironics,recall/product,2019-07,1798,0.2336
+Respironics,recall/product,2019-08,1875,0.2496
+Respironics,recall/product,2019-09,1829,0.2439
+Respironics,recall/product,2019-10,4306,0.5319
+Respironics,recall/product,2019-11,2163,0.28
+Respironics,recall/product,2019-12,2388,0.3121
+Respironics,recall/product,2020-01,2879,0.348
+Respironics,recall/product,2020-02,3173,0.4178
+Respironics,recall/product,2020-03,6167,0.7615
+Respironics,recall/product,2020-04,5510,0.5922
+Respironics,recall/product,2020-05,2781,0.3347
+Respironics,recall/product,2020-06,1142,0.1565
+Respironics,recall/product,2020-07,1052,0.1412
+Respironics,recall/product,2020-08,941,0.1269
+Respironics,recall/product,2020-09,1252,0.175
+Respironics,recall/product,2020-10,1069,0.1374
+Respironics,recall/product,2020-11,887,0.1113
+Respironics,recall/product,2020-12,856,0.1116
+Respironics,recall/product,2021-01,930,0.1134
+Respironics,recall/product,2021-02,846,0.1159
+Respironics,recall/product,2021-03,992,0.1228
+Respironics,recall/product,2021-04,1235,0.1616
+Respironics,recall/product,2021-05,1223,0.1568
+Respironics,recall/product,2021-06,1748,0.2465
+Respironics,recall/product,2021-07,1783,0.2363
+Respironics,recall/product,2021-08,1714,0.2287
+Respironics,recall/product,2021-09,1281,0.1814
+Respironics,recall/product,2021-10,1105,0.1542
+Respironics,recall/product,2021-11,1290,0.191
+Respironics,recall/product,2021-12,850,0.1244
+Respironics,recall/product,2022-01,1011,0.1336
+Respironics,recall/product,2022-02,874,0.1256
+Respironics,recall/product,2022-03,955,0.1295
+Respironics,recall/product,2022-04,904,0.1292
+Respironics,recall/product,2022-05,743,0.1051
+Respironics,recall/product,2022-06,744,0.1105
+Respironics,recall/product,2022-07,633,0.0904
+Respironics,recall/product,2022-08,790,0.1094
+Respironics,recall/product,2022-09,786,0.1061
+Respironics,recall/product,2022-10,1009,0.1347
+Respironics,recall/product,2022-11,791,0.1058
+Respironics,recall/product,2022-12,728,0.0997
+Respironics,recall/product,2023-01,767,0.097
+Respironics,recall/product,2023-02,702,0.1008
+Respironics,recall/product,2023-03,787,0.1011
+Respironics,recall/product,2023-04,639,0.0882
+Respironics,recall/product,2023-05,640,0.0825
+Respironics,recall/product,2023-06,579,0.0774
+Respironics,recall/product,2023-07,560,0.0711
+Respironics,recall/product,2023-08,594,0.0762
+Respironics,recall/product,2023-09,787,0.1061
+Respironics,recall/product,2023-10,769,0.0974
+Respironics,recall/product,2023-11,771,0.1016
+Respironics,recall/product,2023-12,960,0.1234
+Respironics,recall/product,2024-01,1575,0.1814
+Respironics,recall/product,2024-02,1436,0.1884
+Respironics,recall/product,2024-03,1028,0.1272
+Respironics,recall/product,2024-04,1486,0.1936
+Respironics,recall/product,2024-05,880,0.1153
+Respironics,recall/product,2024-06,804,0.1117
+Respironics,recall/product,2024-07,844,0.1107
+Respironics,recall/product,2024-08,826,0.1092
+Respironics,recall/product,2024-09,722,0.1007
+Respironics,recall/product,2024-10,817,0.1098
+Respironics,recall/product,2024-11,715,0.0972
+Respironics,recall/product,2024-12,812,0.1086
+Respironics,recall/product,2025-01,879,0.1089
+Respironics,recall/product,2025-02,713,0.1006
+Respironics,recall/product,2025-03,945,0.1221
+Respironics,recall/product,2025-04,787,0.1129
+Respironics,recall/product,2025-05,784,0.1099
+Respironics,recall/product,2025-06,760,0.1145
+Respironics,recall/product,2025-07,735,0.1055
+Respironics,recall/product,2025-08,775,0.109
+Respironics,recall/product,2025-09,678,0.098
+Respironics,recall/product,2025-10,788,0.1102
+Respironics,recall/product,2025-11,877,0.1266
+Respironics,recall/product,2025-12,864,0.1266
+Respironics,recall/product,2026-01,854,0.1181
+Respironics,recall/product,2026-02,782,0.1231
+Respironics,recall/product,2026-03,897,0.132
+Respironics,recall/product,2026-04,744,0.1149
+Respironics,recall/product,2026-05,770,0.1149
+Respironics,recall/product,2026-06,762,0.12
+Respironics,recall/product,2026-07,684,0.1065
+Respironics,recall/product,2026-08,673,0.1055
+Respironics,recall/product,2026-09,681,0.1124
+Respironics,recall/product,2026-10,573,0.0957
+Respironics,recall/product,2026-11,584,0.1042
+Hillhouse Investment,investor,2018-01,2116,0.2528
+Hillhouse Investment,investor,2018-02,2093,0.2844
+Hillhouse Investment,investor,2018-03,2669,0.333
+Hillhouse Investment,investor,2018-04,2095,0.2724
+Hillhouse Investment,investor,2018-05,2607,0.3357
+Hillhouse Investment,investor,2018-06,2335,0.3218
+Hillhouse Investment,investor,2018-07,3440,0.4454
+Hillhouse Investment,investor,2018-08,3128,0.4123
+Hillhouse Investment,investor,2018-09,3558,0.4801
+Hillhouse Investment,investor,2018-10,3333,0.432
+Hillhouse Investment,investor,2018-11,2861,0.3824
+Hillhouse Investment,investor,2018-12,2450,0.3195
+Hillhouse Investment,investor,2019-01,2490,0.3032
+Hillhouse Investment,investor,2019-02,2331,0.3209
+Hillhouse Investment,investor,2019-03,2870,0.3658
+Hillhouse Investment,investor,2019-04,2779,0.366
+Hillhouse Investment,investor,2019-05,2555,0.3285
+Hillhouse Investment,investor,2019-06,2769,0.3807
+Hillhouse Investment,investor,2019-07,2635,0.3423
+Hillhouse Investment,investor,2019-08,2785,0.3708
+Hillhouse Investment,investor,2019-09,2843,0.3791
+Hillhouse Investment,investor,2019-10,3475,0.4293
+Hillhouse Investment,investor,2019-11,4425,0.5729
+Hillhouse Investment,investor,2019-12,3984,0.5207
+Hillhouse Investment,investor,2020-01,3955,0.4781
+Hillhouse Investment,investor,2020-02,3263,0.4296
+Hillhouse Investment,investor,2020-03,2930,0.3618
+Hillhouse Investment,investor,2020-04,4155,0.4466
+Hillhouse Investment,investor,2020-05,4171,0.5019
+Hillhouse Investment,investor,2020-06,3908,0.5357
+Hillhouse Investment,investor,2020-07,4456,0.5982
+Hillhouse Investment,investor,2020-08,4262,0.5747
+Hillhouse Investment,investor,2020-09,3834,0.5359
+Hillhouse Investment,investor,2020-10,3748,0.4819
+Hillhouse Investment,investor,2020-11,4079,0.5119
+Hillhouse Investment,investor,2020-12,3768,0.4911
+Hillhouse Investment,investor,2021-01,4043,0.4929
+Hillhouse Investment,investor,2021-02,4851,0.6646
+Hillhouse Investment,investor,2021-03,12001,1.4861
+Hillhouse Investment,investor,2021-04,4984,0.6522
+Hillhouse Investment,investor,2021-05,4671,0.5988
+Hillhouse Investment,investor,2021-06,6217,0.8768
+Hillhouse Investment,investor,2021-07,4229,0.5605
+Hillhouse Investment,investor,2021-08,4249,0.5669
+Hillhouse Investment,investor,2021-09,4405,0.6239
+Hillhouse Investment,investor,2021-10,3232,0.451
+Hillhouse Investment,investor,2021-11,3473,0.5142
+Hillhouse Investment,investor,2021-12,2644,0.3871
+Hillhouse Investment,investor,2022-01,3378,0.4464
+Hillhouse Investment,investor,2022-02,3457,0.4968
+Hillhouse Investment,investor,2022-03,4782,0.6484
+Hillhouse Investment,investor,2022-04,2728,0.3898
+Hillhouse Investment,investor,2022-05,3023,0.4278
+Hillhouse Investment,investor,2022-06,4015,0.5963
+Hillhouse Investment,investor,2022-07,3211,0.4586
+Hillhouse Investment,investor,2022-08,3562,0.4933
+Hillhouse Investment,investor,2022-09,3631,0.4903
+Hillhouse Investment,investor,2022-10,3356,0.448
+Hillhouse Investment,investor,2022-11,3754,0.5023
+Hillhouse Investment,investor,2022-12,3155,0.4321
+Hillhouse Investment,investor,2023-01,3542,0.448
+Hillhouse Investment,investor,2023-02,3615,0.5189
+Hillhouse Investment,investor,2023-03,4747,0.6099
+Hillhouse Investment,investor,2023-04,3365,0.4646
+Hillhouse Investment,investor,2023-05,3864,0.4984
+Hillhouse Investment,investor,2023-06,3278,0.4381
+Hillhouse Investment,investor,2023-07,3325,0.4221
+Hillhouse Investment,investor,2023-08,3320,0.4257
+Hillhouse Investment,investor,2023-09,3303,0.4453
+Hillhouse Investment,investor,2023-10,3273,0.4144
+Hillhouse Investment,investor,2023-11,3318,0.4372
+Hillhouse Investment,investor,2023-12,2960,0.3804
+Hillhouse Investment,investor,2024-01,4130,0.4755
+Hillhouse Investment,investor,2024-02,3792,0.4975
+Hillhouse Investment,investor,2024-03,4803,0.5943
+Hillhouse Investment,investor,2024-04,3821,0.4979
+Hillhouse Investment,investor,2024-05,3768,0.4938
+Hillhouse Investment,investor,2024-06,2986,0.4149
+Hillhouse Investment,investor,2024-07,4481,0.5876
+Hillhouse Investment,investor,2024-08,3681,0.4866
+Hillhouse Investment,investor,2024-09,4098,0.5717
+Hillhouse Investment,investor,2024-10,4586,0.6162
+Hillhouse Investment,investor,2024-11,4019,0.5462
+Hillhouse Investment,investor,2024-12,3707,0.4959
+Hillhouse Investment,investor,2025-01,5085,0.6297
+Hillhouse Investment,investor,2025-02,3564,0.5029
+Hillhouse Investment,investor,2025-03,3992,0.5158
+Hillhouse Investment,investor,2025-04,3467,0.4973
+Hillhouse Investment,investor,2025-05,3614,0.5066
+Hillhouse Investment,investor,2025-06,3808,0.5737
+Hillhouse Investment,investor,2025-07,3617,0.5191
+Hillhouse Investment,investor,2025-08,3948,0.5551
+Hillhouse Investment,investor,2025-09,3721,0.538
+Hillhouse Investment,investor,2025-10,3528,0.4932
+Hillhouse Investment,investor,2025-11,3751,0.5417
+Hillhouse Investment,investor,2025-12,3910,0.5731
+Hillhouse Investment,investor,2026-01,3548,0.4907
+Hillhouse Investment,investor,2026-02,3030,0.477
+Hillhouse Investment,investor,2026-03,3216,0.4734
+Hillhouse Investment,investor,2026-04,3427,0.5292
+Hillhouse Investment,investor,2026-05,3737,0.5575
+Hillhouse Investment,investor,2026-06,4178,0.6581
+Hillhouse Investment,investor,2026-07,3089,0.4808
+Hillhouse Investment,investor,2026-08,2758,0.4323
+Hillhouse Investment,investor,2026-09,2559,0.4224
+Hillhouse Investment,investor,2026-10,2357,0.3936
+Hillhouse Investment,investor,2026-11,2071,0.3696
+Gerard Philips,founder family,2018-01,3041,0.3633
+Gerard Philips,founder family,2018-02,2640,0.3587
+Gerard Philips,founder family,2018-03,3209,0.4004
+Gerard Philips,founder family,2018-04,3015,0.392
+Gerard Philips,founder family,2018-05,3241,0.4174
+Gerard Philips,founder family,2018-06,2488,0.3429
+Gerard Philips,founder family,2018-07,2725,0.3528
+Gerard Philips,founder family,2018-08,3034,0.3999
+Gerard Philips,founder family,2018-09,3040,0.4102
+Gerard Philips,founder family,2018-10,3108,0.4029
+Gerard Philips,founder family,2018-11,2997,0.4006
+Gerard Philips,founder family,2018-12,2930,0.3821
+Gerard Philips,founder family,2019-01,3160,0.3847
+Gerard Philips,founder family,2019-02,2796,0.385
+Gerard Philips,founder family,2019-03,3088,0.3935
+Gerard Philips,founder family,2019-04,2682,0.3533
+Gerard Philips,founder family,2019-05,2798,0.3597
+Gerard Philips,founder family,2019-06,3582,0.4925
+Gerard Philips,founder family,2019-07,4864,0.6319
+Gerard Philips,founder family,2019-08,3317,0.4416
+Gerard Philips,founder family,2019-09,4180,0.5574
+Gerard Philips,founder family,2019-10,4872,0.6019
+Gerard Philips,founder family,2019-11,3499,0.453
+Gerard Philips,founder family,2019-12,3443,0.45
+Gerard Philips,founder family,2020-01,3618,0.4373
+Gerard Philips,founder family,2020-02,2926,0.3852
+Gerard Philips,founder family,2020-03,3625,0.4476
+Gerard Philips,founder family,2020-04,4043,0.4345
+Gerard Philips,founder family,2020-05,3628,0.4366
+Gerard Philips,founder family,2020-06,3290,0.451
+Gerard Philips,founder family,2020-07,3229,0.4335
+Gerard Philips,founder family,2020-08,2969,0.4003
+Gerard Philips,founder family,2020-09,2902,0.4056
+Gerard Philips,founder family,2020-10,3731,0.4797
+Gerard Philips,founder family,2020-11,4259,0.5345
+Gerard Philips,founder family,2020-12,4009,0.5225
+Gerard Philips,founder family,2021-01,3173,0.3869
+Gerard Philips,founder family,2021-02,2665,0.3651
+Gerard Philips,founder family,2021-03,3769,0.4667
+Gerard Philips,founder family,2021-04,2920,0.3821
+Gerard Philips,founder family,2021-05,2878,0.3689
+Gerard Philips,founder family,2021-06,2625,0.3702
+Gerard Philips,founder family,2021-07,3242,0.4297
+Gerard Philips,founder family,2021-08,3575,0.4769
+Gerard Philips,founder family,2021-09,2673,0.3786
+Gerard Philips,founder family,2021-10,2841,0.3964
+Gerard Philips,founder family,2021-11,2974,0.4403
+Gerard Philips,founder family,2021-12,2572,0.3765
+Gerard Philips,founder family,2022-01,2902,0.3835
+Gerard Philips,founder family,2022-02,2619,0.3764
+Gerard Philips,founder family,2022-03,2739,0.3714
+Gerard Philips,founder family,2022-04,2541,0.363
+Gerard Philips,founder family,2022-05,2491,0.3525
+Gerard Philips,founder family,2022-06,2361,0.3507
+Gerard Philips,founder family,2022-07,2637,0.3766
+Gerard Philips,founder family,2022-08,3141,0.435
+Gerard Philips,founder family,2022-09,2666,0.36
+Gerard Philips,founder family,2022-10,3675,0.4906
+Gerard Philips,founder family,2022-11,3247,0.4344
+Gerard Philips,founder family,2022-12,3142,0.4304
+Gerard Philips,founder family,2023-01,3630,0.4591
+Gerard Philips,founder family,2023-02,2865,0.4112
+Gerard Philips,founder family,2023-03,5520,0.7092
+Gerard Philips,founder family,2023-04,3357,0.4635
+Gerard Philips,founder family,2023-05,3805,0.4908
+Gerard Philips,founder family,2023-06,3143,0.42
+Gerard Philips,founder family,2023-07,3208,0.4072
+Gerard Philips,founder family,2023-08,3577,0.4586
+Gerard Philips,founder family,2023-09,3350,0.4516
+Gerard Philips,founder family,2023-10,3407,0.4313
+Gerard Philips,founder family,2023-11,3771,0.4969
+Gerard Philips,founder family,2023-12,3687,0.4738
+Gerard Philips,founder family,2024-01,4071,0.4688
+Gerard Philips,founder family,2024-02,3581,0.4699
+Gerard Philips,founder family,2024-03,3577,0.4426
+Gerard Philips,founder family,2024-04,3322,0.4328
+Gerard Philips,founder family,2024-05,3499,0.4585
+Gerard Philips,founder family,2024-06,3346,0.465
+Gerard Philips,founder family,2024-07,3446,0.4519
+Gerard Philips,founder family,2024-08,2967,0.3922
+Gerard Philips,founder family,2024-09,3226,0.4501
+Gerard Philips,founder family,2024-10,3437,0.4618
+Gerard Philips,founder family,2024-11,3444,0.468
+Gerard Philips,founder family,2024-12,4709,0.63
+Gerard Philips,founder family,2025-01,4159,0.515
+Gerard Philips,founder family,2025-02,3505,0.4946
+Gerard Philips,founder family,2025-03,3909,0.505
+Gerard Philips,founder family,2025-04,3263,0.4681
+Gerard Philips,founder family,2025-05,3571,0.5006
+Gerard Philips,founder family,2025-06,2815,0.4241
+Gerard Philips,founder family,2025-07,3164,0.454
+Gerard Philips,founder family,2025-08,3274,0.4603
+Gerard Philips,founder family,2025-09,3132,0.4529
+Gerard Philips,founder family,2025-10,3899,0.5451
+Gerard Philips,founder family,2025-11,3342,0.4826
+Gerard Philips,founder family,2025-12,4466,0.6546
+Gerard Philips,founder family,2026-01,3392,0.4691
+Gerard Philips,founder family,2026-02,2642,0.4159
+Gerard Philips,founder family,2026-03,2788,0.4104
+Gerard Philips,founder family,2026-04,2930,0.4525
+Gerard Philips,founder family,2026-05,3650,0.5446
+Gerard Philips,founder family,2026-06,2912,0.4587
+Gerard Philips,founder family,2026-07,2904,0.452
+Gerard Philips,founder family,2026-08,3149,0.4936
+Gerard Philips,founder family,2026-09,2818,0.4651
+Gerard Philips,founder family,2026-10,3082,0.5146
+Gerard Philips,founder family,2026-11,3276,0.5847
+Anton Philips,founder family,2018-01,1213,0.1449
+Anton Philips,founder family,2018-02,1108,0.1505
+Anton Philips,founder family,2018-03,1528,0.1906
+Anton Philips,founder family,2018-04,1360,0.1768
+Anton Philips,founder family,2018-05,1389,0.1789
+Anton Philips,founder family,2018-06,981,0.1352
+Anton Philips,founder family,2018-07,1113,0.1441
+Anton Philips,founder family,2018-08,1196,0.1576
+Anton Philips,founder family,2018-09,1190,0.1606
+Anton Philips,founder family,2018-10,1228,0.1592
+Anton Philips,founder family,2018-11,1180,0.1577
+Anton Philips,founder family,2018-12,1135,0.148
+Anton Philips,founder family,2019-01,1285,0.1564
+Anton Philips,founder family,2019-02,1127,0.1552
+Anton Philips,founder family,2019-03,1262,0.1608
+Anton Philips,founder family,2019-04,1442,0.1899
+Anton Philips,founder family,2019-05,1583,0.2035
+Anton Philips,founder family,2019-06,1696,0.2332
+Anton Philips,founder family,2019-07,2285,0.2968
+Anton Philips,founder family,2019-08,1680,0.2237
+Anton Philips,founder family,2019-09,1744,0.2326
+Anton Philips,founder family,2019-10,3917,0.4839
+Anton Philips,founder family,2019-11,1772,0.2294
+Anton Philips,founder family,2019-12,1714,0.224
+Anton Philips,founder family,2020-01,1881,0.2274
+Anton Philips,founder family,2020-02,1549,0.2039
+Anton Philips,founder family,2020-03,1705,0.2105
+Anton Philips,founder family,2020-04,2005,0.2155
+Anton Philips,founder family,2020-05,1815,0.2184
+Anton Philips,founder family,2020-06,1644,0.2254
+Anton Philips,founder family,2020-07,1634,0.2194
+Anton Philips,founder family,2020-08,1481,0.1997
+Anton Philips,founder family,2020-09,1465,0.2048
+Anton Philips,founder family,2020-10,2118,0.2723
+Anton Philips,founder family,2020-11,2634,0.3306
+Anton Philips,founder family,2020-12,2226,0.2901
+Anton Philips,founder family,2021-01,2120,0.2585
+Anton Philips,founder family,2021-02,1656,0.2269
+Anton Philips,founder family,2021-03,2541,0.3146
+Anton Philips,founder family,2021-04,1924,0.2518
+Anton Philips,founder family,2021-05,1836,0.2354
+Anton Philips,founder family,2021-06,1699,0.2396
+Anton Philips,founder family,2021-07,2183,0.2894
+Anton Philips,founder family,2021-08,2366,0.3157
+Anton Philips,founder family,2021-09,1775,0.2514
+Anton Philips,founder family,2021-10,1850,0.2581
+Anton Philips,founder family,2021-11,2122,0.3142
+Anton Philips,founder family,2021-12,1759,0.2575
+Anton Philips,founder family,2022-01,1934,0.2556
+Anton Philips,founder family,2022-02,1783,0.2562
+Anton Philips,founder family,2022-03,1839,0.2493
+Anton Philips,founder family,2022-04,1651,0.2359
+Anton Philips,founder family,2022-05,1728,0.2445
+Anton Philips,founder family,2022-06,1635,0.2428
+Anton Philips,founder family,2022-07,1681,0.2401
+Anton Philips,founder family,2022-08,2135,0.2957
+Anton Philips,founder family,2022-09,1721,0.2324
+Anton Philips,founder family,2022-10,2409,0.3216
+Anton Philips,founder family,2022-11,2279,0.3049
+Anton Philips,founder family,2022-12,2139,0.293
+Anton Philips,founder family,2023-01,2358,0.2983
+Anton Philips,founder family,2023-02,1905,0.2734
+Anton Philips,founder family,2023-03,3405,0.4375
+Anton Philips,founder family,2023-04,2354,0.325
+Anton Philips,founder family,2023-05,2677,0.3453
+Anton Philips,founder family,2023-06,2121,0.2834
+Anton Philips,founder family,2023-07,2233,0.2834
+Anton Philips,founder family,2023-08,2409,0.3089
+Anton Philips,founder family,2023-09,2279,0.3072
+Anton Philips,founder family,2023-10,2223,0.2814
+Anton Philips,founder family,2023-11,2412,0.3178
+Anton Philips,founder family,2023-12,2479,0.3186
+Anton Philips,founder family,2024-01,2495,0.2873
+Anton Philips,founder family,2024-02,2174,0.2852
+Anton Philips,founder family,2024-03,2553,0.3159
+Anton Philips,founder family,2024-04,2102,0.2739
+Anton Philips,founder family,2024-05,2400,0.3145
+Anton Philips,founder family,2024-06,2248,0.3124
+Anton Philips,founder family,2024-07,2254,0.2956
+Anton Philips,founder family,2024-08,1971,0.2605
+Anton Philips,founder family,2024-09,2210,0.3083
+Anton Philips,founder family,2024-10,2302,0.3093
+Anton Philips,founder family,2024-11,2208,0.3001
+Anton Philips,founder family,2024-12,2165,0.2896
+Anton Philips,founder family,2025-01,2312,0.2863
+Anton Philips,founder family,2025-02,2209,0.3117
+Anton Philips,founder family,2025-03,2570,0.332
+Anton Philips,founder family,2025-04,1963,0.2816
+Anton Philips,founder family,2025-05,2270,0.3182
+Anton Philips,founder family,2025-06,1925,0.29
+Anton Philips,founder family,2025-07,2024,0.2905
+Anton Philips,founder family,2025-08,2123,0.2985
+Anton Philips,founder family,2025-09,2037,0.2945
+Anton Philips,founder family,2025-10,2514,0.3515
+Anton Philips,founder family,2025-11,2144,0.3096
+Anton Philips,founder family,2025-12,2511,0.368
+Anton Philips,founder family,2026-01,2137,0.2956
+Anton Philips,founder family,2026-02,1652,0.2601
+Anton Philips,founder family,2026-03,1921,0.2827
+Anton Philips,founder family,2026-04,1913,0.2954
+Anton Philips,founder family,2026-05,2010,0.2999
+Anton Philips,founder family,2026-06,1855,0.2922
+Anton Philips,founder family,2026-07,1818,0.2829
+Anton Philips,founder family,2026-08,2135,0.3347
+Anton Philips,founder family,2026-09,1756,0.2898
+Anton Philips,founder family,2026-10,1861,0.3108
+Anton Philips,founder family,2026-11,1981,0.3536
+Frits Philips,founder family,2018-01,1392,0.1663
+Frits Philips,founder family,2018-02,1298,0.1764
+Frits Philips,founder family,2018-03,1558,0.1944
+Frits Philips,founder family,2018-04,1631,0.2121
+Frits Philips,founder family,2018-05,1573,0.2026
+Frits Philips,founder family,2018-06,1228,0.1692
+Frits Philips,founder family,2018-07,1373,0.1778
+Frits Philips,founder family,2018-08,1394,0.1837
+Frits Philips,founder family,2018-09,1437,0.1939
+Frits Philips,founder family,2018-10,1904,0.2468
+Frits Philips,founder family,2018-11,1362,0.182
+Frits Philips,founder family,2018-12,1322,0.1724
+Frits Philips,founder family,2019-01,1463,0.1781
+Frits Philips,founder family,2019-02,1235,0.17
+Frits Philips,founder family,2019-03,1301,0.1658
+Frits Philips,founder family,2019-04,1379,0.1816
+Frits Philips,founder family,2019-05,1270,0.1633
+Frits Philips,founder family,2019-06,1234,0.1697
+Frits Philips,founder family,2019-07,1452,0.1886
+Frits Philips,founder family,2019-08,1260,0.1677
+Frits Philips,founder family,2019-09,1259,0.1679
+Frits Philips,founder family,2019-10,3351,0.414
+Frits Philips,founder family,2019-11,1327,0.1718
+Frits Philips,founder family,2019-12,1328,0.1736
+Frits Philips,founder family,2020-01,1561,0.1887
+Frits Philips,founder family,2020-02,1246,0.164
+Frits Philips,founder family,2020-03,1311,0.1619
+Frits Philips,founder family,2020-04,1508,0.1621
+Frits Philips,founder family,2020-05,1387,0.1669
+Frits Philips,founder family,2020-06,1222,0.1675
+Frits Philips,founder family,2020-07,1381,0.1854
+Frits Philips,founder family,2020-08,1294,0.1745
+Frits Philips,founder family,2020-09,1161,0.1623
+Frits Philips,founder family,2020-10,1667,0.2143
+Frits Philips,founder family,2020-11,1776,0.2229
+Frits Philips,founder family,2020-12,1627,0.2121
+Frits Philips,founder family,2021-01,1594,0.1944
+Frits Philips,founder family,2021-02,1225,0.1678
+Frits Philips,founder family,2021-03,1691,0.2094
+Frits Philips,founder family,2021-04,1373,0.1797
+Frits Philips,founder family,2021-05,1352,0.1733
+Frits Philips,founder family,2021-06,1132,0.1597
+Frits Philips,founder family,2021-07,1540,0.2041
+Frits Philips,founder family,2021-08,1821,0.2429
+Frits Philips,founder family,2021-09,1422,0.2014
+Frits Philips,founder family,2021-10,1373,0.1916
+Frits Philips,founder family,2021-11,1172,0.1735
+Frits Philips,founder family,2021-12,1292,0.1891
+Frits Philips,founder family,2022-01,1345,0.1777
+Frits Philips,founder family,2022-02,1531,0.22
+Frits Philips,founder family,2022-03,1480,0.2007
+Frits Philips,founder family,2022-04,1388,0.1983
+Frits Philips,founder family,2022-05,1652,0.2338
+Frits Philips,founder family,2022-06,1650,0.2451
+Frits Philips,founder family,2022-07,1598,0.2282
+Frits Philips,founder family,2022-08,2255,0.3123
+Frits Philips,founder family,2022-09,1934,0.2611
+Frits Philips,founder family,2022-10,2030,0.271
+Frits Philips,founder family,2022-11,2156,0.2885
+Frits Philips,founder family,2022-12,2094,0.2868
+Frits Philips,founder family,2023-01,2566,0.3246
+Frits Philips,founder family,2023-02,1962,0.2816
+Frits Philips,founder family,2023-03,2823,0.3627
+Frits Philips,founder family,2023-04,2738,0.378
+Frits Philips,founder family,2023-05,3453,0.4454
+Frits Philips,founder family,2023-06,2347,0.3136
+Frits Philips,founder family,2023-07,2250,0.2856
+Frits Philips,founder family,2023-08,2345,0.3006
+Frits Philips,founder family,2023-09,2563,0.3455
+Frits Philips,founder family,2023-10,2300,0.2912
+Frits Philips,founder family,2023-11,2185,0.2879
+Frits Philips,founder family,2023-12,2272,0.292
+Frits Philips,founder family,2024-01,2610,0.3005
+Frits Philips,founder family,2024-02,2105,0.2762
+Frits Philips,founder family,2024-03,2132,0.2638
+Frits Philips,founder family,2024-04,2156,0.2809
+Frits Philips,founder family,2024-05,2132,0.2794
+Frits Philips,founder family,2024-06,1852,0.2574
+Frits Philips,founder family,2024-07,1624,0.2129
+Frits Philips,founder family,2024-08,1630,0.2155
+Frits Philips,founder family,2024-09,1858,0.2592
+Frits Philips,founder family,2024-10,1830,0.2459
+Frits Philips,founder family,2024-11,1816,0.2468
+Frits Philips,founder family,2024-12,1670,0.2234
+Frits Philips,founder family,2025-01,2017,0.2498
+Frits Philips,founder family,2025-02,1882,0.2656
+Frits Philips,founder family,2025-03,1725,0.2229
+Frits Philips,founder family,2025-04,1537,0.2205
+Frits Philips,founder family,2025-05,1601,0.2244
+Frits Philips,founder family,2025-06,1130,0.1702
+Frits Philips,founder family,2025-07,1218,0.1748
+Frits Philips,founder family,2025-08,1469,0.2065
+Frits Philips,founder family,2025-09,1321,0.191
+Frits Philips,founder family,2025-10,1622,0.2268
+Frits Philips,founder family,2025-11,1383,0.1997
+Frits Philips,founder family,2025-12,1515,0.2221
+Frits Philips,founder family,2026-01,1365,0.1888
+Frits Philips,founder family,2026-02,1171,0.1843
+Frits Philips,founder family,2026-03,1125,0.1656
+Frits Philips,founder family,2026-04,1335,0.2062
+Frits Philips,founder family,2026-05,1234,0.1841
+Frits Philips,founder family,2026-06,1107,0.1744
+Frits Philips,founder family,2026-07,1178,0.1833
+Frits Philips,founder family,2026-08,1295,0.203
+Frits Philips,founder family,2026-09,1164,0.1921
+Frits Philips,founder family,2026-10,1152,0.1924
+Frits Philips,founder family,2026-11,1299,0.2318
+Philips (family),founder family,2018-01,454,0.0542
+Philips (family),founder family,2018-02,428,0.0581
+Philips (family),founder family,2018-03,587,0.0732
+Philips (family),founder family,2018-04,526,0.0684
+Philips (family),founder family,2018-05,717,0.0923
+Philips (family),founder family,2018-06,492,0.0678
+Philips (family),founder family,2018-07,533,0.069
+Philips (family),founder family,2018-08,687,0.0906
+Philips (family),founder family,2018-09,569,0.0768
+Philips (family),founder family,2018-10,586,0.076
+Philips (family),founder family,2018-11,558,0.0746
+Philips (family),founder family,2018-12,491,0.064
+Philips (family),founder family,2019-01,738,0.0899
+Philips (family),founder family,2019-02,509,0.0701
+Philips (family),founder family,2019-03,533,0.0679
+Philips (family),founder family,2019-04,524,0.069
+Philips (family),founder family,2019-05,460,0.0591
+Philips (family),founder family,2019-06,413,0.0568
+Philips (family),founder family,2019-07,861,0.1118
+Philips (family),founder family,2019-08,745,0.0992
+Philips (family),founder family,2019-09,688,0.0917
+Philips (family),founder family,2019-10,737,0.091
+Philips (family),founder family,2019-11,736,0.0953
+Philips (family),founder family,2019-12,677,0.0885
+Philips (family),founder family,2020-01,802,0.0969
+Philips (family),founder family,2020-02,675,0.0889
+Philips (family),founder family,2020-03,632,0.078
+Philips (family),founder family,2020-04,833,0.0895
+Philips (family),founder family,2020-05,892,0.1073
+Philips (family),founder family,2020-06,809,0.1109
+Philips (family),founder family,2020-07,808,0.1085
+Philips (family),founder family,2020-08,780,0.1052
+Philips (family),founder family,2020-09,661,0.0924
+Philips (family),founder family,2020-10,1043,0.1341
+Philips (family),founder family,2020-11,915,0.1148
+Philips (family),founder family,2020-12,1094,0.1426
+Philips (family),founder family,2021-01,744,0.0907
+Philips (family),founder family,2021-02,616,0.0844
+Philips (family),founder family,2021-03,991,0.1227
+Philips (family),founder family,2021-04,794,0.1039
+Philips (family),founder family,2021-05,791,0.1014
+Philips (family),founder family,2021-06,724,0.1021
+Philips (family),founder family,2021-07,753,0.0998
+Philips (family),founder family,2021-08,842,0.1123
+Philips (family),founder family,2021-09,929,0.1316
+Philips (family),founder family,2021-10,980,0.1367
+Philips (family),founder family,2021-11,893,0.1322
+Philips (family),founder family,2021-12,883,0.1293
+Philips (family),founder family,2022-01,995,0.1315
+Philips (family),founder family,2022-02,964,0.1385
+Philips (family),founder family,2022-03,904,0.1226
+Philips (family),founder family,2022-04,812,0.116
+Philips (family),founder family,2022-05,878,0.1242
+Philips (family),founder family,2022-06,720,0.1069
+Philips (family),founder family,2022-07,766,0.1094
+Philips (family),founder family,2022-08,981,0.1359
+Philips (family),founder family,2022-09,856,0.1156
+Philips (family),founder family,2022-10,1055,0.1408
+Philips (family),founder family,2022-11,894,0.1196
+Philips (family),founder family,2022-12,920,0.126
+Philips (family),founder family,2023-01,1069,0.1352
+Philips (family),founder family,2023-02,940,0.1349
+Philips (family),founder family,2023-03,1625,0.2088
+Philips (family),founder family,2023-04,1049,0.1448
+Philips (family),founder family,2023-05,1513,0.1951
+Philips (family),founder family,2023-06,1013,0.1354
+Philips (family),founder family,2023-07,979,0.1243
+Philips (family),founder family,2023-08,1065,0.1365
+Philips (family),founder family,2023-09,960,0.1294
+Philips (family),founder family,2023-10,1003,0.127
+Philips (family),founder family,2023-11,1158,0.1526
+Philips (family),founder family,2023-12,1013,0.1302
+Philips (family),founder family,2024-01,951,0.1095
+Philips (family),founder family,2024-02,876,0.1149
+Philips (family),founder family,2024-03,1122,0.1388
+Philips (family),founder family,2024-04,906,0.118
+Philips (family),founder family,2024-05,1021,0.1338
+Philips (family),founder family,2024-06,1114,0.1548
+Philips (family),founder family,2024-07,1071,0.1404
+Philips (family),founder family,2024-08,822,0.1087
+Philips (family),founder family,2024-09,940,0.1311
+Philips (family),founder family,2024-10,916,0.1231
+Philips (family),founder family,2024-11,1124,0.1528
+Philips (family),founder family,2024-12,1151,0.154
+Philips (family),founder family,2025-01,1046,0.1295
+Philips (family),founder family,2025-02,959,0.1353
+Philips (family),founder family,2025-03,1140,0.1473
+Philips (family),founder family,2025-04,950,0.1363
+Philips (family),founder family,2025-05,923,0.1294
+Philips (family),founder family,2025-06,778,0.1172
+Philips (family),founder family,2025-07,924,0.1326
+Philips (family),founder family,2025-08,1264,0.1777
+Philips (family),founder family,2025-09,921,0.1332
+Philips (family),founder family,2025-10,1016,0.142
+Philips (family),founder family,2025-11,967,0.1396
+Philips (family),founder family,2025-12,1223,0.1793
+Philips (family),founder family,2026-01,877,0.1213
+Philips (family),founder family,2026-02,709,0.1116
+Philips (family),founder family,2026-03,711,0.1046
+Philips (family),founder family,2026-04,716,0.1106
+Philips (family),founder family,2026-05,896,0.1337
+Philips (family),founder family,2026-06,672,0.1059
+Philips (family),founder family,2026-07,661,0.1029
+Philips (family),founder family,2026-08,745,0.1168
+Philips (family),founder family,2026-09,600,0.099
+Philips (family),founder family,2026-10,642,0.1072
+Philips (family),founder family,2026-11,648,0.1156
+Feike Sijbesma,leadership,2018-01,12,0.0014
+Feike Sijbesma,leadership,2018-02,9,0.0012
+Feike Sijbesma,leadership,2018-03,122,0.0152
+Feike Sijbesma,leadership,2018-04,295,0.0384
+Feike Sijbesma,leadership,2018-05,247,0.0318
+Feike Sijbesma,leadership,2018-06,219,0.0302
+Feike Sijbesma,leadership,2018-07,179,0.0232
+Feike Sijbesma,leadership,2018-08,212,0.0279
+Feike Sijbesma,leadership,2018-09,317,0.0428
+Feike Sijbesma,leadership,2018-10,468,0.0607
+Feike Sijbesma,leadership,2018-11,379,0.0507
+Feike Sijbesma,leadership,2018-12,527,0.0687
+Feike Sijbesma,leadership,2019-01,755,0.0919
+Feike Sijbesma,leadership,2019-02,375,0.0516
+Feike Sijbesma,leadership,2019-03,373,0.0475
+Feike Sijbesma,leadership,2019-04,385,0.0507
+Feike Sijbesma,leadership,2019-05,426,0.0548
+Feike Sijbesma,leadership,2019-06,420,0.0578
+Feike Sijbesma,leadership,2019-07,462,0.06
+Feike Sijbesma,leadership,2019-08,473,0.063
+Feike Sijbesma,leadership,2019-09,678,0.0904
+Feike Sijbesma,leadership,2019-10,634,0.0783
+Feike Sijbesma,leadership,2019-11,467,0.0605
+Feike Sijbesma,leadership,2019-12,973,0.1272
+Feike Sijbesma,leadership,2020-01,944,0.1141
+Feike Sijbesma,leadership,2020-02,696,0.0916
+Feike Sijbesma,leadership,2020-03,1155,0.1426
+Feike Sijbesma,leadership,2020-04,1474,0.1584
+Feike Sijbesma,leadership,2020-05,1086,0.1307
+Feike Sijbesma,leadership,2020-06,661,0.0906
+Feike Sijbesma,leadership,2020-07,971,0.1304
+Feike Sijbesma,leadership,2020-08,819,0.1104
+Feike Sijbesma,leadership,2020-09,578,0.0808
+Feike Sijbesma,leadership,2020-10,550,0.0707
+Feike Sijbesma,leadership,2020-11,565,0.0709
+Feike Sijbesma,leadership,2020-12,732,0.0954
+Feike Sijbesma,leadership,2021-01,785,0.0957
+Feike Sijbesma,leadership,2021-02,807,0.1106
+Feike Sijbesma,leadership,2021-03,550,0.0681
+Feike Sijbesma,leadership,2021-04,591,0.0773
+Feike Sijbesma,leadership,2021-05,445,0.057
+Feike Sijbesma,leadership,2021-06,432,0.0609
+Feike Sijbesma,leadership,2021-07,380,0.0504
+Feike Sijbesma,leadership,2021-08,394,0.0526
+Feike Sijbesma,leadership,2021-09,505,0.0715
+Feike Sijbesma,leadership,2021-10,537,0.0749
+Feike Sijbesma,leadership,2021-11,1000,0.1481
+Feike Sijbesma,leadership,2021-12,568,0.0832
+Feike Sijbesma,leadership,2022-01,496,0.0655
+Feike Sijbesma,leadership,2022-02,554,0.0796
+Feike Sijbesma,leadership,2022-03,448,0.0607
+Feike Sijbesma,leadership,2022-04,334,0.0477
+Feike Sijbesma,leadership,2022-05,551,0.078
+Feike Sijbesma,leadership,2022-06,379,0.0563
+Feike Sijbesma,leadership,2022-07,303,0.0433
+Feike Sijbesma,leadership,2022-08,603,0.0835
+Feike Sijbesma,leadership,2022-09,402,0.0543
+Feike Sijbesma,leadership,2022-10,483,0.0645
+Feike Sijbesma,leadership,2022-11,678,0.0907
+Feike Sijbesma,leadership,2022-12,297,0.0407
+Feike Sijbesma,leadership,2023-01,948,0.1199
+Feike Sijbesma,leadership,2023-02,463,0.0665
+Feike Sijbesma,leadership,2023-03,461,0.0592
+Feike Sijbesma,leadership,2023-04,400,0.0552
+Feike Sijbesma,leadership,2023-05,598,0.0771
+Feike Sijbesma,leadership,2023-06,443,0.0592
+Feike Sijbesma,leadership,2023-07,410,0.052
+Feike Sijbesma,leadership,2023-08,601,0.0771
+Feike Sijbesma,leadership,2023-09,474,0.0639
+Feike Sijbesma,leadership,2023-10,456,0.0577
+Feike Sijbesma,leadership,2023-11,607,0.08
+Feike Sijbesma,leadership,2023-12,531,0.0682
+Feike Sijbesma,leadership,2024-01,753,0.0867
+Feike Sijbesma,leadership,2024-02,763,0.1001
+Feike Sijbesma,leadership,2024-03,1239,0.1533
+Feike Sijbesma,leadership,2024-04,1310,0.1707
+Feike Sijbesma,leadership,2024-05,1427,0.187
+Feike Sijbesma,leadership,2024-06,1211,0.1683
+Feike Sijbesma,leadership,2024-07,1143,0.1499
+Feike Sijbesma,leadership,2024-08,1134,0.1499
+Feike Sijbesma,leadership,2024-09,1152,0.1607
+Feike Sijbesma,leadership,2024-10,1300,0.1747
+Feike Sijbesma,leadership,2024-11,1164,0.1582
+Feike Sijbesma,leadership,2024-12,1103,0.1476
+Feike Sijbesma,leadership,2025-01,1370,0.1697
+Feike Sijbesma,leadership,2025-02,1154,0.1628
+Feike Sijbesma,leadership,2025-03,1250,0.1615
+Feike Sijbesma,leadership,2025-04,1090,0.1564
+Feike Sijbesma,leadership,2025-05,1108,0.1553
+Feike Sijbesma,leadership,2025-06,934,0.1407
+Feike Sijbesma,leadership,2025-07,982,0.1409
+Feike Sijbesma,leadership,2025-08,990,0.1392
+Feike Sijbesma,leadership,2025-09,1011,0.1462
+Feike Sijbesma,leadership,2025-10,1249,0.1746
+Feike Sijbesma,leadership,2025-11,1103,0.1593
+Feike Sijbesma,leadership,2025-12,990,0.1451
+Feike Sijbesma,leadership,2026-01,1187,0.1642
+Feike Sijbesma,leadership,2026-02,778,0.1225
+Feike Sijbesma,leadership,2026-03,784,0.1154
+Feike Sijbesma,leadership,2026-04,845,0.1305
+Feike Sijbesma,leadership,2026-05,863,0.1288
+Feike Sijbesma,leadership,2026-06,839,0.1322
+Feike Sijbesma,leadership,2026-07,894,0.1391
+Feike Sijbesma,leadership,2026-08,841,0.1318
+Feike Sijbesma,leadership,2026-09,809,0.1335
+Feike Sijbesma,leadership,2026-10,836,0.1396
+Feike Sijbesma,leadership,2026-11,934,0.1667
+Frans van Houten,leadership,2018-01,1749,0.2089
+Frans van Houten,leadership,2018-02,1460,0.1984
+Frans van Houten,leadership,2018-03,1671,0.2085
+Frans van Houten,leadership,2018-04,1565,0.2035
+Frans van Houten,leadership,2018-05,1404,0.1808
+Frans van Houten,leadership,2018-06,1300,0.1792
+Frans van Houten,leadership,2018-07,1457,0.1887
+Frans van Houten,leadership,2018-08,1529,0.2015
+Frans van Houten,leadership,2018-09,1528,0.2062
+Frans van Houten,leadership,2018-10,1724,0.2235
+Frans van Houten,leadership,2018-11,1688,0.2256
+Frans van Houten,leadership,2018-12,1403,0.183
+Frans van Houten,leadership,2019-01,1755,0.2137
+Frans van Houten,leadership,2019-02,1369,0.1885
+Frans van Houten,leadership,2019-03,1610,0.2052
+Frans van Houten,leadership,2019-04,1874,0.2468
+Frans van Houten,leadership,2019-05,1619,0.2081
+Frans van Houten,leadership,2019-06,1705,0.2344
+Frans van Houten,leadership,2019-07,1634,0.2123
+Frans van Houten,leadership,2019-08,1684,0.2242
+Frans van Houten,leadership,2019-09,1891,0.2522
+Frans van Houten,leadership,2019-10,3800,0.4694
+Frans van Houten,leadership,2019-11,1731,0.2241
+Frans van Houten,leadership,2019-12,1523,0.1991
+Frans van Houten,leadership,2020-01,1962,0.2372
+Frans van Houten,leadership,2020-02,1658,0.2183
+Frans van Houten,leadership,2020-03,2197,0.2713
+Frans van Houten,leadership,2020-04,2548,0.2739
+Frans van Houten,leadership,2020-05,1804,0.2171
+Frans van Houten,leadership,2020-06,1540,0.2111
+Frans van Houten,leadership,2020-07,1564,0.21
+Frans van Houten,leadership,2020-08,1360,0.1834
+Frans van Houten,leadership,2020-09,1496,0.2091
+Frans van Houten,leadership,2020-10,1803,0.2318
+Frans van Houten,leadership,2020-11,1702,0.2136
+Frans van Houten,leadership,2020-12,1658,0.2161
+Frans van Houten,leadership,2021-01,1535,0.1872
+Frans van Houten,leadership,2021-02,1443,0.1977
+Frans van Houten,leadership,2021-03,2004,0.2482
+Frans van Houten,leadership,2021-04,1628,0.213
+Frans van Houten,leadership,2021-05,1593,0.2042
+Frans van Houten,leadership,2021-06,1510,0.213
+Frans van Houten,leadership,2021-07,1523,0.2019
+Frans van Houten,leadership,2021-08,1582,0.2111
+Frans van Houten,leadership,2021-09,1619,0.2293
+Frans van Houten,leadership,2021-10,1625,0.2267
+Frans van Houten,leadership,2021-11,1551,0.2296
+Frans van Houten,leadership,2021-12,1399,0.2048
+Frans van Houten,leadership,2022-01,1881,0.2486
+Frans van Houten,leadership,2022-02,1498,0.2153
+Frans van Houten,leadership,2022-03,1448,0.1963
+Frans van Houten,leadership,2022-04,1357,0.1939
+Frans van Houten,leadership,2022-05,1955,0.2766
+Frans van Houten,leadership,2022-06,2113,0.3138
+Frans van Houten,leadership,2022-07,2253,0.3217
+Frans van Houten,leadership,2022-08,3692,0.5113
+Frans van Houten,leadership,2022-09,1850,0.2498
+Frans van Houten,leadership,2022-10,2328,0.3108
+Frans van Houten,leadership,2022-11,932,0.1247
+Frans van Houten,leadership,2022-12,694,0.0951
+Frans van Houten,leadership,2023-01,940,0.1189
+Frans van Houten,leadership,2023-02,949,0.1362
+Frans van Houten,leadership,2023-03,1243,0.1597
+Frans van Houten,leadership,2023-04,645,0.0891
+Frans van Houten,leadership,2023-05,688,0.0887
+Frans van Houten,leadership,2023-06,586,0.0783
+Frans van Houten,leadership,2023-07,567,0.072
+Frans van Houten,leadership,2023-08,661,0.0847
+Frans van Houten,leadership,2023-09,597,0.0805
+Frans van Houten,leadership,2023-10,636,0.0805
+Frans van Houten,leadership,2023-11,549,0.0723
+Frans van Houten,leadership,2023-12,568,0.073
+Frans van Houten,leadership,2024-01,634,0.073
+Frans van Houten,leadership,2024-02,655,0.0859
+Frans van Houten,leadership,2024-03,637,0.0788
+Frans van Houten,leadership,2024-04,662,0.0863
+Frans van Houten,leadership,2024-05,576,0.0755
+Frans van Houten,leadership,2024-06,515,0.0716
+Frans van Houten,leadership,2024-07,478,0.0627
+Frans van Houten,leadership,2024-08,443,0.0586
+Frans van Houten,leadership,2024-09,501,0.0699
+Frans van Houten,leadership,2024-10,547,0.0735
+Frans van Houten,leadership,2024-11,391,0.0531
+Frans van Houten,leadership,2024-12,380,0.0508
+Frans van Houten,leadership,2025-01,426,0.0528
+Frans van Houten,leadership,2025-02,431,0.0608
+Frans van Houten,leadership,2025-03,514,0.0664
+Frans van Houten,leadership,2025-04,367,0.0526
+Frans van Houten,leadership,2025-05,407,0.0571
+Frans van Houten,leadership,2025-06,356,0.0536
+Frans van Houten,leadership,2025-07,364,0.0522
+Frans van Houten,leadership,2025-08,303,0.0426
+Frans van Houten,leadership,2025-09,321,0.0464
+Frans van Houten,leadership,2025-10,479,0.067
+Frans van Houten,leadership,2025-11,398,0.0575
+Frans van Houten,leadership,2025-12,352,0.0516
+Frans van Houten,leadership,2026-01,374,0.0517
+Frans van Houten,leadership,2026-02,351,0.0553
+Frans van Houten,leadership,2026-03,435,0.064
+Frans van Houten,leadership,2026-04,384,0.0593
+Frans van Houten,leadership,2026-05,398,0.0594
+Frans van Houten,leadership,2026-06,332,0.0523
+Frans van Houten,leadership,2026-07,272,0.0423
+Frans van Houten,leadership,2026-08,272,0.0426
+Frans van Houten,leadership,2026-09,326,0.0538
+Frans van Houten,leadership,2026-10,299,0.0499
+Frans van Houten,leadership,2026-11,325,0.058
+Philishave,consumer product,2018-01,1122,0.134
+Philishave,consumer product,2018-02,943,0.1281
+Philishave,consumer product,2018-03,1140,0.1422
+Philishave,consumer product,2018-04,959,0.1247
+Philishave,consumer product,2018-05,1019,0.1312
+Philishave,consumer product,2018-06,793,0.1093
+Philishave,consumer product,2018-07,974,0.1261
+Philishave,consumer product,2018-08,954,0.1257
+Philishave,consumer product,2018-09,949,0.1281
+Philishave,consumer product,2018-10,963,0.1248
+Philishave,consumer product,2018-11,1047,0.1399
+Philishave,consumer product,2018-12,1086,0.1416
+Philishave,consumer product,2019-01,1187,0.1445
+Philishave,consumer product,2019-02,951,0.1309
+Philishave,consumer product,2019-03,994,0.1267
+Philishave,consumer product,2019-04,1007,0.1326
+Philishave,consumer product,2019-05,1024,0.1316
+Philishave,consumer product,2019-06,909,0.125
+Philishave,consumer product,2019-07,1081,0.1404
+Philishave,consumer product,2019-08,1139,0.1516
+Philishave,consumer product,2019-09,1097,0.1463
+Philishave,consumer product,2019-10,2009,0.2482
+Philishave,consumer product,2019-11,1299,0.1682
+Philishave,consumer product,2019-12,2051,0.2681
+Philishave,consumer product,2020-01,1343,0.1623
+Philishave,consumer product,2020-02,1023,0.1347
+Philishave,consumer product,2020-03,1056,0.1304
+Philishave,consumer product,2020-04,1483,0.1594
+Philishave,consumer product,2020-05,1360,0.1637
+Philishave,consumer product,2020-06,1178,0.1615
+Philishave,consumer product,2020-07,1322,0.1775
+Philishave,consumer product,2020-08,1098,0.1481
+Philishave,consumer product,2020-09,910,0.1272
+Philishave,consumer product,2020-10,1085,0.1395
+Philishave,consumer product,2020-11,1374,0.1724
+Philishave,consumer product,2020-12,1171,0.1526
+Philishave,consumer product,2021-01,1090,0.1329
+Philishave,consumer product,2021-02,834,0.1143
+Philishave,consumer product,2021-03,1062,0.1315
+Philishave,consumer product,2021-04,971,0.1271
+Philishave,consumer product,2021-05,1016,0.1302
+Philishave,consumer product,2021-06,903,0.1274
+Philishave,consumer product,2021-07,834,0.1105
+Philishave,consumer product,2021-08,847,0.113
+Philishave,consumer product,2021-09,921,0.1305
+Philishave,consumer product,2021-10,891,0.1243
+Philishave,consumer product,2021-11,1027,0.1521
+Philishave,consumer product,2021-12,977,0.143
+Philishave,consumer product,2022-01,930,0.1229
+Philishave,consumer product,2022-02,804,0.1155
+Philishave,consumer product,2022-03,802,0.1087
+Philishave,consumer product,2022-04,781,0.1116
+Philishave,consumer product,2022-05,773,0.1094
+Philishave,consumer product,2022-06,719,0.1068
+Philishave,consumer product,2022-07,881,0.1258
+Philishave,consumer product,2022-08,957,0.1325
+Philishave,consumer product,2022-09,905,0.1222
+Philishave,consumer product,2022-10,1005,0.1342
+Philishave,consumer product,2022-11,1047,0.1401
+Philishave,consumer product,2022-12,927,0.127
+Philishave,consumer product,2023-01,963,0.1218
+Philishave,consumer product,2023-02,916,0.1315
+Philishave,consumer product,2023-03,1134,0.1457
+Philishave,consumer product,2023-04,895,0.1236
+Philishave,consumer product,2023-05,1000,0.129
+Philishave,consumer product,2023-06,950,0.127
+Philishave,consumer product,2023-07,994,0.1262
+Philishave,consumer product,2023-08,1032,0.1323
+Philishave,consumer product,2023-09,936,0.1262
+Philishave,consumer product,2023-10,983,0.1245
+Philishave,consumer product,2023-11,984,0.1297
+Philishave,consumer product,2023-12,1082,0.139
+Philishave,consumer product,2024-01,1112,0.128
+Philishave,consumer product,2024-02,1006,0.132
+Philishave,consumer product,2024-03,925,0.1144
+Philishave,consumer product,2024-04,978,0.1274
+Philishave,consumer product,2024-05,851,0.1115
+Philishave,consumer product,2024-06,830,0.1153
+Philishave,consumer product,2024-07,912,0.1196
+Philishave,consumer product,2024-08,948,0.1253
+Philishave,consumer product,2024-09,944,0.1317
+Philishave,consumer product,2024-10,916,0.1231
+Philishave,consumer product,2024-11,970,0.1318
+Philishave,consumer product,2024-12,953,0.1275
+Philishave,consumer product,2025-01,931,0.1153
+Philishave,consumer product,2025-02,752,0.1061
+Philishave,consumer product,2025-03,790,0.1021
+Philishave,consumer product,2025-04,680,0.0975
+Philishave,consumer product,2025-05,793,0.1112
+Philishave,consumer product,2025-06,763,0.115
+Philishave,consumer product,2025-07,737,0.1058
+Philishave,consumer product,2025-08,773,0.1087
+Philishave,consumer product,2025-09,692,0.1001
+Philishave,consumer product,2025-10,696,0.0973
+Philishave,consumer product,2025-11,952,0.1375
+Philishave,consumer product,2025-12,812,0.119
+Philishave,consumer product,2026-01,706,0.0976
+Philishave,consumer product,2026-02,623,0.0981
+Philishave,consumer product,2026-03,680,0.1001
+Philishave,consumer product,2026-04,597,0.0922
+Philishave,consumer product,2026-05,650,0.097
+Philishave,consumer product,2026-06,660,0.104
+Philishave,consumer product,2026-07,633,0.0985
+Philishave,consumer product,2026-08,667,0.1046
+Philishave,consumer product,2026-09,558,0.0921
+Philishave,consumer product,2026-10,515,0.086
+Philishave,consumer product,2026-11,523,0.0933
+Philips Norelco,consumer product,2018-01,2694,0.3218
+Philips Norelco,consumer product,2018-02,2153,0.2925
+Philips Norelco,consumer product,2018-03,2114,0.2638
+Philips Norelco,consumer product,2018-04,1880,0.2445
+Philips Norelco,consumer product,2018-05,1936,0.2493
+Philips Norelco,consumer product,2018-06,1930,0.266
+Philips Norelco,consumer product,2018-07,2316,0.2999
+Philips Norelco,consumer product,2018-08,2307,0.3041
+Philips Norelco,consumer product,2018-09,2204,0.2974
+Philips Norelco,consumer product,2018-10,2124,0.2753
+Philips Norelco,consumer product,2018-11,2409,0.322
+Philips Norelco,consumer product,2018-12,2529,0.3298
+Philips Norelco,consumer product,2019-01,2892,0.3521
+Philips Norelco,consumer product,2019-02,3784,0.521
+Philips Norelco,consumer product,2019-03,2079,0.265
+Philips Norelco,consumer product,2019-04,1795,0.2364
+Philips Norelco,consumer product,2019-05,1978,0.2543
+Philips Norelco,consumer product,2019-06,2084,0.2866
+Philips Norelco,consumer product,2019-07,2289,0.2974
+Philips Norelco,consumer product,2019-08,2341,0.3116
+Philips Norelco,consumer product,2019-09,2168,0.2891
+Philips Norelco,consumer product,2019-10,3713,0.4587
+Philips Norelco,consumer product,2019-11,2243,0.2904
+Philips Norelco,consumer product,2019-12,2431,0.3177
+Philips Norelco,consumer product,2020-01,2309,0.2791
+Philips Norelco,consumer product,2020-02,1844,0.2428
+Philips Norelco,consumer product,2020-03,2384,0.2944
+Philips Norelco,consumer product,2020-04,3780,0.4063
+Philips Norelco,consumer product,2020-05,2440,0.2936
+Philips Norelco,consumer product,2020-06,1923,0.2636
+Philips Norelco,consumer product,2020-07,1907,0.256
+Philips Norelco,consumer product,2020-08,1870,0.2521
+Philips Norelco,consumer product,2020-09,1889,0.264
+Philips Norelco,consumer product,2020-10,1811,0.2328
+Philips Norelco,consumer product,2020-11,1971,0.2474
+Philips Norelco,consumer product,2020-12,2240,0.292
+Philips Norelco,consumer product,2021-01,1890,0.2304
+Philips Norelco,consumer product,2021-02,1560,0.2137
+Philips Norelco,consumer product,2021-03,1989,0.2463
+Philips Norelco,consumer product,2021-04,1504,0.1968
+Philips Norelco,consumer product,2021-05,1998,0.2561
+Philips Norelco,consumer product,2021-06,1568,0.2211
+Philips Norelco,consumer product,2021-07,1478,0.1959
+Philips Norelco,consumer product,2021-08,1573,0.2099
+Philips Norelco,consumer product,2021-09,1578,0.2235
+Philips Norelco,consumer product,2021-10,1431,0.1997
+Philips Norelco,consumer product,2021-11,1639,0.2427
+Philips Norelco,consumer product,2021-12,1798,0.2632
+Philips Norelco,consumer product,2022-01,1585,0.2095
+Philips Norelco,consumer product,2022-02,1492,0.2144
+Philips Norelco,consumer product,2022-03,1452,0.1969
+Philips Norelco,consumer product,2022-04,1472,0.2103
+Philips Norelco,consumer product,2022-05,1570,0.2222
+Philips Norelco,consumer product,2022-06,1535,0.228
+Philips Norelco,consumer product,2022-07,1561,0.2229
+Philips Norelco,consumer product,2022-08,1683,0.2331
+Philips Norelco,consumer product,2022-09,1490,0.2012
+Philips Norelco,consumer product,2022-10,3434,0.4585
+Philips Norelco,consumer product,2022-11,2280,0.305
+Philips Norelco,consumer product,2022-12,2112,0.2893
+Philips Norelco,consumer product,2023-01,1771,0.224
+Philips Norelco,consumer product,2023-02,1519,0.218
+Philips Norelco,consumer product,2023-03,2325,0.2987
+Philips Norelco,consumer product,2023-04,1879,0.2594
+Philips Norelco,consumer product,2023-05,1971,0.2542
+Philips Norelco,consumer product,2023-06,1884,0.2518
+Philips Norelco,consumer product,2023-07,2119,0.269
+Philips Norelco,consumer product,2023-08,2023,0.2594
+Philips Norelco,consumer product,2023-09,2123,0.2862
+Philips Norelco,consumer product,2023-10,2529,0.3202
+Philips Norelco,consumer product,2023-11,3018,0.3977
+Philips Norelco,consumer product,2023-12,3105,0.399
+Philips Norelco,consumer product,2024-01,2450,0.2821
+Philips Norelco,consumer product,2024-02,2199,0.2885
+Philips Norelco,consumer product,2024-03,2178,0.2695
+Philips Norelco,consumer product,2024-04,2104,0.2741
+Philips Norelco,consumer product,2024-05,2322,0.3043
+Philips Norelco,consumer product,2024-06,2381,0.3309
+Philips Norelco,consumer product,2024-07,2667,0.3497
+Philips Norelco,consumer product,2024-08,2300,0.304
+Philips Norelco,consumer product,2024-09,2329,0.3249
+Philips Norelco,consumer product,2024-10,2251,0.3024
+Philips Norelco,consumer product,2024-11,2629,0.3573
+Philips Norelco,consumer product,2024-12,2725,0.3645
+Philips Norelco,consumer product,2025-01,2289,0.2835
+Philips Norelco,consumer product,2025-02,1912,0.2698
+Philips Norelco,consumer product,2025-03,2061,0.2663
+Philips Norelco,consumer product,2025-04,1877,0.2693
+Philips Norelco,consumer product,2025-05,2379,0.3335
+Philips Norelco,consumer product,2025-06,1962,0.2956
+Philips Norelco,consumer product,2025-07,2101,0.3015
+Philips Norelco,consumer product,2025-08,2178,0.3062
+Philips Norelco,consumer product,2025-09,1809,0.2616
+Philips Norelco,consumer product,2025-10,2035,0.2845
+Philips Norelco,consumer product,2025-11,2111,0.3048
+Philips Norelco,consumer product,2025-12,2145,0.3144
+Philips Norelco,consumer product,2026-01,1944,0.2689
+Philips Norelco,consumer product,2026-02,1528,0.2405
+Philips Norelco,consumer product,2026-03,1376,0.2025
+Philips Norelco,consumer product,2026-04,1616,0.2496
+Philips Norelco,consumer product,2026-05,1554,0.2318
+Philips Norelco,consumer product,2026-06,1464,0.2306
+Philips Norelco,consumer product,2026-07,1508,0.2347
+Philips Norelco,consumer product,2026-08,1521,0.2384
+Philips Norelco,consumer product,2026-09,1328,0.2192
+Philips Norelco,consumer product,2026-10,1166,0.1947
+Philips Norelco,consumer product,2026-11,1094,0.1952
+Magnavox,brand,2018-01,5971,0.7133
+Magnavox,brand,2018-02,5145,0.699
+Magnavox,brand,2018-03,5809,0.7248
+Magnavox,brand,2018-04,5843,0.7598
+Magnavox,brand,2018-05,5251,0.6763
+Magnavox,brand,2018-06,5279,0.7275
+Magnavox,brand,2018-07,5873,0.7604
+Magnavox,brand,2018-08,5632,0.7424
+Magnavox,brand,2018-09,5671,0.7652
+Magnavox,brand,2018-10,5812,0.7534
+Magnavox,brand,2018-11,6192,0.8276
+Magnavox,brand,2018-12,6719,0.8762
+Magnavox,brand,2019-01,7021,0.8548
+Magnavox,brand,2019-02,5667,0.7803
+Magnavox,brand,2019-03,5720,0.729
+Magnavox,brand,2019-04,5359,0.7059
+Magnavox,brand,2019-05,5739,0.7378
+Magnavox,brand,2019-06,5570,0.7659
+Magnavox,brand,2019-07,5876,0.7633
+Magnavox,brand,2019-08,5570,0.7415
+Magnavox,brand,2019-09,5422,0.723
+Magnavox,brand,2019-10,8527,1.0534
+Magnavox,brand,2019-11,6435,0.8331
+Magnavox,brand,2019-12,7873,1.029
+Magnavox,brand,2020-01,7585,0.9169
+Magnavox,brand,2020-02,6862,0.9035
+Magnavox,brand,2020-03,6736,0.8317
+Magnavox,brand,2020-04,9165,0.985
+Magnavox,brand,2020-05,8254,0.9933
+Magnavox,brand,2020-06,5318,0.729
+Magnavox,brand,2020-07,5982,0.8031
+Magnavox,brand,2020-08,6063,0.8175
+Magnavox,brand,2020-09,5713,0.7986
+Magnavox,brand,2020-10,5147,0.6617
+Magnavox,brand,2020-11,5558,0.6976
+Magnavox,brand,2020-12,5871,0.7652
+Magnavox,brand,2021-01,6014,0.7333
+Magnavox,brand,2021-02,5386,0.7379
+Magnavox,brand,2021-03,6041,0.748
+Magnavox,brand,2021-04,5256,0.6878
+Magnavox,brand,2021-05,6103,0.7823
+Magnavox,brand,2021-06,5289,0.7459
+Magnavox,brand,2021-07,5371,0.7119
+Magnavox,brand,2021-08,5277,0.704
+Magnavox,brand,2021-09,5448,0.7717
+Magnavox,brand,2021-10,5050,0.7047
+Magnavox,brand,2021-11,5035,0.7455
+Magnavox,brand,2021-12,7057,1.0331
+Magnavox,brand,2022-01,6452,0.8527
+Magnavox,brand,2022-02,4700,0.6755
+Magnavox,brand,2022-03,4751,0.6442
+Magnavox,brand,2022-04,4648,0.6641
+Magnavox,brand,2022-05,4849,0.6862
+Magnavox,brand,2022-06,4865,0.7226
+Magnavox,brand,2022-07,4839,0.6911
+Magnavox,brand,2022-08,4885,0.6765
+Magnavox,brand,2022-09,11258,1.5201
+Magnavox,brand,2022-10,5295,0.7069
+Magnavox,brand,2022-11,6283,0.8406
+Magnavox,brand,2022-12,5903,0.8085
+Magnavox,brand,2023-01,5400,0.683
+Magnavox,brand,2023-02,4725,0.6782
+Magnavox,brand,2023-03,5784,0.7431
+Magnavox,brand,2023-04,5080,0.7014
+Magnavox,brand,2023-05,5014,0.6467
+Magnavox,brand,2023-06,5175,0.6916
+Magnavox,brand,2023-07,5572,0.7073
+Magnavox,brand,2023-08,5667,0.7266
+Magnavox,brand,2023-09,5049,0.6806
+Magnavox,brand,2023-10,5715,0.7235
+Magnavox,brand,2023-11,6322,0.8331
+Magnavox,brand,2023-12,6589,0.8467
+Magnavox,brand,2024-01,6562,0.7556
+Magnavox,brand,2024-02,5633,0.7391
+Magnavox,brand,2024-03,5887,0.7284
+Magnavox,brand,2024-04,5481,0.7142
+Magnavox,brand,2024-05,5520,0.7234
+Magnavox,brand,2024-06,4922,0.684
+Magnavox,brand,2024-07,5008,0.6567
+Magnavox,brand,2024-08,5626,0.7437
+Magnavox,brand,2024-09,5437,0.7585
+Magnavox,brand,2024-10,5576,0.7492
+Magnavox,brand,2024-11,5674,0.7711
+Magnavox,brand,2024-12,6394,0.8554
+Magnavox,brand,2025-01,6215,0.7697
+Magnavox,brand,2025-02,5405,0.7627
+Magnavox,brand,2025-03,5597,0.7231
+Magnavox,brand,2025-04,5280,0.7574
+Magnavox,brand,2025-05,4966,0.6962
+Magnavox,brand,2025-06,4976,0.7497
+Magnavox,brand,2025-07,5066,0.727
+Magnavox,brand,2025-08,5237,0.7363
+Magnavox,brand,2025-09,4784,0.6917
+Magnavox,brand,2025-10,4977,0.6958
+Magnavox,brand,2025-11,8252,1.1916
+Magnavox,brand,2025-12,5382,0.7888
+Magnavox,brand,2026-01,5610,0.7759
+Magnavox,brand,2026-02,4732,0.7449
+Magnavox,brand,2026-03,5332,0.7848
+Magnavox,brand,2026-04,4908,0.758
+Magnavox,brand,2026-05,4921,0.7342
+Magnavox,brand,2026-06,4363,0.6872
+Magnavox,brand,2026-07,4953,0.7709
+Magnavox,brand,2026-08,5186,0.813
+Magnavox,brand,2026-09,5047,0.833
+Magnavox,brand,2026-10,4302,0.7184
+Magnavox,brand,2026-11,4916,0.8774
+CD-i,product,2018-01,11694,1.3969
+CD-i,product,2018-02,9668,1.3135
+CD-i,product,2018-03,10458,1.3048
+CD-i,product,2018-04,10850,1.4109
+CD-i,product,2018-05,10232,1.3177
+CD-i,product,2018-06,9154,1.2615
+CD-i,product,2018-07,9805,1.2696
+CD-i,product,2018-08,10025,1.3214
+CD-i,product,2018-09,10244,1.3823
+CD-i,product,2018-10,10458,1.3556
+CD-i,product,2018-11,9870,1.3192
+CD-i,product,2018-12,10831,1.4124
+CD-i,product,2019-01,11707,1.4253
+CD-i,product,2019-02,9190,1.2653
+CD-i,product,2019-03,9924,1.2647
+CD-i,product,2019-04,11012,1.4505
+CD-i,product,2019-05,8774,1.1279
+CD-i,product,2019-06,9404,1.2931
+CD-i,product,2019-07,8932,1.1603
+CD-i,product,2019-08,9819,1.3072
+CD-i,product,2019-09,9279,1.2373
+CD-i,product,2019-10,10344,1.2778
+CD-i,product,2019-11,9868,1.2776
+CD-i,product,2019-12,13228,1.7289
+CD-i,product,2020-01,10583,1.2793
+CD-i,product,2020-02,10010,1.3179
+CD-i,product,2020-03,13131,1.6214
+CD-i,product,2020-04,11578,1.2444
+CD-i,product,2020-05,11076,1.3329
+CD-i,product,2020-06,9433,1.293
+CD-i,product,2020-07,9581,1.2863
+CD-i,product,2020-08,9708,1.309
+CD-i,product,2020-09,11639,1.6269
+CD-i,product,2020-10,9710,1.2483
+CD-i,product,2020-11,10883,1.3659
+CD-i,product,2020-12,11591,1.5108
+CD-i,product,2021-01,17703,2.1585
+CD-i,product,2021-02,11255,1.542
+CD-i,product,2021-03,10841,1.3424
+CD-i,product,2021-04,10149,1.3281
+CD-i,product,2021-05,9489,1.2164
+CD-i,product,2021-06,8030,1.1325
+CD-i,product,2021-07,9194,1.2186
+CD-i,product,2021-08,8124,1.0838
+CD-i,product,2021-09,7828,1.1088
+CD-i,product,2021-10,7795,1.0877
+CD-i,product,2021-11,7655,1.1334
+CD-i,product,2021-12,8613,1.2609
+CD-i,product,2022-01,10350,1.3678
+CD-i,product,2022-02,8665,1.2453
+CD-i,product,2022-03,8589,1.1645
+CD-i,product,2022-04,8248,1.1784
+CD-i,product,2022-05,8946,1.2659
+CD-i,product,2022-06,8187,1.216
+CD-i,product,2022-07,8321,1.1883
+CD-i,product,2022-08,8521,1.1801
+CD-i,product,2022-09,8377,1.1311
+CD-i,product,2022-10,8384,1.1193
+CD-i,product,2022-11,7999,1.0702
+CD-i,product,2022-12,9288,1.2722
+CD-i,product,2023-01,10724,1.3564
+CD-i,product,2023-02,9140,1.3119
+CD-i,product,2023-03,10217,1.3126
+CD-i,product,2023-04,10304,1.4226
+CD-i,product,2023-05,12565,1.6206
+CD-i,product,2023-06,9958,1.3307
+CD-i,product,2023-07,10849,1.3771
+CD-i,product,2023-08,10158,1.3023
+CD-i,product,2023-09,9059,1.2212
+CD-i,product,2023-10,8940,1.1318
+CD-i,product,2023-11,9655,1.2723
+CD-i,product,2023-12,10078,1.2951
+CD-i,product,2024-01,11801,1.3588
+CD-i,product,2024-02,12631,1.6573
+CD-i,product,2024-03,11922,1.4751
+CD-i,product,2024-04,10002,1.3032
+CD-i,product,2024-05,10239,1.3418
+CD-i,product,2024-06,10645,1.4793
+CD-i,product,2024-07,10484,1.3747
+CD-i,product,2024-08,10665,1.4097
+CD-i,product,2024-09,11267,1.5719
+CD-i,product,2024-10,10205,1.3711
+CD-i,product,2024-11,9406,1.2783
+CD-i,product,2024-12,10687,1.4297
+CD-i,product,2025-01,13803,1.7093
+CD-i,product,2025-02,9305,1.313
+CD-i,product,2025-03,10744,1.3881
+CD-i,product,2025-04,10075,1.4452
+CD-i,product,2025-05,9712,1.3615
+CD-i,product,2025-06,9706,1.4623
+CD-i,product,2025-07,10288,1.4764
+CD-i,product,2025-08,10208,1.4352
+CD-i,product,2025-09,9702,1.4028
+CD-i,product,2025-10,9609,1.3433
+CD-i,product,2025-11,10546,1.5229
+CD-i,product,2025-12,10280,1.5068
+CD-i,product,2026-01,11624,1.6077
+CD-i,product,2026-02,10719,1.6874
+CD-i,product,2026-03,9473,1.3943
+CD-i,product,2026-04,10514,1.6237
+CD-i,product,2026-05,9469,1.4127
+CD-i,product,2026-06,8514,1.3411
+CD-i,product,2026-07,9596,1.4935
+CD-i,product,2026-08,9345,1.4649
+CD-i,product,2026-09,9583,1.5817
+CD-i,product,2026-10,8772,1.4648
+CD-i,product,2026-11,9107,1.6253
+Compact disc,technology,2018-01,43256,5.1673
+Compact disc,technology,2018-02,43514,5.912
+Compact disc,technology,2018-03,46580,5.8115
+Compact disc,technology,2018-04,42086,5.4726
+Compact disc,technology,2018-05,44989,5.7939
+Compact disc,technology,2018-06,42184,5.8133
+Compact disc,technology,2018-07,42935,5.5592
+Compact disc,technology,2018-08,42299,5.5756
+Compact disc,technology,2018-09,44013,5.9389
+Compact disc,technology,2018-10,51237,6.6417
+Compact disc,technology,2018-11,42735,5.7117
+Compact disc,technology,2018-12,43949,5.7309
+Compact disc,technology,2019-01,46153,5.6191
+Compact disc,technology,2019-02,38937,5.361
+Compact disc,technology,2019-03,41556,5.296
+Compact disc,technology,2019-04,38403,5.0584
+Compact disc,technology,2019-05,45342,5.829
+Compact disc,technology,2019-06,37697,5.1834
+Compact disc,technology,2019-07,38605,5.015
+Compact disc,technology,2019-08,37999,5.0587
+Compact disc,technology,2019-09,41660,5.5552
+Compact disc,technology,2019-10,42674,5.2717
+Compact disc,technology,2019-11,40603,5.2569
+Compact disc,technology,2019-12,38592,5.0438
+Compact disc,technology,2020-01,41373,5.0012
+Compact disc,technology,2020-02,37431,4.9282
+Compact disc,technology,2020-03,40551,5.0071
+Compact disc,technology,2020-04,45487,4.8889
+Compact disc,technology,2020-05,41855,5.0368
+Compact disc,technology,2020-06,35411,4.8539
+Compact disc,technology,2020-07,35546,4.7721
+Compact disc,technology,2020-08,35594,4.7994
+Compact disc,technology,2020-09,38843,5.4295
+Compact disc,technology,2020-10,42843,5.508
+Compact disc,technology,2020-11,40334,5.0622
+Compact disc,technology,2020-12,40331,5.2568
+Compact disc,technology,2021-01,39327,4.795
+Compact disc,technology,2021-02,39574,5.422
+Compact disc,technology,2021-03,45907,5.6846
+Compact disc,technology,2021-04,36062,4.719
+Compact disc,technology,2021-05,34604,4.4358
+Compact disc,technology,2021-06,32563,4.5925
+Compact disc,technology,2021-07,32001,4.2416
+Compact disc,technology,2021-08,33484,4.4671
+Compact disc,technology,2021-09,34730,4.9192
+Compact disc,technology,2021-10,37754,5.268
+Compact disc,technology,2021-11,35411,5.243
+Compact disc,technology,2021-12,38593,5.6499
+Compact disc,technology,2022-01,39534,5.2246
+Compact disc,technology,2022-02,36085,5.186
+Compact disc,technology,2022-03,39244,5.3209
+Compact disc,technology,2022-04,34095,4.8714
+Compact disc,technology,2022-05,37488,5.3048
+Compact disc,technology,2022-06,36895,5.4797
+Compact disc,technology,2022-07,34509,4.9282
+Compact disc,technology,2022-08,40552,5.6161
+Compact disc,technology,2022-09,43318,5.849
+Compact disc,technology,2022-10,41680,5.5645
+Compact disc,technology,2022-11,40672,5.4416
+Compact disc,technology,2022-12,37056,5.0756
+Compact disc,technology,2023-01,41314,5.2256
+Compact disc,technology,2023-02,38460,5.5204
+Compact disc,technology,2023-03,45419,5.8351
+Compact disc,technology,2023-04,35523,4.9044
+Compact disc,technology,2023-05,39525,5.0977
+Compact disc,technology,2023-06,37880,5.0621
+Compact disc,technology,2023-07,38693,4.9115
+Compact disc,technology,2023-08,40227,5.1574
+Compact disc,technology,2023-09,42694,5.7553
+Compact disc,technology,2023-10,46151,5.8429
+Compact disc,technology,2023-11,43053,5.6734
+Compact disc,technology,2023-12,41863,5.3798
+Compact disc,technology,2024-01,48170,5.5465
+Compact disc,technology,2024-02,43562,5.7157
+Compact disc,technology,2024-03,48369,5.9845
+Compact disc,technology,2024-04,45032,5.8676
+Compact disc,technology,2024-05,41697,5.4645
+Compact disc,technology,2024-06,35700,4.9609
+Compact disc,technology,2024-07,35427,4.6453
+Compact disc,technology,2024-08,36496,4.8241
+Compact disc,technology,2024-09,36989,5.1605
+Compact disc,technology,2024-10,39599,5.3203
+Compact disc,technology,2024-11,35263,4.7923
+Compact disc,technology,2024-12,36947,4.9426
+Compact disc,technology,2025-01,36778,4.5545
+Compact disc,technology,2025-02,33850,4.7766
+Compact disc,technology,2025-03,38009,4.9106
+Compact disc,technology,2025-04,35601,5.1069
+Compact disc,technology,2025-05,38542,5.403
+Compact disc,technology,2025-06,33145,4.9936
+Compact disc,technology,2025-07,34982,5.0201
+Compact disc,technology,2025-08,37220,5.2331
+Compact disc,technology,2025-09,34923,5.0495
+Compact disc,technology,2025-10,35920,5.0215
+Compact disc,technology,2025-11,33546,4.8443
+Compact disc,technology,2025-12,31908,4.6768
+Compact disc,technology,2026-01,32480,4.4922
+Compact disc,technology,2026-02,28410,4.4723
+Compact disc,technology,2026-03,31704,4.6664
+Compact disc,technology,2026-04,27858,4.3022
+Compact disc,technology,2026-05,29896,4.4603
+Compact disc,technology,2026-06,27806,4.3799
+Compact disc,technology,2026-07,31822,4.9526
+Compact disc,technology,2026-08,33279,5.2169
+Compact disc,technology,2026-09,30765,5.0777
+Compact disc,technology,2026-10,28491,4.7576
+Compact disc,technology,2026-11,31059,5.5431
+Cassette tape,technology,2018-01,32742,3.9113
+Cassette tape,technology,2018-02,32262,4.3832
+Cassette tape,technology,2018-03,34359,4.2868
+Cassette tape,technology,2018-04,32235,4.1916
+Cassette tape,technology,2018-05,32705,4.2119
+Cassette tape,technology,2018-06,28550,3.9344
+Cassette tape,technology,2018-07,28531,3.6942
+Cassette tape,technology,2018-08,31678,4.1756
+Cassette tape,technology,2018-09,30982,4.1806
+Cassette tape,technology,2018-10,32117,4.1633
+Cassette tape,technology,2018-11,31639,4.2287
+Cassette tape,technology,2018-12,31278,4.0786
+Cassette tape,technology,2019-01,34703,4.2251
+Cassette tape,technology,2019-02,33130,4.5615
+Cassette tape,technology,2019-03,33572,4.2785
+Cassette tape,technology,2019-04,32362,4.2627
+Cassette tape,technology,2019-05,33190,4.2668
+Cassette tape,technology,2019-06,30231,4.1568
+Cassette tape,technology,2019-07,34953,4.5406
+Cassette tape,technology,2019-08,35565,4.7347
+Cassette tape,technology,2019-09,34557,4.608
+Cassette tape,technology,2019-10,36070,4.4558
+Cassette tape,technology,2019-11,32897,4.2592
+Cassette tape,technology,2019-12,29493,3.8546
+Cassette tape,technology,2020-01,32702,3.953
+Cassette tape,technology,2020-02,32688,4.3037
+Cassette tape,technology,2020-03,33194,4.0986
+Cassette tape,technology,2020-04,39450,4.2401
+Cassette tape,technology,2020-05,38567,4.6412
+Cassette tape,technology,2020-06,31544,4.3239
+Cassette tape,technology,2020-07,31638,4.2475
+Cassette tape,technology,2020-08,32384,4.3666
+Cassette tape,technology,2020-09,31313,4.377
+Cassette tape,technology,2020-10,34085,4.3821
+Cassette tape,technology,2020-11,32371,4.0628
+Cassette tape,technology,2020-12,30969,4.0366
+Cassette tape,technology,2021-01,33863,4.1288
+Cassette tape,technology,2021-02,31390,4.3007
+Cassette tape,technology,2021-03,63643,7.8808
+Cassette tape,technology,2021-04,34616,4.5298
+Cassette tape,technology,2021-05,34012,4.36
+Cassette tape,technology,2021-06,28057,3.957
+Cassette tape,technology,2021-07,28682,3.8017
+Cassette tape,technology,2021-08,28669,3.8248
+Cassette tape,technology,2021-09,30403,4.3063
+Cassette tape,technology,2021-10,29973,4.1823
+Cassette tape,technology,2021-11,29360,4.3471
+Cassette tape,technology,2021-12,29667,4.3431
+Cassette tape,technology,2022-01,33463,4.4222
+Cassette tape,technology,2022-02,30389,4.3674
+Cassette tape,technology,2022-03,29676,4.0236
+Cassette tape,technology,2022-04,28805,4.1155
+Cassette tape,technology,2022-05,28476,4.0295
+Cassette tape,technology,2022-06,27138,4.0306
+Cassette tape,technology,2022-07,28597,4.0839
+Cassette tape,technology,2022-08,30374,4.2065
+Cassette tape,technology,2022-09,30603,4.1321
+Cassette tape,technology,2022-10,30701,4.0988
+Cassette tape,technology,2022-11,30618,4.0965
+Cassette tape,technology,2022-12,26893,3.6836
+Cassette tape,technology,2023-01,31619,3.9993
+Cassette tape,technology,2023-02,30851,4.4282
+Cassette tape,technology,2023-03,35280,4.5326
+Cassette tape,technology,2023-04,30599,4.2246
+Cassette tape,technology,2023-05,33941,4.3775
+Cassette tape,technology,2023-06,30360,4.0571
+Cassette tape,technology,2023-07,30626,3.8876
+Cassette tape,technology,2023-08,33100,4.2437
+Cassette tape,technology,2023-09,32351,4.361
+Cassette tape,technology,2023-10,32823,4.1556
+Cassette tape,technology,2023-11,32024,4.22
+Cassette tape,technology,2023-12,30993,3.9829
+Cassette tape,technology,2024-01,37568,4.3257
+Cassette tape,technology,2024-02,34134,4.4786
+Cassette tape,technology,2024-03,33926,4.1975
+Cassette tape,technology,2024-04,33424,4.3551
+Cassette tape,technology,2024-05,30063,3.9398
+Cassette tape,technology,2024-06,25958,3.6072
+Cassette tape,technology,2024-07,25240,3.3096
+Cassette tape,technology,2024-08,26846,3.5485
+Cassette tape,technology,2024-09,26952,3.7602
+Cassette tape,technology,2024-10,28588,3.841
+Cassette tape,technology,2024-11,26620,3.6177
+Cassette tape,technology,2024-12,29199,3.9061
+Cassette tape,technology,2025-01,27726,3.4336
+Cassette tape,technology,2025-02,25434,3.589
+Cassette tape,technology,2025-03,27084,3.4992
+Cassette tape,technology,2025-04,24902,3.5721
+Cassette tape,technology,2025-05,25861,3.6253
+Cassette tape,technology,2025-06,23066,3.4751
+Cassette tape,technology,2025-07,24238,3.4783
+Cassette tape,technology,2025-08,27028,3.8001
+Cassette tape,technology,2025-09,25006,3.6156
+Cassette tape,technology,2025-10,26010,3.6361
+Cassette tape,technology,2025-11,25134,3.6295
+Cassette tape,technology,2025-12,23960,3.5118
+Cassette tape,technology,2026-01,24863,3.4387
+Cassette tape,technology,2026-02,24226,3.8137
+Cassette tape,technology,2026-03,26113,3.8435
+Cassette tape,technology,2026-04,24710,3.8161
+Cassette tape,technology,2026-05,23656,3.5293
+Cassette tape,technology,2026-06,21781,3.4308
+Cassette tape,technology,2026-07,29954,4.6619
+Cassette tape,technology,2026-08,24592,3.8551
+Cassette tape,technology,2026-09,20841,3.4398
+Cassette tape,technology,2026-10,20145,3.3639
+Cassette tape,technology,2026-11,18322,3.27
+Home appliance,category,2018-01,18490,2.2088
+Home appliance,category,2018-02,15409,2.0935
+Home appliance,category,2018-03,16193,2.0203
+Home appliance,category,2018-04,14133,1.8378
+Home appliance,category,2018-05,15665,2.0174
+Home appliance,category,2018-06,14731,2.0301
+Home appliance,category,2018-07,15386,1.9922
+Home appliance,category,2018-08,15181,2.0011
+Home appliance,category,2018-09,16805,2.2676
+Home appliance,category,2018-10,20821,2.699
+Home appliance,category,2018-11,19559,2.6141
+Home appliance,category,2018-12,16627,2.1682
+Home appliance,category,2019-01,18909,2.3022
+Home appliance,category,2019-02,15522,2.1371
+Home appliance,category,2019-03,16067,2.0476
+Home appliance,category,2019-04,13622,1.7943
+Home appliance,category,2019-05,16090,2.0685
+Home appliance,category,2019-06,15592,2.1439
+Home appliance,category,2019-07,15311,1.989
+Home appliance,category,2019-08,15200,2.0235
+Home appliance,category,2019-09,16968,2.2626
+Home appliance,category,2019-10,21507,2.6568
+Home appliance,category,2019-11,19811,2.565
+Home appliance,category,2019-12,16286,2.1285
+Home appliance,category,2020-01,19729,2.3849
+Home appliance,category,2020-02,18319,2.4119
+Home appliance,category,2020-03,16606,2.0504
+Home appliance,category,2020-04,19414,2.0866
+Home appliance,category,2020-05,19905,2.3954
+Home appliance,category,2020-06,16572,2.2716
+Home appliance,category,2020-07,15146,2.0334
+Home appliance,category,2020-08,15432,2.0808
+Home appliance,category,2020-09,15231,2.129
+Home appliance,category,2020-10,18326,2.356
+Home appliance,category,2020-11,17034,2.1379
+Home appliance,category,2020-12,16361,2.1325
+Home appliance,category,2021-01,16804,2.0489
+Home appliance,category,2021-02,17362,2.3788
+Home appliance,category,2021-03,19445,2.4078
+Home appliance,category,2021-04,16486,2.1573
+Home appliance,category,2021-05,16945,2.1722
+Home appliance,category,2021-06,16233,2.2894
+Home appliance,category,2021-07,22480,2.9797
+Home appliance,category,2021-08,29189,3.8941
+Home appliance,category,2021-09,30321,4.2947
+Home appliance,category,2021-10,31093,4.3386
+Home appliance,category,2021-11,27705,4.1021
+Home appliance,category,2021-12,25180,3.6863
+Home appliance,category,2022-01,31674,4.1858
+Home appliance,category,2022-02,31880,4.5817
+Home appliance,category,2022-03,34025,4.6133
+Home appliance,category,2022-04,34217,4.8888
+Home appliance,category,2022-05,35724,5.0552
+Home appliance,category,2022-06,32674,4.8528
+Home appliance,category,2022-07,27875,3.9808
+Home appliance,category,2022-08,29621,4.1023
+Home appliance,category,2022-09,29381,3.9671
+Home appliance,category,2022-10,27695,3.6975
+Home appliance,category,2022-11,29427,3.9371
+Home appliance,category,2022-12,24062,3.2958
+Home appliance,category,2023-01,25840,3.2684
+Home appliance,category,2023-02,20700,2.9712
+Home appliance,category,2023-03,23898,3.0703
+Home appliance,category,2023-04,22215,3.0671
+Home appliance,category,2023-05,23832,3.0737
+Home appliance,category,2023-06,20510,2.7408
+Home appliance,category,2023-07,20204,2.5646
+Home appliance,category,2023-08,20811,2.6681
+Home appliance,category,2023-09,16106,2.1711
+Home appliance,category,2023-10,16730,2.1181
+Home appliance,category,2023-11,17077,2.2504
+Home appliance,category,2023-12,15750,2.024
+Home appliance,category,2024-01,18960,2.1831
+Home appliance,category,2024-02,16042,2.1048
+Home appliance,category,2024-03,15841,1.9599
+Home appliance,category,2024-04,16286,2.122
+Home appliance,category,2024-05,18357,2.4057
+Home appliance,category,2024-06,14313,1.989
+Home appliance,category,2024-07,13380,1.7544
+Home appliance,category,2024-08,12761,1.6868
+Home appliance,category,2024-09,12775,1.7823
+Home appliance,category,2024-10,14840,1.9938
+Home appliance,category,2024-11,14741,2.0033
+Home appliance,category,2024-12,14059,1.8808
+Home appliance,category,2025-01,12653,1.5669
+Home appliance,category,2025-02,11414,1.6106
+Home appliance,category,2025-03,13776,1.7798
+Home appliance,category,2025-04,9668,1.3869
+Home appliance,category,2025-05,11221,1.573
+Home appliance,category,2025-06,9141,1.3772
+Home appliance,category,2025-07,7444,1.0682
+Home appliance,category,2025-08,7668,1.0781
+Home appliance,category,2025-09,7572,1.0948
+Home appliance,category,2025-10,7481,1.0458
+Home appliance,category,2025-11,6965,1.0058
+Home appliance,category,2025-12,6501,0.9529
+Home appliance,category,2026-01,6631,0.9171
+Home appliance,category,2026-02,6082,0.9574
+Home appliance,category,2026-03,6585,0.9692
+Home appliance,category,2026-04,6921,1.0688
+Home appliance,category,2026-05,11391,1.6995
+Home appliance,category,2026-06,6618,1.0424
+Home appliance,category,2026-07,7529,1.1718
+Home appliance,category,2026-08,8312,1.303
+Home appliance,category,2026-09,14051,2.3191
+Home appliance,category,2026-10,16834,2.811
+Home appliance,category,2026-11,8496,1.5163
+Health technology,category,2018-01,5493,0.6562
+Health technology,category,2018-02,5148,0.6994
+Health technology,category,2018-03,5262,0.6565
+Health technology,category,2018-04,4368,0.568
+Health technology,category,2018-05,4733,0.6095
+Health technology,category,2018-06,4106,0.5658
+Health technology,category,2018-07,3903,0.5054
+Health technology,category,2018-08,4192,0.5526
+Health technology,category,2018-09,2928,0.3951
+Health technology,category,2018-10,2770,0.3591
+Health technology,category,2018-11,2844,0.3801
+Health technology,category,2018-12,2812,0.3667
+Health technology,category,2019-01,3265,0.3975
+Health technology,category,2019-02,3025,0.4165
+Health technology,category,2019-03,4188,0.5337
+Health technology,category,2019-04,3497,0.4606
+Health technology,category,2019-05,3499,0.4498
+Health technology,category,2019-06,2979,0.4096
+Health technology,category,2019-07,2903,0.3771
+Health technology,category,2019-08,3254,0.4332
+Health technology,category,2019-09,4032,0.5376
+Health technology,category,2019-10,5887,0.7272
+Health technology,category,2019-11,4001,0.518
+Health technology,category,2019-12,3490,0.4561
+Health technology,category,2020-01,3665,0.443
+Health technology,category,2020-02,4071,0.536
+Health technology,category,2020-03,3818,0.4714
+Health technology,category,2020-04,4238,0.4555
+Health technology,category,2020-05,3327,0.4004
+Health technology,category,2020-06,3489,0.4783
+Health technology,category,2020-07,3005,0.4034
+Health technology,category,2020-08,3301,0.4451
+Health technology,category,2020-09,3770,0.527
+Health technology,category,2020-10,4020,0.5168
+Health technology,category,2020-11,3879,0.4868
+Health technology,category,2020-12,3321,0.4329
+Health technology,category,2021-01,3596,0.4384
+Health technology,category,2021-02,3829,0.5246
+Health technology,category,2021-03,4313,0.5341
+Health technology,category,2021-04,3552,0.4648
+Health technology,category,2021-05,3461,0.4437
+Health technology,category,2021-06,3495,0.4929
+Health technology,category,2021-07,3281,0.4349
+Health technology,category,2021-08,4030,0.5376
+Health technology,category,2021-09,5412,0.7666
+Health technology,category,2021-10,3857,0.5382
+Health technology,category,2021-11,3891,0.5761
+Health technology,category,2021-12,3665,0.5365
+Health technology,category,2022-01,4655,0.6152
+Health technology,category,2022-02,4098,0.589
+Health technology,category,2022-03,5122,0.6945
+Health technology,category,2022-04,4406,0.6295
+Health technology,category,2022-05,3863,0.5466
+Health technology,category,2022-06,3633,0.5396
+Health technology,category,2022-07,3553,0.5074
+Health technology,category,2022-08,3610,0.5
+Health technology,category,2022-09,3992,0.539
+Health technology,category,2022-10,4473,0.5972
+Health technology,category,2022-11,5113,0.6841
+Health technology,category,2022-12,3544,0.4854
+Health technology,category,2023-01,3957,0.5005
+Health technology,category,2023-02,3564,0.5116
+Health technology,category,2023-03,4254,0.5465
+Health technology,category,2023-04,3479,0.4803
+Health technology,category,2023-05,3928,0.5066
+Health technology,category,2023-06,3598,0.4808
+Health technology,category,2023-07,3741,0.4749
+Health technology,category,2023-08,4040,0.518
+Health technology,category,2023-09,4410,0.5945
+Health technology,category,2023-10,4584,0.5804
+Health technology,category,2023-11,3905,0.5146
+Health technology,category,2023-12,3287,0.4224
+Health technology,category,2024-01,4174,0.4806
+Health technology,category,2024-02,3682,0.4831
+Health technology,category,2024-03,4045,0.5005
+Health technology,category,2024-04,4042,0.5267
+Health technology,category,2024-05,4251,0.5571
+Health technology,category,2024-06,3880,0.5392
+Health technology,category,2024-07,4195,0.5501
+Health technology,category,2024-08,4171,0.5513
+Health technology,category,2024-09,4235,0.5908
+Health technology,category,2024-10,3907,0.5249
+Health technology,category,2024-11,3378,0.4591
+Health technology,category,2024-12,3391,0.4536
+Health technology,category,2025-01,3753,0.4648
+Health technology,category,2025-02,3240,0.4572
+Health technology,category,2025-03,2820,0.3643
+Health technology,category,2025-04,2502,0.3589
+Health technology,category,2025-05,2524,0.3538
+Health technology,category,2025-06,2193,0.3304
+Health technology,category,2025-07,2278,0.3269
+Health technology,category,2025-08,2345,0.3297
+Health technology,category,2025-09,2436,0.3522
+Health technology,category,2025-10,2120,0.2964
+Health technology,category,2025-11,1901,0.2745
+Health technology,category,2025-12,1645,0.2411
+Health technology,category,2026-01,1689,0.2336
+Health technology,category,2026-02,1602,0.2522
+Health technology,category,2026-03,1738,0.2558
+Health technology,category,2026-04,1614,0.2493
+Health technology,category,2026-05,1617,0.2412
+Health technology,category,2026-06,1429,0.2251
+Health technology,category,2026-07,1373,0.2137
+Health technology,category,2026-08,1671,0.2619
+Health technology,category,2026-09,2582,0.4262
+Health technology,category,2026-10,3236,0.5404
+Health technology,category,2026-11,2794,0.4986
+PSV Eindhoven,sponsor/partner,2018-01,44564,5.3235
+PSV Eindhoven,sponsor/partner,2018-02,36047,4.8975
+PSV Eindhoven,sponsor/partner,2018-03,37757,4.7107
+PSV Eindhoven,sponsor/partner,2018-04,87108,11.3269
+PSV Eindhoven,sponsor/partner,2018-05,43310,5.5777
+PSV Eindhoven,sponsor/partner,2018-06,94905,13.0788
+PSV Eindhoven,sponsor/partner,2018-07,75868,9.8234
+PSV Eindhoven,sponsor/partner,2018-08,94041,12.3958
+PSV Eindhoven,sponsor/partner,2018-09,90033,12.1486
+PSV Eindhoven,sponsor/partner,2018-10,71768,9.3031
+PSV Eindhoven,sponsor/partner,2018-11,58960,7.8802
+PSV Eindhoven,sponsor/partner,2018-12,50718,6.6136
+PSV Eindhoven,sponsor/partner,2019-01,48342,5.8856
+PSV Eindhoven,sponsor/partner,2019-02,40398,5.5621
+PSV Eindhoven,sponsor/partner,2019-03,48859,6.2267
+PSV Eindhoven,sponsor/partner,2019-04,55730,7.3407
+PSV Eindhoven,sponsor/partner,2019-05,60965,7.8374
+PSV Eindhoven,sponsor/partner,2019-06,43874,6.0328
+PSV Eindhoven,sponsor/partner,2019-07,66036,8.5784
+PSV Eindhoven,sponsor/partner,2019-08,65719,8.749
+PSV Eindhoven,sponsor/partner,2019-09,53407,7.1216
+PSV Eindhoven,sponsor/partner,2019-10,42260,5.2205
+PSV Eindhoven,sponsor/partner,2019-11,36656,4.7459
+PSV Eindhoven,sponsor/partner,2019-12,36386,4.7555
+PSV Eindhoven,sponsor/partner,2020-01,43470,5.2547
+PSV Eindhoven,sponsor/partner,2020-02,39734,5.2314
+PSV Eindhoven,sponsor/partner,2020-03,34780,4.2945
+PSV Eindhoven,sponsor/partner,2020-04,43561,4.6819
+PSV Eindhoven,sponsor/partner,2020-05,36600,4.4044
+PSV Eindhoven,sponsor/partner,2020-06,33281,4.562
+PSV Eindhoven,sponsor/partner,2020-07,36664,4.9222
+PSV Eindhoven,sponsor/partner,2020-08,57105,7.6999
+PSV Eindhoven,sponsor/partner,2020-09,59847,8.3655
+PSV Eindhoven,sponsor/partner,2020-10,83896,10.7859
+PSV Eindhoven,sponsor/partner,2020-11,47886,6.01
+PSV Eindhoven,sponsor/partner,2020-12,45959,5.9904
+PSV Eindhoven,sponsor/partner,2021-01,48999,5.9743
+PSV Eindhoven,sponsor/partner,2021-02,48636,6.6636
+PSV Eindhoven,sponsor/partner,2021-03,48755,6.0372
+PSV Eindhoven,sponsor/partner,2021-04,43840,5.7369
+PSV Eindhoven,sponsor/partner,2021-05,55931,7.1697
+PSV Eindhoven,sponsor/partner,2021-06,75134,10.5965
+PSV Eindhoven,sponsor/partner,2021-07,86884,11.5162
+PSV Eindhoven,sponsor/partner,2021-08,109652,14.6288
+PSV Eindhoven,sponsor/partner,2021-09,71069,10.0662
+PSV Eindhoven,sponsor/partner,2021-10,57238,7.9868
+PSV Eindhoven,sponsor/partner,2021-11,46140,6.8316
+PSV Eindhoven,sponsor/partner,2021-12,47609,6.9698
+PSV Eindhoven,sponsor/partner,2022-01,47487,6.2756
+PSV Eindhoven,sponsor/partner,2022-02,41277,5.9322
+PSV Eindhoven,sponsor/partner,2022-03,58598,7.945
+PSV Eindhoven,sponsor/partner,2022-04,82414,11.775
+PSV Eindhoven,sponsor/partner,2022-05,62373,8.8261
+PSV Eindhoven,sponsor/partner,2022-06,60971,9.0556
+PSV Eindhoven,sponsor/partner,2022-07,85246,12.1739
+PSV Eindhoven,sponsor/partner,2022-08,184393,25.5369
+PSV Eindhoven,sponsor/partner,2022-09,78372,10.5821
+PSV Eindhoven,sponsor/partner,2022-10,152736,20.3912
+PSV Eindhoven,sponsor/partner,2022-11,109231,14.6143
+PSV Eindhoven,sponsor/partner,2022-12,116136,15.9073
+PSV Eindhoven,sponsor/partner,2023-01,93072,11.7722
+PSV Eindhoven,sponsor/partner,2023-02,89023,12.778
+PSV Eindhoven,sponsor/partner,2023-03,78052,10.0276
+PSV Eindhoven,sponsor/partner,2023-04,68427,9.4473
+PSV Eindhoven,sponsor/partner,2023-05,94877,12.2368
+PSV Eindhoven,sponsor/partner,2023-06,70696,9.4474
+PSV Eindhoven,sponsor/partner,2023-07,73840,9.373
+PSV Eindhoven,sponsor/partner,2023-08,152086,19.4987
+PSV Eindhoven,sponsor/partner,2023-09,129402,17.4438
+PSV Eindhoven,sponsor/partner,2023-10,85627,10.8408
+PSV Eindhoven,sponsor/partner,2023-11,88188,11.6212
+PSV Eindhoven,sponsor/partner,2023-12,115166,14.7999
+PSV Eindhoven,sponsor/partner,2024-01,84014,9.6737
+PSV Eindhoven,sponsor/partner,2024-02,91544,12.0113
+PSV Eindhoven,sponsor/partner,2024-03,92736,11.4738
+PSV Eindhoven,sponsor/partner,2024-04,93185,12.1418
+PSV Eindhoven,sponsor/partner,2024-05,91393,11.9772
+PSV Eindhoven,sponsor/partner,2024-06,75834,10.538
+PSV Eindhoven,sponsor/partner,2024-07,78290,10.2657
+PSV Eindhoven,sponsor/partner,2024-08,64186,8.4842
+PSV Eindhoven,sponsor/partner,2024-09,75703,10.5616
+PSV Eindhoven,sponsor/partner,2024-10,82425,11.0742
+PSV Eindhoven,sponsor/partner,2024-11,78846,10.7153
+PSV Eindhoven,sponsor/partner,2024-12,56449,7.5516
+PSV Eindhoven,sponsor/partner,2025-01,81831,10.1338
+PSV Eindhoven,sponsor/partner,2025-02,98384,13.883
+PSV Eindhoven,sponsor/partner,2025-03,95553,12.3452
+PSV Eindhoven,sponsor/partner,2025-04,40655,5.8319
+PSV Eindhoven,sponsor/partner,2025-05,81245,11.3894
+PSV Eindhoven,sponsor/partner,2025-06,49753,7.4958
+PSV Eindhoven,sponsor/partner,2025-07,54961,7.8872
+PSV Eindhoven,sponsor/partner,2025-08,66136,9.2987
+PSV Eindhoven,sponsor/partner,2025-09,54669,7.9046
+PSV Eindhoven,sponsor/partner,2025-10,50055,6.9976
+PSV Eindhoven,sponsor/partner,2025-11,80643,11.6454
+PSV Eindhoven,sponsor/partner,2025-12,44851,6.5739
+PSV Eindhoven,sponsor/partner,2026-01,60178,8.323
+PSV Eindhoven,sponsor/partner,2026-02,35721,5.6232
+PSV Eindhoven,sponsor/partner,2026-03,36559,5.381
+PSV Eindhoven,sponsor/partner,2026-04,49448,7.6365
+PSV Eindhoven,sponsor/partner,2026-05,51954,7.7512
+PSV Eindhoven,sponsor/partner,2026-06,159331,25.097
+PSV Eindhoven,sponsor/partner,2026-07,133552,20.7852
+PSV Eindhoven,sponsor/partner,2026-08,66006,10.3472
+PSV Eindhoven,sponsor/partner,2026-09,55544,9.1675
+PSV Eindhoven,sponsor/partner,2026-10,39810,6.6477
+PSV Eindhoven,sponsor/partner,2026-11,58413,10.4251
+ASML Holding,partner/peer,2018-01,13928,1.6638
+ASML Holding,partner/peer,2018-02,11891,1.6156
+ASML Holding,partner/peer,2018-03,13310,1.6606
+ASML Holding,partner/peer,2018-04,16174,2.1032
+ASML Holding,partner/peer,2018-05,14627,1.8837
+ASML Holding,partner/peer,2018-06,13416,1.8488
+ASML Holding,partner/peer,2018-07,13172,1.7055
+ASML Holding,partner/peer,2018-08,14126,1.862
+ASML Holding,partner/peer,2018-09,15473,2.0879
+ASML Holding,partner/peer,2018-10,15860,2.0559
+ASML Holding,partner/peer,2018-11,13988,1.8696
+ASML Holding,partner/peer,2018-12,13903,1.8129
+ASML Holding,partner/peer,2019-01,14870,1.8104
+ASML Holding,partner/peer,2019-02,12489,1.7195
+ASML Holding,partner/peer,2019-03,13303,1.6954
+ASML Holding,partner/peer,2019-04,16161,2.1287
+ASML Holding,partner/peer,2019-05,15292,1.9659
+ASML Holding,partner/peer,2019-06,12216,1.6797
+ASML Holding,partner/peer,2019-07,11729,1.5237
+ASML Holding,partner/peer,2019-08,11849,1.5774
+ASML Holding,partner/peer,2019-09,12738,1.6986
+ASML Holding,partner/peer,2019-10,22459,2.7744
+ASML Holding,partner/peer,2019-11,21855,2.8296
+ASML Holding,partner/peer,2019-12,21173,2.7672
+ASML Holding,partner/peer,2020-01,25349,3.0642
+ASML Holding,partner/peer,2020-02,21277,2.8013
+ASML Holding,partner/peer,2020-03,21658,2.6742
+ASML Holding,partner/peer,2020-04,23125,2.4855
+ASML Holding,partner/peer,2020-05,24695,2.9718
+ASML Holding,partner/peer,2020-06,17780,2.4372
+ASML Holding,partner/peer,2020-07,23058,3.0956
+ASML Holding,partner/peer,2020-08,20764,2.7998
+ASML Holding,partner/peer,2020-09,19192,2.6827
+ASML Holding,partner/peer,2020-10,20619,2.6508
+ASML Holding,partner/peer,2020-11,18213,2.2859
+ASML Holding,partner/peer,2020-12,19550,2.5482
+ASML Holding,partner/peer,2021-01,24834,3.0279
+ASML Holding,partner/peer,2021-02,21995,3.0135
+ASML Holding,partner/peer,2021-03,32316,4.0016
+ASML Holding,partner/peer,2021-04,30437,3.983
+ASML Holding,partner/peer,2021-05,26918,3.4506
+ASML Holding,partner/peer,2021-06,22908,3.2308
+ASML Holding,partner/peer,2021-07,32676,4.3311
+ASML Holding,partner/peer,2021-08,27164,3.624
+ASML Holding,partner/peer,2021-09,31310,4.4347
+ASML Holding,partner/peer,2021-10,37367,5.214
+ASML Holding,partner/peer,2021-11,33292,4.9293
+ASML Holding,partner/peer,2021-12,28451,4.1651
+ASML Holding,partner/peer,2022-01,34419,4.5486
+ASML Holding,partner/peer,2022-02,27890,4.0083
+ASML Holding,partner/peer,2022-03,34471,4.6738
+ASML Holding,partner/peer,2022-04,34854,4.9798
+ASML Holding,partner/peer,2022-05,27451,3.8845
+ASML Holding,partner/peer,2022-06,29383,4.364
+ASML Holding,partner/peer,2022-07,36099,5.1552
+ASML Holding,partner/peer,2022-08,47308,6.5518
+ASML Holding,partner/peer,2022-09,42452,5.732
+ASML Holding,partner/peer,2022-10,64031,8.5486
+ASML Holding,partner/peer,2022-11,45468,6.0833
+ASML Holding,partner/peer,2022-12,44521,6.0981
+ASML Holding,partner/peer,2023-01,49514,6.2628
+ASML Holding,partner/peer,2023-02,65915,9.4612
+ASML Holding,partner/peer,2023-03,60515,7.7746
+ASML Holding,partner/peer,2023-04,44324,6.1195
+ASML Holding,partner/peer,2023-05,42474,5.4781
+ASML Holding,partner/peer,2023-06,43140,5.765
+ASML Holding,partner/peer,2023-07,42503,5.3952
+ASML Holding,partner/peer,2023-08,37815,4.8482
+ASML Holding,partner/peer,2023-09,45027,6.0698
+ASML Holding,partner/peer,2023-10,39400,4.9882
+ASML Holding,partner/peer,2023-11,38393,5.0593
+ASML Holding,partner/peer,2023-12,42311,5.4374
+ASML Holding,partner/peer,2024-01,59246,6.8218
+ASML Holding,partner/peer,2024-02,70761,9.2844
+ASML Holding,partner/peer,2024-03,61787,7.6446
+ASML Holding,partner/peer,2024-04,51913,6.7641
+ASML Holding,partner/peer,2024-05,47748,6.2574
+ASML Holding,partner/peer,2024-06,45646,6.3431
+ASML Holding,partner/peer,2024-07,40690,5.3354
+ASML Holding,partner/peer,2024-08,48904,6.4642
+ASML Holding,partner/peer,2024-09,48063,6.7055
+ASML Holding,partner/peer,2024-10,55548,7.4632
+ASML Holding,partner/peer,2024-11,51585,7.0105
+ASML Holding,partner/peer,2024-12,58202,7.7861
+ASML Holding,partner/peer,2025-01,67731,8.3877
+ASML Holding,partner/peer,2025-02,45747,6.4554
+ASML Holding,partner/peer,2025-03,51036,6.5937
+ASML Holding,partner/peer,2025-04,49525,7.1043
+ASML Holding,partner/peer,2025-05,37029,5.1909
+ASML Holding,partner/peer,2025-06,49366,7.4375
+ASML Holding,partner/peer,2025-07,47799,6.8594
+ASML Holding,partner/peer,2025-08,46055,6.4753
+ASML Holding,partner/peer,2025-09,58534,8.4634
+ASML Holding,partner/peer,2025-10,71001,9.9258
+ASML Holding,partner/peer,2025-11,54404,7.8563
+ASML Holding,partner/peer,2025-12,69751,10.2235
+ASML Holding,partner/peer,2026-01,132817,18.3695
+ASML Holding,partner/peer,2026-02,53255,8.3834
+ASML Holding,partner/peer,2026-03,44055,6.4843
+ASML Holding,partner/peer,2026-04,46520,7.1843
+ASML Holding,partner/peer,2026-05,58895,8.7867
+ASML Holding,partner/peer,2026-06,53054,8.3568
+ASML Holding,partner/peer,2026-07,52742,8.2084
+ASML Holding,partner/peer,2026-08,39965,6.265
+ASML Holding,partner/peer,2026-09,60462,9.9792
+ASML Holding,partner/peer,2026-10,50184,8.38
+ASML Holding,partner/peer,2026-11,66925,11.9442
+NXP Semiconductors,partner/peer,2018-01,16723,1.9977
+NXP Semiconductors,partner/peer,2018-02,18118,2.4616
+NXP Semiconductors,partner/peer,2018-03,19749,2.464
+NXP Semiconductors,partner/peer,2018-04,17624,2.2917
+NXP Semiconductors,partner/peer,2018-05,19603,2.5246
+NXP Semiconductors,partner/peer,2018-06,16350,2.2532
+NXP Semiconductors,partner/peer,2018-07,24909,3.2252
+NXP Semiconductors,partner/peer,2018-08,16270,2.1446
+NXP Semiconductors,partner/peer,2018-09,15154,2.0448
+NXP Semiconductors,partner/peer,2018-10,15219,1.9728
+NXP Semiconductors,partner/peer,2018-11,14154,1.8917
+NXP Semiconductors,partner/peer,2018-12,16408,2.1396
+NXP Semiconductors,partner/peer,2019-01,14450,1.7593
+NXP Semiconductors,partner/peer,2019-02,13185,1.8154
+NXP Semiconductors,partner/peer,2019-03,14061,1.792
+NXP Semiconductors,partner/peer,2019-04,13320,1.7545
+NXP Semiconductors,partner/peer,2019-05,15103,1.9416
+NXP Semiconductors,partner/peer,2019-06,13680,1.881
+NXP Semiconductors,partner/peer,2019-07,14121,1.8344
+NXP Semiconductors,partner/peer,2019-08,14203,1.8908
+NXP Semiconductors,partner/peer,2019-09,14062,1.8751
+NXP Semiconductors,partner/peer,2019-10,17273,2.1338
+NXP Semiconductors,partner/peer,2019-11,19109,2.4741
+NXP Semiconductors,partner/peer,2019-12,20670,2.7015
+NXP Semiconductors,partner/peer,2020-01,20073,2.4264
+NXP Semiconductors,partner/peer,2020-02,20664,2.7206
+NXP Semiconductors,partner/peer,2020-03,17941,2.2153
+NXP Semiconductors,partner/peer,2020-04,22432,2.411
+NXP Semiconductors,partner/peer,2020-05,19257,2.3174
+NXP Semiconductors,partner/peer,2020-06,12201,1.6724
+NXP Semiconductors,partner/peer,2020-07,12704,1.7055
+NXP Semiconductors,partner/peer,2020-08,11588,1.5625
+NXP Semiconductors,partner/peer,2020-09,13099,1.831
+NXP Semiconductors,partner/peer,2020-10,13559,1.7432
+NXP Semiconductors,partner/peer,2020-11,11922,1.4963
+NXP Semiconductors,partner/peer,2020-12,12081,1.5747
+NXP Semiconductors,partner/peer,2021-01,14774,1.8013
+NXP Semiconductors,partner/peer,2021-02,15776,2.1615
+NXP Semiconductors,partner/peer,2021-03,18663,2.311
+NXP Semiconductors,partner/peer,2021-04,15873,2.0771
+NXP Semiconductors,partner/peer,2021-05,14171,1.8166
+NXP Semiconductors,partner/peer,2021-06,12526,1.7666
+NXP Semiconductors,partner/peer,2021-07,13597,1.8022
+NXP Semiconductors,partner/peer,2021-08,13566,1.8099
+NXP Semiconductors,partner/peer,2021-09,13656,1.9342
+NXP Semiconductors,partner/peer,2021-10,13815,1.9277
+NXP Semiconductors,partner/peer,2021-11,13554,2.0068
+NXP Semiconductors,partner/peer,2021-12,11718,1.7155
+NXP Semiconductors,partner/peer,2022-01,13690,1.8092
+NXP Semiconductors,partner/peer,2022-02,13749,1.976
+NXP Semiconductors,partner/peer,2022-03,13926,1.8882
+NXP Semiconductors,partner/peer,2022-04,13033,1.8621
+NXP Semiconductors,partner/peer,2022-05,13349,1.889
+NXP Semiconductors,partner/peer,2022-06,12366,1.8366
+NXP Semiconductors,partner/peer,2022-07,13554,1.9356
+NXP Semiconductors,partner/peer,2022-08,15125,2.0947
+NXP Semiconductors,partner/peer,2022-09,13316,1.798
+NXP Semiconductors,partner/peer,2022-10,13752,1.836
+NXP Semiconductors,partner/peer,2022-11,14093,1.8855
+NXP Semiconductors,partner/peer,2022-12,11295,1.5471
+NXP Semiconductors,partner/peer,2023-01,13901,1.7583
+NXP Semiconductors,partner/peer,2023-02,12618,1.8111
+NXP Semiconductors,partner/peer,2023-03,18918,2.4305
+NXP Semiconductors,partner/peer,2023-04,12378,1.7089
+NXP Semiconductors,partner/peer,2023-05,13842,1.7853
+NXP Semiconductors,partner/peer,2023-06,14020,1.8736
+NXP Semiconductors,partner/peer,2023-07,14386,1.8261
+NXP Semiconductors,partner/peer,2023-08,16895,2.1661
+NXP Semiconductors,partner/peer,2023-09,14579,1.9653
+NXP Semiconductors,partner/peer,2023-10,13408,1.6975
+NXP Semiconductors,partner/peer,2023-11,16077,2.1186
+NXP Semiconductors,partner/peer,2023-12,13250,1.7027
+NXP Semiconductors,partner/peer,2024-01,16448,1.8939
+NXP Semiconductors,partner/peer,2024-02,15115,1.9832
+NXP Semiconductors,partner/peer,2024-03,16657,2.0609
+NXP Semiconductors,partner/peer,2024-04,14891,1.9403
+NXP Semiconductors,partner/peer,2024-05,13645,1.7882
+NXP Semiconductors,partner/peer,2024-06,13597,1.8895
+NXP Semiconductors,partner/peer,2024-07,13154,1.7248
+NXP Semiconductors,partner/peer,2024-08,12767,1.6876
+NXP Semiconductors,partner/peer,2024-09,15633,2.181
+NXP Semiconductors,partner/peer,2024-10,14476,1.9449
+NXP Semiconductors,partner/peer,2024-11,13684,1.8597
+NXP Semiconductors,partner/peer,2024-12,13170,1.7618
+NXP Semiconductors,partner/peer,2025-01,16236,2.0106
+NXP Semiconductors,partner/peer,2025-02,13710,1.9346
+NXP Semiconductors,partner/peer,2025-03,14925,1.9283
+NXP Semiconductors,partner/peer,2025-04,14064,2.0175
+NXP Semiconductors,partner/peer,2025-05,12432,1.7428
+NXP Semiconductors,partner/peer,2025-06,10179,1.5336
+NXP Semiconductors,partner/peer,2025-07,11662,1.6735
+NXP Semiconductors,partner/peer,2025-08,11322,1.5919
+NXP Semiconductors,partner/peer,2025-09,10995,1.5898
+NXP Semiconductors,partner/peer,2025-10,26954,3.7681
+NXP Semiconductors,partner/peer,2025-11,16751,2.419
+NXP Semiconductors,partner/peer,2025-12,12230,1.7926
+NXP Semiconductors,partner/peer,2026-01,12242,1.6932
+NXP Semiconductors,partner/peer,2026-02,11201,1.7633
+NXP Semiconductors,partner/peer,2026-03,11284,1.6608
+NXP Semiconductors,partner/peer,2026-04,11177,1.7261
+NXP Semiconductors,partner/peer,2026-05,11270,1.6814
+NXP Semiconductors,partner/peer,2026-06,10680,1.6823
+NXP Semiconductors,partner/peer,2026-07,9711,1.5114
+NXP Semiconductors,partner/peer,2026-08,9765,1.5308
+NXP Semiconductors,partner/peer,2026-09,9756,1.6102
+NXP Semiconductors,partner/peer,2026-10,8889,1.4843
+NXP Semiconductors,partner/peer,2026-11,8946,1.5966
+Exor (company),shareholder,2018-01,18411,2.1993
+Exor (company),shareholder,2018-02,16169,2.1968
+Exor (company),shareholder,2018-03,18312,2.2847
+Exor (company),shareholder,2018-04,17128,2.2272
+Exor (company),shareholder,2018-05,16864,2.1718
+Exor (company),shareholder,2018-06,14897,2.0529
+Exor (company),shareholder,2018-07,64230,8.3165
+Exor (company),shareholder,2018-08,20225,2.6659
+Exor (company),shareholder,2018-09,17774,2.3983
+Exor (company),shareholder,2018-10,18736,2.4287
+Exor (company),shareholder,2018-11,16556,2.2128
+Exor (company),shareholder,2018-12,15792,2.0593
+Exor (company),shareholder,2019-01,18182,2.2136
+Exor (company),shareholder,2019-02,18049,2.4851
+Exor (company),shareholder,2019-03,21123,2.692
+Exor (company),shareholder,2019-04,21003,2.7665
+Exor (company),shareholder,2019-05,25836,3.3214
+Exor (company),shareholder,2019-06,20440,2.8105
+Exor (company),shareholder,2019-07,21319,2.7694
+Exor (company),shareholder,2019-08,19044,2.5353
+Exor (company),shareholder,2019-09,20273,2.7033
+Exor (company),shareholder,2019-10,22546,2.7852
+Exor (company),shareholder,2019-11,26571,3.4402
+Exor (company),shareholder,2019-12,24366,3.1845
+Exor (company),shareholder,2020-01,25418,3.0725
+Exor (company),shareholder,2020-02,29360,3.8655
+Exor (company),shareholder,2020-03,31798,3.9263
+Exor (company),shareholder,2020-04,27773,2.985
+Exor (company),shareholder,2020-05,25244,3.0379
+Exor (company),shareholder,2020-06,22476,3.0809
+Exor (company),shareholder,2020-07,27711,3.7203
+Exor (company),shareholder,2020-08,27371,3.6906
+Exor (company),shareholder,2020-09,23890,3.3394
+Exor (company),shareholder,2020-10,20591,2.6472
+Exor (company),shareholder,2020-11,19376,2.4318
+Exor (company),shareholder,2020-12,23771,3.0984
+Exor (company),shareholder,2021-01,40553,4.9445
+Exor (company),shareholder,2021-02,30371,4.1611
+Exor (company),shareholder,2021-03,34786,4.3075
+Exor (company),shareholder,2021-04,43782,5.7293
+Exor (company),shareholder,2021-05,36947,4.7362
+Exor (company),shareholder,2021-06,26004,3.6675
+Exor (company),shareholder,2021-07,31049,4.1155
+Exor (company),shareholder,2021-08,28407,3.7898
+Exor (company),shareholder,2021-09,27573,3.9054
+Exor (company),shareholder,2021-10,27813,3.8809
+Exor (company),shareholder,2021-11,23067,3.4153
+Exor (company),shareholder,2021-12,25601,3.7479
+Exor (company),shareholder,2022-01,31808,4.2035
+Exor (company),shareholder,2022-02,23974,3.4455
+Exor (company),shareholder,2022-03,24602,3.3357
+Exor (company),shareholder,2022-04,26529,3.7904
+Exor (company),shareholder,2022-05,26067,3.6886
+Exor (company),shareholder,2022-06,22907,3.4022
+Exor (company),shareholder,2022-07,26587,3.7969
+Exor (company),shareholder,2022-08,26599,3.6837
+Exor (company),shareholder,2022-09,25803,3.484
+Exor (company),shareholder,2022-10,24465,3.2662
+Exor (company),shareholder,2022-11,33044,4.4211
+Exor (company),shareholder,2022-12,27742,3.7999
+Exor (company),shareholder,2023-01,31003,3.9214
+Exor (company),shareholder,2023-02,25037,3.5937
+Exor (company),shareholder,2023-03,30037,3.859
+Exor (company),shareholder,2023-04,24746,3.4165
+Exor (company),shareholder,2023-05,27897,3.598
+Exor (company),shareholder,2023-06,23012,3.0752
+Exor (company),shareholder,2023-07,24034,3.0508
+Exor (company),shareholder,2023-08,26700,3.4232
+Exor (company),shareholder,2023-09,29257,3.9439
+Exor (company),shareholder,2023-10,24554,3.1087
+Exor (company),shareholder,2023-11,21689,2.8581
+Exor (company),shareholder,2023-12,23033,2.96
+Exor (company),shareholder,2024-01,27695,3.1889
+Exor (company),shareholder,2024-02,31869,4.1815
+Exor (company),shareholder,2024-03,36237,4.4834
+Exor (company),shareholder,2024-04,26241,3.4191
+Exor (company),shareholder,2024-05,30059,3.9393
+Exor (company),shareholder,2024-06,24555,3.4122
+Exor (company),shareholder,2024-07,23012,3.0174
+Exor (company),shareholder,2024-08,22500,2.9741
+Exor (company),shareholder,2024-09,23196,3.2362
+Exor (company),shareholder,2024-10,24892,3.3444
+Exor (company),shareholder,2024-11,22002,2.9901
+Exor (company),shareholder,2024-12,28847,3.8591
+Exor (company),shareholder,2025-01,30341,3.7574
+Exor (company),shareholder,2025-02,21104,2.978
+Exor (company),shareholder,2025-03,23886,3.086
+Exor (company),shareholder,2025-04,21503,3.0846
+Exor (company),shareholder,2025-05,19774,2.772
+Exor (company),shareholder,2025-06,18919,2.8503
+Exor (company),shareholder,2025-07,23665,3.396
+Exor (company),shareholder,2025-08,22601,3.1777
+Exor (company),shareholder,2025-09,18597,2.6889
+Exor (company),shareholder,2025-10,19748,2.7607
+Exor (company),shareholder,2025-11,22237,3.2112
+Exor (company),shareholder,2025-12,21443,3.1429
+Exor (company),shareholder,2026-01,18396,2.5443
+Exor (company),shareholder,2026-02,17736,2.792
+Exor (company),shareholder,2026-03,15635,2.3013
+Exor (company),shareholder,2026-04,15653,2.4174
+Exor (company),shareholder,2026-05,20895,3.1174
+Exor (company),shareholder,2026-06,15421,2.429
+Exor (company),shareholder,2026-07,14717,2.2905
+Exor (company),shareholder,2026-08,14078,2.2069
+Exor (company),shareholder,2026-09,13671,2.2564
+Exor (company),shareholder,2026-10,13268,2.2156
+Exor (company),shareholder,2026-11,12891,2.3007
+Grundig,competitor,2018-01,7205,0.8607
+Grundig,competitor,2018-02,6021,0.818
+Grundig,competitor,2018-03,6657,0.8306
+Grundig,competitor,2018-04,5901,0.7673
+Grundig,competitor,2018-05,5789,0.7455
+Grundig,competitor,2018-06,5887,0.8113
+Grundig,competitor,2018-07,6356,0.823
+Grundig,competitor,2018-08,6799,0.8962
+Grundig,competitor,2018-09,6539,0.8823
+Grundig,competitor,2018-10,6878,0.8916
+Grundig,competitor,2018-11,7019,0.9381
+Grundig,competitor,2018-12,6934,0.9042
+Grundig,competitor,2019-01,7227,0.8799
+Grundig,competitor,2019-02,5876,0.809
+Grundig,competitor,2019-03,6351,0.8094
+Grundig,competitor,2019-04,5702,0.7511
+Grundig,competitor,2019-05,5725,0.736
+Grundig,competitor,2019-06,5697,0.7834
+Grundig,competitor,2019-07,6186,0.8036
+Grundig,competitor,2019-08,6516,0.8675
+Grundig,competitor,2019-09,6644,0.8859
+Grundig,competitor,2019-10,8820,1.0896
+Grundig,competitor,2019-11,7501,0.9712
+Grundig,competitor,2019-12,8244,1.0775
+Grundig,competitor,2020-01,7228,0.8737
+Grundig,competitor,2020-02,6194,0.8155
+Grundig,competitor,2020-03,6288,0.7764
+Grundig,competitor,2020-04,7463,0.8021
+Grundig,competitor,2020-05,7539,0.9072
+Grundig,competitor,2020-06,6499,0.8908
+Grundig,competitor,2020-07,7143,0.959
+Grundig,competitor,2020-08,7295,0.9836
+Grundig,competitor,2020-09,7259,1.0147
+Grundig,competitor,2020-10,7906,1.0164
+Grundig,competitor,2020-11,8433,1.0584
+Grundig,competitor,2020-12,9353,1.2191
+Grundig,competitor,2021-01,8098,0.9874
+Grundig,competitor,2021-02,6308,0.8643
+Grundig,competitor,2021-03,7150,0.8854
+Grundig,competitor,2021-04,6538,0.8556
+Grundig,competitor,2021-05,6553,0.84
+Grundig,competitor,2021-06,6384,0.9004
+Grundig,competitor,2021-07,6245,0.8278
+Grundig,competitor,2021-08,6536,0.872
+Grundig,competitor,2021-09,6162,0.8728
+Grundig,competitor,2021-10,6143,0.8572
+Grundig,competitor,2021-11,6808,1.008
+Grundig,competitor,2021-12,6944,1.0166
+Grundig,competitor,2022-01,7634,1.0089
+Grundig,competitor,2022-02,5678,0.816
+Grundig,competitor,2022-03,5473,0.7421
+Grundig,competitor,2022-04,5484,0.7835
+Grundig,competitor,2022-05,5106,0.7225
+Grundig,competitor,2022-06,4945,0.7344
+Grundig,competitor,2022-07,5460,0.7797
+Grundig,competitor,2022-08,5753,0.7967
+Grundig,competitor,2022-09,5484,0.7405
+Grundig,competitor,2022-10,5921,0.7905
+Grundig,competitor,2022-11,6680,0.8937
+Grundig,competitor,2022-12,6402,0.8769
+Grundig,competitor,2023-01,7457,0.9432
+Grundig,competitor,2023-02,5400,0.7751
+Grundig,competitor,2023-03,6704,0.8613
+Grundig,competitor,2023-04,5604,0.7737
+Grundig,competitor,2023-05,6063,0.782
+Grundig,competitor,2023-06,5512,0.7366
+Grundig,competitor,2023-07,5874,0.7456
+Grundig,competitor,2023-08,6596,0.8457
+Grundig,competitor,2023-09,6364,0.8579
+Grundig,competitor,2023-10,6317,0.7998
+Grundig,competitor,2023-11,7149,0.9421
+Grundig,competitor,2023-12,7913,1.0169
+Grundig,competitor,2024-01,7679,0.8842
+Grundig,competitor,2024-02,6566,0.8615
+Grundig,competitor,2024-03,6583,0.8145
+Grundig,competitor,2024-04,6598,0.8597
+Grundig,competitor,2024-05,6715,0.88
+Grundig,competitor,2024-06,6360,0.8838
+Grundig,competitor,2024-07,6893,0.9038
+Grundig,competitor,2024-08,6649,0.8789
+Grundig,competitor,2024-09,7073,0.9868
+Grundig,competitor,2024-10,7139,0.9592
+Grundig,competitor,2024-11,7349,0.9987
+Grundig,competitor,2024-12,6796,0.9091
+Grundig,competitor,2025-01,7164,0.8872
+Grundig,competitor,2025-02,5126,0.7233
+Grundig,competitor,2025-03,5515,0.7125
+Grundig,competitor,2025-04,5184,0.7436
+Grundig,competitor,2025-05,5001,0.7011
+Grundig,competitor,2025-06,6465,0.974
+Grundig,competitor,2025-07,4995,0.7168
+Grundig,competitor,2025-08,5135,0.722
+Grundig,competitor,2025-09,4621,0.6681
+Grundig,competitor,2025-10,4959,0.6933
+Grundig,competitor,2025-11,5697,0.8227
+Grundig,competitor,2025-12,5026,0.7367
+Grundig,competitor,2026-01,4688,0.6484
+Grundig,competitor,2026-02,4108,0.6467
+Grundig,competitor,2026-03,4371,0.6434
+Grundig,competitor,2026-04,4062,0.6273
+Grundig,competitor,2026-05,4021,0.5999
+Grundig,competitor,2026-06,3599,0.5669
+Grundig,competitor,2026-07,3596,0.5597
+Grundig,competitor,2026-08,3807,0.5968
+Grundig,competitor,2026-09,3641,0.6009
+Grundig,competitor,2026-10,3377,0.5639
+Grundig,competitor,2026-11,3565,0.6363
+Sleep apnea,health condition,2018-01,102237,12.2131
+Sleep apnea,health condition,2018-02,86201,11.7116
+Sleep apnea,health condition,2018-03,87750,10.948
+Sleep apnea,health condition,2018-04,82736,10.7584
+Sleep apnea,health condition,2018-05,78923,10.1641
+Sleep apnea,health condition,2018-06,77258,10.6469
+Sleep apnea,health condition,2018-07,83136,10.7645
+Sleep apnea,health condition,2018-08,76952,10.1433
+Sleep apnea,health condition,2018-09,68559,9.251
+Sleep apnea,health condition,2018-10,76636,9.9342
+Sleep apnea,health condition,2018-11,73464,9.8188
+Sleep apnea,health condition,2018-12,78542,10.2418
+Sleep apnea,health condition,2019-01,93595,11.3951
+Sleep apnea,health condition,2019-02,78811,10.851
+Sleep apnea,health condition,2019-03,82935,10.5694
+Sleep apnea,health condition,2019-04,82476,10.8637
+Sleep apnea,health condition,2019-05,80026,10.2878
+Sleep apnea,health condition,2019-06,68962,9.4824
+Sleep apnea,health condition,2019-07,71314,9.2641
+Sleep apnea,health condition,2019-08,69042,9.1913
+Sleep apnea,health condition,2019-09,68392,9.1198
+Sleep apnea,health condition,2019-10,83534,10.3192
+Sleep apnea,health condition,2019-11,80854,10.4683
+Sleep apnea,health condition,2019-12,105566,13.7971
+Sleep apnea,health condition,2020-01,95245,11.5133
+Sleep apnea,health condition,2020-02,76618,10.0875
+Sleep apnea,health condition,2020-03,72244,8.9204
+Sleep apnea,health condition,2020-04,77288,8.3069
+Sleep apnea,health condition,2020-05,77116,9.2801
+Sleep apnea,health condition,2020-06,52580,7.2074
+Sleep apnea,health condition,2020-07,63850,8.572
+Sleep apnea,health condition,2020-08,61042,8.2307
+Sleep apnea,health condition,2020-09,61404,8.5831
+Sleep apnea,health condition,2020-10,67073,8.6231
+Sleep apnea,health condition,2020-11,67683,8.4947
+Sleep apnea,health condition,2020-12,79134,10.3145
+Sleep apnea,health condition,2021-01,77080,9.3981
+Sleep apnea,health condition,2021-02,65484,8.9719
+Sleep apnea,health condition,2021-03,72765,9.0104
+Sleep apnea,health condition,2021-04,66790,8.7401
+Sleep apnea,health condition,2021-05,67068,8.5974
+Sleep apnea,health condition,2021-06,58226,8.2119
+Sleep apnea,health condition,2021-07,62714,8.3126
+Sleep apnea,health condition,2021-08,59308,7.9124
+Sleep apnea,health condition,2021-09,53567,7.5872
+Sleep apnea,health condition,2021-10,56393,7.8689
+Sleep apnea,health condition,2021-11,48418,7.1689
+Sleep apnea,health condition,2021-12,47754,6.991
+Sleep apnea,health condition,2022-01,52590,6.9499
+Sleep apnea,health condition,2022-02,54955,7.898
+Sleep apnea,health condition,2022-03,53899,7.3079
+Sleep apnea,health condition,2022-04,49323,7.0471
+Sleep apnea,health condition,2022-05,48604,6.8778
+Sleep apnea,health condition,2022-06,51296,7.6186
+Sleep apnea,health condition,2022-07,47788,6.8245
+Sleep apnea,health condition,2022-08,50364,6.975
+Sleep apnea,health condition,2022-09,50896,6.8722
+Sleep apnea,health condition,2022-10,57067,7.6188
+Sleep apnea,health condition,2022-11,52246,6.9901
+Sleep apnea,health condition,2022-12,49994,6.8478
+Sleep apnea,health condition,2023-01,61555,7.7858
+Sleep apnea,health condition,2023-02,47937,6.8807
+Sleep apnea,health condition,2023-03,45345,5.8256
+Sleep apnea,health condition,2023-04,41076,5.6711
+Sleep apnea,health condition,2023-05,55005,7.0943
+Sleep apnea,health condition,2023-06,51890,6.9343
+Sleep apnea,health condition,2023-07,53103,6.7407
+Sleep apnea,health condition,2023-08,48658,6.2384
+Sleep apnea,health condition,2023-09,45454,6.1273
+Sleep apnea,health condition,2023-10,48104,6.0902
+Sleep apnea,health condition,2023-11,46560,6.1356
+Sleep apnea,health condition,2023-12,54537,7.0085
+Sleep apnea,health condition,2024-01,58257,6.708
+Sleep apnea,health condition,2024-02,49061,6.4372
+Sleep apnea,health condition,2024-03,48823,6.0406
+Sleep apnea,health condition,2024-04,42109,5.4867
+Sleep apnea,health condition,2024-05,41710,5.4662
+Sleep apnea,health condition,2024-06,38904,5.4062
+Sleep apnea,health condition,2024-07,46270,6.0671
+Sleep apnea,health condition,2024-08,42865,5.666
+Sleep apnea,health condition,2024-09,47242,6.5909
+Sleep apnea,health condition,2024-10,44734,6.0103
+Sleep apnea,health condition,2024-11,42448,5.7687
+Sleep apnea,health condition,2024-12,43149,5.7723
+Sleep apnea,health condition,2025-01,50019,6.1943
+Sleep apnea,health condition,2025-02,37747,5.3265
+Sleep apnea,health condition,2025-03,39204,5.065
+Sleep apnea,health condition,2025-04,37519,5.382
+Sleep apnea,health condition,2025-05,40761,5.7141
+Sleep apnea,health condition,2025-06,36521,5.5022
+Sleep apnea,health condition,2025-07,37593,5.3948
+Sleep apnea,health condition,2025-08,37682,5.2981
+Sleep apnea,health condition,2025-09,33547,4.8505
+Sleep apnea,health condition,2025-10,30846,4.3122
+Sleep apnea,health condition,2025-11,32713,4.724
+Sleep apnea,health condition,2025-12,33702,4.9397
+Sleep apnea,health condition,2026-01,34288,4.7423
+Sleep apnea,health condition,2026-02,26626,4.1915
+Sleep apnea,health condition,2026-03,27192,4.0023
+Sleep apnea,health condition,2026-04,24164,3.7317
+Sleep apnea,health condition,2026-05,25241,3.7658
+Sleep apnea,health condition,2026-06,24248,3.8194
+Sleep apnea,health condition,2026-07,23627,3.6772
+Sleep apnea,health condition,2026-08,23443,3.675
+Sleep apnea,health condition,2026-09,21718,3.5845
+Sleep apnea,health condition,2026-10,22856,3.8166
+Sleep apnea,health condition,2026-11,23791,4.246
+CPAP,device,2018-01,31874,3.8076
+CPAP,device,2018-02,26716,3.6297
+CPAP,device,2018-03,27960,3.4884
+CPAP,device,2018-04,25498,3.3156
+CPAP,device,2018-05,28142,3.6243
+CPAP,device,2018-06,23155,3.191
+CPAP,device,2018-07,23951,3.1012
+CPAP,device,2018-08,25955,3.4212
+CPAP,device,2018-09,27130,3.6608
+CPAP,device,2018-10,23844,3.0908
+CPAP,device,2018-11,24212,3.236
+CPAP,device,2018-12,24537,3.1996
+CPAP,device,2019-01,22530,2.743
+CPAP,device,2019-02,20540,2.828
+CPAP,device,2019-03,23135,2.9484
+CPAP,device,2019-04,21806,2.8723
+CPAP,device,2019-05,22506,2.8933
+CPAP,device,2019-06,17550,2.4132
+CPAP,device,2019-07,17207,2.2353
+CPAP,device,2019-08,17297,2.3027
+CPAP,device,2019-09,17852,2.3805
+CPAP,device,2019-10,21653,2.6749
+CPAP,device,2019-11,18457,2.3897
+CPAP,device,2019-12,17159,2.2426
+CPAP,device,2020-01,21240,2.5675
+CPAP,device,2020-02,17676,2.3272
+CPAP,device,2020-03,51137,6.3142
+CPAP,device,2020-04,60056,6.4548
+CPAP,device,2020-05,24066,2.8961
+CPAP,device,2020-06,18775,2.5736
+CPAP,device,2020-07,19678,2.6418
+CPAP,device,2020-08,18209,2.4552
+CPAP,device,2020-09,18760,2.6223
+CPAP,device,2020-10,22312,2.8685
+CPAP,device,2020-11,22825,2.8647
+CPAP,device,2020-12,23389,3.0486
+CPAP,device,2021-01,33691,4.1078
+CPAP,device,2021-02,19988,2.7385
+CPAP,device,2021-03,19030,2.3565
+CPAP,device,2021-04,20502,2.6829
+CPAP,device,2021-05,19989,2.5624
+CPAP,device,2021-06,16352,2.3062
+CPAP,device,2021-07,17384,2.3042
+CPAP,device,2021-08,18267,2.437
+CPAP,device,2021-09,19022,2.6943
+CPAP,device,2021-10,18048,2.5183
+CPAP,device,2021-11,17233,2.5516
+CPAP,device,2021-12,20861,3.054
+CPAP,device,2022-01,15842,2.0936
+CPAP,device,2022-02,13863,1.9924
+CPAP,device,2022-03,17140,2.3239
+CPAP,device,2022-04,17167,2.4528
+CPAP,device,2022-05,13784,1.9505
+CPAP,device,2022-06,14643,2.1748
+CPAP,device,2022-07,15550,2.2207
+CPAP,device,2022-08,17839,2.4706
+CPAP,device,2022-09,15819,2.1359
+CPAP,device,2022-10,16950,2.2629
+CPAP,device,2022-11,19454,2.6028
+CPAP,device,2022-12,21111,2.8916
+CPAP,device,2023-01,24226,3.0642
+CPAP,device,2023-02,18200,2.6123
+CPAP,device,2023-03,18951,2.4347
+CPAP,device,2023-04,16769,2.3152
+CPAP,device,2023-05,15829,2.0415
+CPAP,device,2023-06,18807,2.5133
+CPAP,device,2023-07,17098,2.1704
+CPAP,device,2023-08,16259,2.0845
+CPAP,device,2023-09,12224,1.6478
+CPAP,device,2023-10,13277,1.6809
+CPAP,device,2023-11,12874,1.6965
+CPAP,device,2023-12,12800,1.6449
+CPAP,device,2024-01,16060,1.8492
+CPAP,device,2024-02,15364,2.0159
+CPAP,device,2024-03,14282,1.767
+CPAP,device,2024-04,13881,1.8087
+CPAP,device,2024-05,12607,1.6522
+CPAP,device,2024-06,10465,1.4542
+CPAP,device,2024-07,12659,1.6599
+CPAP,device,2024-08,12795,1.6913
+CPAP,device,2024-09,14757,2.0588
+CPAP,device,2024-10,14883,1.9996
+CPAP,device,2024-11,13254,1.8012
+CPAP,device,2024-12,12232,1.6364
+CPAP,device,2025-01,14759,1.8277
+CPAP,device,2025-02,11456,1.6166
+CPAP,device,2025-03,10259,1.3254
+CPAP,device,2025-04,9231,1.3242
+CPAP,device,2025-05,9090,1.2743
+CPAP,device,2025-06,8103,1.2208
+CPAP,device,2025-07,8787,1.261
+CPAP,device,2025-08,8674,1.2196
+CPAP,device,2025-09,8473,1.2251
+CPAP,device,2025-10,7993,1.1174
+CPAP,device,2025-11,8892,1.2841
+CPAP,device,2025-12,9131,1.3383
+CPAP,device,2026-01,9071,1.2546
+CPAP,device,2026-02,9110,1.4341
+CPAP,device,2026-03,7842,1.1542
+CPAP,device,2026-04,6981,1.0781
+CPAP,device,2026-05,6497,0.9693
+CPAP,device,2026-06,5657,0.8911
+CPAP,device,2026-07,5990,0.9322
+CPAP,device,2026-08,5974,0.9365
+CPAP,device,2026-09,5260,0.8682
+CPAP,device,2026-10,5455,0.9109
+CPAP,device,2026-11,5325,0.9504
+Ventilator,device,2018-01,54176,6.4718
+Ventilator,device,2018-02,51423,6.9865
+Ventilator,device,2018-03,56088,6.9978
+Ventilator,device,2018-04,47476,6.1734
+Ventilator,device,2018-05,46584,5.9994
+Ventilator,device,2018-06,44758,6.1681
+Ventilator,device,2018-07,46744,6.0524
+Ventilator,device,2018-08,49448,6.5179
+Ventilator,device,2018-09,49832,6.7241
+Ventilator,device,2018-10,51954,6.7347
+Ventilator,device,2018-11,46633,6.2327
+Ventilator,device,2018-12,41413,5.4002
+Ventilator,device,2019-01,45866,5.5841
+Ventilator,device,2019-02,42944,5.9127
+Ventilator,device,2019-03,43163,5.5008
+Ventilator,device,2019-04,39550,5.2095
+Ventilator,device,2019-05,37356,4.8023
+Ventilator,device,2019-06,34836,4.79
+Ventilator,device,2019-07,35392,4.5976
+Ventilator,device,2019-08,37437,4.9839
+Ventilator,device,2019-09,35404,4.721
+Ventilator,device,2019-10,36902,4.5586
+Ventilator,device,2019-11,36213,4.6886
+Ventilator,device,2019-12,32289,4.2201
+Ventilator,device,2020-01,37094,4.4839
+Ventilator,device,2020-02,39384,5.1853
+Ventilator,device,2020-03,915421,113.0321
+Ventilator,device,2020-04,544374,58.509
+Ventilator,device,2020-05,128626,15.4788
+Ventilator,device,2020-06,75328,10.3255
+Ventilator,device,2020-07,71269,9.568
+Ventilator,device,2020-08,51941,7.0036
+Ventilator,device,2020-09,47182,6.5952
+Ventilator,device,2020-10,51784,6.6575
+Ventilator,device,2020-11,52279,6.5614
+Ventilator,device,2020-12,53441,6.9656
+Ventilator,device,2021-01,55359,6.7497
+Ventilator,device,2021-02,44203,6.0562
+Ventilator,device,2021-03,41595,5.1506
+Ventilator,device,2021-04,69385,9.0797
+Ventilator,device,2021-05,71580,9.1758
+Ventilator,device,2021-06,35786,5.047
+Ventilator,device,2021-07,35239,4.6708
+Ventilator,device,2021-08,42497,5.6696
+Ventilator,device,2021-09,40255,5.7017
+Ventilator,device,2021-10,30659,4.278
+Ventilator,device,2021-11,29680,4.3945
+Ventilator,device,2021-12,32014,4.6867
+Ventilator,device,2022-01,34181,4.5171
+Ventilator,device,2022-02,28378,4.0784
+Ventilator,device,2022-03,26363,3.5744
+Ventilator,device,2022-04,23575,3.3683
+Ventilator,device,2022-05,24780,3.5065
+Ventilator,device,2022-06,22578,3.3533
+Ventilator,device,2022-07,23093,3.2979
+Ventilator,device,2022-08,27951,3.871
+Ventilator,device,2022-09,25602,3.4569
+Ventilator,device,2022-10,26317,3.5135
+Ventilator,device,2022-11,27827,3.7231
+Ventilator,device,2022-12,21782,2.9835
+Ventilator,device,2023-01,24818,3.1391
+Ventilator,device,2023-02,22306,3.2017
+Ventilator,device,2023-03,26033,3.3446
+Ventilator,device,2023-04,20441,2.8222
+Ventilator,device,2023-05,25213,3.2519
+Ventilator,device,2023-06,24609,3.2886
+Ventilator,device,2023-07,22133,2.8095
+Ventilator,device,2023-08,18566,2.3803
+Ventilator,device,2023-09,19613,2.6439
+Ventilator,device,2023-10,21551,2.7285
+Ventilator,device,2023-11,19012,2.5054
+Ventilator,device,2023-12,19033,2.4459
+Ventilator,device,2024-01,22043,2.5381
+Ventilator,device,2024-02,21111,2.7699
+Ventilator,device,2024-03,34332,4.2477
+Ventilator,device,2024-04,21966,2.8621
+Ventilator,device,2024-05,18781,2.4613
+Ventilator,device,2024-06,15511,2.1554
+Ventilator,device,2024-07,17099,2.2421
+Ventilator,device,2024-08,16745,2.2134
+Ventilator,device,2024-09,15759,2.1986
+Ventilator,device,2024-10,16680,2.241
+Ventilator,device,2024-11,15508,2.1076
+Ventilator,device,2024-12,15445,2.0662
+Ventilator,device,2025-01,17083,2.1155
+Ventilator,device,2025-02,14064,1.9846
+Ventilator,device,2025-03,16216,2.0951
+Ventilator,device,2025-04,13385,1.92
+Ventilator,device,2025-05,12452,1.7456
+Ventilator,device,2025-06,10630,1.6015
+Ventilator,device,2025-07,10498,1.5065
+Ventilator,device,2025-08,10489,1.4747
+Ventilator,device,2025-09,11065,1.5999
+Ventilator,device,2025-10,12556,1.7553
+Ventilator,device,2025-11,12431,1.7951
+Ventilator,device,2025-12,10582,1.551
+Ventilator,device,2026-01,9038,1.25
+Ventilator,device,2026-02,8431,1.3272
+Ventilator,device,2026-03,8327,1.2256
+Ventilator,device,2026-04,7755,1.1976
+Ventilator,device,2026-05,8537,1.2737
+Ventilator,device,2026-06,7691,1.2114
+Ventilator,device,2026-07,7999,1.2449
+Ventilator,device,2026-08,7154,1.1215
+Ventilator,device,2026-09,6988,1.1534
+Ventilator,device,2026-10,10163,1.6971
+Ventilator,device,2026-11,5798,1.0348
+FDA,regulator,2018-01,43231,5.1643
+FDA,regulator,2018-02,42577,5.7847
+FDA,regulator,2018-03,48248,6.0196
+FDA,regulator,2018-04,46064,5.9898
+FDA,regulator,2018-05,46212,5.9514
+FDA,regulator,2018-06,36627,5.0475
+FDA,regulator,2018-07,38621,5.0007
+FDA,regulator,2018-08,42385,5.5869
+FDA,regulator,2018-09,53143,7.1709
+FDA,regulator,2018-10,62552,8.1085
+FDA,regulator,2018-11,53023,7.0867
+FDA,regulator,2018-12,47737,6.2249
+FDA,regulator,2019-01,52103,6.3435
+FDA,regulator,2019-02,43419,5.9781
+FDA,regulator,2019-03,47057,5.9971
+FDA,regulator,2019-04,45180,5.9511
+FDA,regulator,2019-05,43898,5.6433
+FDA,regulator,2019-06,36270,4.9872
+FDA,regulator,2019-07,37767,4.9061
+FDA,regulator,2019-08,36726,4.8892
+FDA,regulator,2019-09,43572,5.8101
+FDA,regulator,2019-10,48931,6.0446
+FDA,regulator,2019-11,43827,5.6743
+FDA,regulator,2019-12,40358,5.2746
+FDA,regulator,2020-01,43485,5.2565
+FDA,regulator,2020-02,45990,6.055
+FDA,regulator,2020-03,63569,7.8492
+FDA,regulator,2020-04,71118,7.6437
+FDA,regulator,2020-05,53091,6.389
+FDA,regulator,2020-06,33561,4.6004
+FDA,regulator,2020-07,35202,4.726
+FDA,regulator,2020-08,36395,4.9074
+FDA,regulator,2020-09,36982,5.1694
+FDA,regulator,2020-10,40809,5.2465
+FDA,regulator,2020-11,43453,5.4537
+FDA,regulator,2020-12,51615,6.7276
+FDA,regulator,2021-01,39049,4.7611
+FDA,regulator,2021-02,38202,5.234
+FDA,regulator,2021-03,41897,5.188
+FDA,regulator,2021-04,40001,5.2345
+FDA,regulator,2021-05,37735,4.8372
+FDA,regulator,2021-06,33416,4.7128
+FDA,regulator,2021-07,40301,5.3418
+FDA,regulator,2021-08,59792,7.9769
+FDA,regulator,2021-09,45371,6.4263
+FDA,regulator,2021-10,39476,5.5083
+FDA,regulator,2021-11,36194,5.359
+FDA,regulator,2021-12,34726,5.0838
+FDA,regulator,2022-01,37828,4.9991
+FDA,regulator,2022-02,32963,4.7374
+FDA,regulator,2022-03,35727,4.8441
+FDA,regulator,2022-04,33317,4.7602
+FDA,regulator,2022-05,33058,4.6779
+FDA,regulator,2022-06,29558,4.39
+FDA,regulator,2022-07,28507,4.071
+FDA,regulator,2022-08,28568,3.9564
+FDA,regulator,2022-09,28917,3.9045
+FDA,regulator,2022-10,30949,4.1319
+FDA,regulator,2022-11,30072,4.0234
+FDA,regulator,2022-12,27692,3.793
+FDA,regulator,2023-01,30196,3.8193
+FDA,regulator,2023-02,27757,3.9841
+FDA,regulator,2023-03,33347,4.2842
+FDA,regulator,2023-04,29908,4.1292
+FDA,regulator,2023-05,32588,4.203
+FDA,regulator,2023-06,29188,3.9005
+FDA,regulator,2023-07,30970,3.9312
+FDA,regulator,2023-08,33179,4.2538
+FDA,regulator,2023-09,33713,4.5446
+FDA,regulator,2023-10,35866,4.5408
+FDA,regulator,2023-11,34283,4.5177
+FDA,regulator,2023-12,32973,4.2373
+FDA,regulator,2024-01,39945,4.5994
+FDA,regulator,2024-02,34758,4.5605
+FDA,regulator,2024-03,38411,4.7524
+FDA,regulator,2024-04,34852,4.5411
+FDA,regulator,2024-05,31330,4.1058
+FDA,regulator,2024-06,27356,3.8014
+FDA,regulator,2024-07,28071,3.6808
+FDA,regulator,2024-08,29150,3.8531
+FDA,regulator,2024-09,30320,4.2301
+FDA,regulator,2024-10,31872,4.2822
+FDA,regulator,2024-11,56723,7.7087
+FDA,regulator,2024-12,31361,4.1954
+FDA,regulator,2025-01,34564,4.2804
+FDA,regulator,2025-02,34257,4.834
+FDA,regulator,2025-03,31312,4.0454
+FDA,regulator,2025-04,28153,4.0385
+FDA,regulator,2025-05,26041,3.6506
+FDA,regulator,2025-06,21950,3.307
+FDA,regulator,2025-07,22118,3.174
+FDA,regulator,2025-08,27567,3.8759
+FDA,regulator,2025-09,25877,3.7415
+FDA,regulator,2025-10,24979,3.492
+FDA,regulator,2025-11,21848,3.155
+FDA,regulator,2025-12,21118,3.0953
+FDA,regulator,2026-01,21136,2.9233
+FDA,regulator,2026-02,20247,3.1873
+FDA,regulator,2026-03,21895,3.2226
+FDA,regulator,2026-04,21103,3.259
+FDA,regulator,2026-05,24857,3.7085
+FDA,regulator,2026-06,18404,2.8989
+FDA,regulator,2026-07,18784,2.9234
+FDA,regulator,2026-08,21670,3.397
+FDA,regulator,2026-09,18949,3.1275
+FDA,regulator,2026-10,18992,3.1714
+FDA,regulator,2026-11,18530,3.3071
+ProPublica,media/investigation,2018-01,7269,0.8683
+ProPublica,media/investigation,2018-02,6797,0.9235
+ProPublica,media/investigation,2018-03,9078,1.1326
+ProPublica,media/investigation,2018-04,9785,1.2724
+ProPublica,media/investigation,2018-05,7071,0.9106
+ProPublica,media/investigation,2018-06,12530,1.7267
+ProPublica,media/investigation,2018-07,8319,1.0771
+ProPublica,media/investigation,2018-08,13948,1.8385
+ProPublica,media/investigation,2018-09,7680,1.0363
+ProPublica,media/investigation,2018-10,9157,1.187
+ProPublica,media/investigation,2018-11,13573,1.8141
+ProPublica,media/investigation,2018-12,11136,1.4521
+ProPublica,media/investigation,2019-01,7758,0.9445
+ProPublica,media/investigation,2019-02,9789,1.3478
+ProPublica,media/investigation,2019-03,8339,1.0627
+ProPublica,media/investigation,2019-04,9672,1.274
+ProPublica,media/investigation,2019-05,9081,1.1674
+ProPublica,media/investigation,2019-06,7486,1.0293
+ProPublica,media/investigation,2019-07,17529,2.2771
+ProPublica,media/investigation,2019-08,9213,1.2265
+ProPublica,media/investigation,2019-09,17385,2.3182
+ProPublica,media/investigation,2019-10,21678,2.678
+ProPublica,media/investigation,2019-11,11792,1.5267
+ProPublica,media/investigation,2019-12,11173,1.4603
+ProPublica,media/investigation,2020-01,10940,1.3224
+ProPublica,media/investigation,2020-02,10575,1.3923
+ProPublica,media/investigation,2020-03,23824,2.9417
+ProPublica,media/investigation,2020-04,17257,1.8548
+ProPublica,media/investigation,2020-05,16802,2.022
+ProPublica,media/investigation,2020-06,10393,1.4246
+ProPublica,media/investigation,2020-07,11841,1.5897
+ProPublica,media/investigation,2020-08,9242,1.2462
+ProPublica,media/investigation,2020-09,12305,1.72
+ProPublica,media/investigation,2020-10,12088,1.5541
+ProPublica,media/investigation,2020-11,9521,1.195
+ProPublica,media/investigation,2020-12,10393,1.3546
+ProPublica,media/investigation,2021-01,14240,1.7362
+ProPublica,media/investigation,2021-02,8034,1.1007
+ProPublica,media/investigation,2021-03,7646,0.9468
+ProPublica,media/investigation,2021-04,7041,0.9214
+ProPublica,media/investigation,2021-05,5973,0.7657
+ProPublica,media/investigation,2021-06,19496,2.7496
+ProPublica,media/investigation,2021-07,8087,1.0719
+ProPublica,media/investigation,2021-08,7544,1.0065
+ProPublica,media/investigation,2021-09,8063,1.142
+ProPublica,media/investigation,2021-10,8528,1.19
+ProPublica,media/investigation,2021-11,8619,1.2761
+ProPublica,media/investigation,2021-12,8086,1.1838
+ProPublica,media/investigation,2022-01,7242,0.9571
+ProPublica,media/investigation,2022-02,6409,0.9211
+ProPublica,media/investigation,2022-03,6510,0.8827
+ProPublica,media/investigation,2022-04,7188,1.027
+ProPublica,media/investigation,2022-05,5666,0.8018
+ProPublica,media/investigation,2022-06,4988,0.7408
+ProPublica,media/investigation,2022-07,4939,0.7053
+ProPublica,media/investigation,2022-08,6029,0.835
+ProPublica,media/investigation,2022-09,6630,0.8952
+ProPublica,media/investigation,2022-10,9241,1.2337
+ProPublica,media/investigation,2022-11,8358,1.1182
+ProPublica,media/investigation,2022-12,7489,1.0258
+ProPublica,media/investigation,2023-01,6396,0.809
+ProPublica,media/investigation,2023-02,6532,0.9376
+ProPublica,media/investigation,2023-03,7087,0.9105
+ProPublica,media/investigation,2023-04,21751,3.003
+ProPublica,media/investigation,2023-05,9990,1.2885
+ProPublica,media/investigation,2023-06,10366,1.3853
+ProPublica,media/investigation,2023-07,6197,0.7866
+ProPublica,media/investigation,2023-08,7915,1.0148
+ProPublica,media/investigation,2023-09,8187,1.1036
+ProPublica,media/investigation,2023-10,7999,1.0127
+ProPublica,media/investigation,2023-11,7518,0.9907
+ProPublica,media/investigation,2023-12,6889,0.8853
+ProPublica,media/investigation,2024-01,6578,0.7574
+ProPublica,media/investigation,2024-02,6897,0.9049
+ProPublica,media/investigation,2024-03,6807,0.8422
+ProPublica,media/investigation,2024-04,6812,0.8876
+ProPublica,media/investigation,2024-05,8257,1.0821
+ProPublica,media/investigation,2024-06,10613,1.4748
+ProPublica,media/investigation,2024-07,9616,1.2609
+ProPublica,media/investigation,2024-08,11061,1.4621
+ProPublica,media/investigation,2024-09,10808,1.5079
+ProPublica,media/investigation,2024-10,10634,1.4287
+ProPublica,media/investigation,2024-11,15510,2.1078
+ProPublica,media/investigation,2024-12,13115,1.7545
+ProPublica,media/investigation,2025-01,15576,1.9289
+ProPublica,media/investigation,2025-02,12881,1.8176
+ProPublica,media/investigation,2025-03,11312,1.4615
+ProPublica,media/investigation,2025-04,7825,1.1225
+ProPublica,media/investigation,2025-05,8079,1.1326
+ProPublica,media/investigation,2025-06,7814,1.1773
+ProPublica,media/investigation,2025-07,6325,0.9077
+ProPublica,media/investigation,2025-08,7095,0.9976
+ProPublica,media/investigation,2025-09,9467,1.3688
+ProPublica,media/investigation,2025-10,9812,1.3717
+ProPublica,media/investigation,2025-11,12516,1.8074
+ProPublica,media/investigation,2025-12,7289,1.0684
+ProPublica,media/investigation,2026-01,7661,1.0596
+ProPublica,media/investigation,2026-02,9693,1.5259
+ProPublica,media/investigation,2026-03,7299,1.0743
+ProPublica,media/investigation,2026-04,6041,0.9329
+ProPublica,media/investigation,2026-05,6674,0.9957
+ProPublica,media/investigation,2026-06,5144,0.8103
+ProPublica,media/investigation,2026-07,4555,0.7089
+ProPublica,media/investigation,2026-08,4811,0.7542
+ProPublica,media/investigation,2026-09,9953,1.6427
+ProPublica,media/investigation,2026-10,7643,1.2763
+ProPublica,media/investigation,2026-11,5702,1.0176
+Peter Navarro,politics,2018-01,3302,0.3945
+Peter Navarro,politics,2018-02,5039,0.6846
+Peter Navarro,politics,2018-03,153641,19.1688
+Peter Navarro,politics,2018-04,29920,3.8906
+Peter Navarro,politics,2018-05,18974,2.4436
+Peter Navarro,politics,2018-06,106112,14.6232
+Peter Navarro,politics,2018-07,22934,2.9695
+Peter Navarro,politics,2018-08,32691,4.3091
+Peter Navarro,politics,2018-09,26291,3.5476
+Peter Navarro,politics,2018-10,20813,2.6979
+Peter Navarro,politics,2018-11,28525,3.8125
+Peter Navarro,politics,2018-12,29126,3.798
+Peter Navarro,politics,2019-01,10008,1.2185
+Peter Navarro,politics,2019-02,7236,0.9963
+Peter Navarro,politics,2019-03,10774,1.3731
+Peter Navarro,politics,2019-04,6018,0.7927
+Peter Navarro,politics,2019-05,14145,1.8184
+Peter Navarro,politics,2019-06,19964,2.7451
+Peter Navarro,politics,2019-07,12535,1.6284
+Peter Navarro,politics,2019-08,74284,9.8892
+Peter Navarro,politics,2019-09,17149,2.2867
+Peter Navarro,politics,2019-10,30924,3.8201
+Peter Navarro,politics,2019-11,9578,1.2401
+Peter Navarro,politics,2019-12,13473,1.7609
+Peter Navarro,politics,2020-01,15565,1.8815
+Peter Navarro,politics,2020-02,15485,2.0388
+Peter Navarro,politics,2020-03,122161,15.0839
+Peter Navarro,politics,2020-04,432095,46.4413
+Peter Navarro,politics,2020-05,102261,12.3061
+Peter Navarro,politics,2020-06,50405,6.9092
+Peter Navarro,politics,2020-07,164259,22.0522
+Peter Navarro,politics,2020-08,77431,10.4406
+Peter Navarro,politics,2020-09,40327,5.637
+Peter Navarro,politics,2020-10,24340,3.1292
+Peter Navarro,politics,2020-11,28578,3.5867
+Peter Navarro,politics,2020-12,63935,8.3334
+Peter Navarro,politics,2021-01,89785,10.9472
+Peter Navarro,politics,2021-02,31892,4.3695
+Peter Navarro,politics,2021-03,27972,3.4637
+Peter Navarro,politics,2021-04,18547,2.427
+Peter Navarro,politics,2021-05,12850,1.6472
+Peter Navarro,politics,2021-06,10689,1.5075
+Peter Navarro,politics,2021-07,11679,1.548
+Peter Navarro,politics,2021-08,9645,1.2868
+Peter Navarro,politics,2021-09,9928,1.4062
+Peter Navarro,politics,2021-10,14868,2.0746
+Peter Navarro,politics,2021-11,22848,3.3829
+Peter Navarro,politics,2021-12,22776,3.3343
+Peter Navarro,politics,2022-01,37458,4.9502
+Peter Navarro,politics,2022-02,33417,4.8026
+Peter Navarro,politics,2022-03,19900,2.6981
+Peter Navarro,politics,2022-04,13585,1.941
+Peter Navarro,politics,2022-05,10939,1.5479
+Peter Navarro,politics,2022-06,187298,27.8179
+Peter Navarro,politics,2022-07,29435,4.2036
+Peter Navarro,politics,2022-08,30329,4.2003
+Peter Navarro,politics,2022-09,14168,1.913
+Peter Navarro,politics,2022-10,9844,1.3142
+Peter Navarro,politics,2022-11,5439,0.7277
+Peter Navarro,politics,2022-12,9071,1.2425
+Peter Navarro,politics,2023-01,8505,1.0758
+Peter Navarro,politics,2023-02,4361,0.626
+Peter Navarro,politics,2023-03,10609,1.363
+Peter Navarro,politics,2023-04,8862,1.2235
+Peter Navarro,politics,2023-05,16440,2.1204
+Peter Navarro,politics,2023-06,9014,1.2046
+Peter Navarro,politics,2023-07,14583,1.8511
+Peter Navarro,politics,2023-08,24745,3.1725
+Peter Navarro,politics,2023-09,127256,17.1545
+Peter Navarro,politics,2023-10,13888,1.7583
+Peter Navarro,politics,2023-11,6995,0.9218
+Peter Navarro,politics,2023-12,7775,0.9992
+Peter Navarro,politics,2024-01,57835,6.6594
+Peter Navarro,politics,2024-02,26949,3.5359
+Peter Navarro,politics,2024-03,126523,15.6541
+Peter Navarro,politics,2024-04,21839,2.8456
+Peter Navarro,politics,2024-05,30374,3.9806
+Peter Navarro,politics,2024-06,28623,3.9775
+Peter Navarro,politics,2024-07,341632,44.7962
+Peter Navarro,politics,2024-08,19564,2.586
+Peter Navarro,politics,2024-09,18715,2.611
+Peter Navarro,politics,2024-10,31868,4.2816
+Peter Navarro,politics,2024-11,25825,3.5097
+Peter Navarro,politics,2024-12,53331,7.1344
+Peter Navarro,politics,2025-01,29237,3.6207
+Peter Navarro,politics,2025-02,115345,16.2764
+Peter Navarro,politics,2025-03,114680,14.8163
+Peter Navarro,politics,2025-04,1023675,146.844
+Peter Navarro,politics,2025-05,78215,10.9646
+Peter Navarro,politics,2025-06,26006,3.918
+Peter Navarro,politics,2025-07,35567,5.104
+Peter Navarro,politics,2025-08,69425,9.7611
+Peter Navarro,politics,2025-09,79801,11.5384
+Peter Navarro,politics,2025-10,30624,4.2812
+Peter Navarro,politics,2025-11,13180,1.9033
+Peter Navarro,politics,2025-12,16532,2.4231
+Peter Navarro,politics,2026-01,26105,3.6105
+Peter Navarro,politics,2026-02,19104,3.0074
+Peter Navarro,politics,2026-03,11063,1.6283
+Peter Navarro,politics,2026-04,9442,1.4582
+Peter Navarro,politics,2026-05,11838,1.7661
+Peter Navarro,politics,2026-06,9685,1.5255
+Peter Navarro,politics,2026-07,15763,2.4533
+Peter Navarro,politics,2026-08,25820,4.0476
+Peter Navarro,politics,2026-09,31549,5.2071
+Peter Navarro,politics,2026-10,17786,2.97
+Peter Navarro,politics,2026-11,18991,3.3894
+Lumileds,lighting,2018-01,2555,0.3052
+Lumileds,lighting,2018-02,2431,0.3303
+Lumileds,lighting,2018-03,2991,0.3732
+Lumileds,lighting,2018-04,2428,0.3157
+Lumileds,lighting,2018-05,2649,0.3412
+Lumileds,lighting,2018-06,2449,0.3375
+Lumileds,lighting,2018-07,2713,0.3513
+Lumileds,lighting,2018-08,2771,0.3653
+Lumileds,lighting,2018-09,2440,0.3292
+Lumileds,lighting,2018-10,2801,0.3631
+Lumileds,lighting,2018-11,2430,0.3248
+Lumileds,lighting,2018-12,2080,0.2712
+Lumileds,lighting,2019-01,2848,0.3467
+Lumileds,lighting,2019-02,2366,0.3258
+Lumileds,lighting,2019-03,2351,0.2996
+Lumileds,lighting,2019-04,2336,0.3077
+Lumileds,lighting,2019-05,2081,0.2675
+Lumileds,lighting,2019-06,1782,0.245
+Lumileds,lighting,2019-07,2284,0.2967
+Lumileds,lighting,2019-08,2025,0.2696
+Lumileds,lighting,2019-09,2128,0.2838
+Lumileds,lighting,2019-10,4507,0.5568
+Lumileds,lighting,2019-11,2162,0.2799
+Lumileds,lighting,2019-12,2211,0.289
+Lumileds,lighting,2020-01,2372,0.2867
+Lumileds,lighting,2020-02,2264,0.2981
+Lumileds,lighting,2020-03,2064,0.2549
+Lumileds,lighting,2020-04,1876,0.2016
+Lumileds,lighting,2020-05,1768,0.2128
+Lumileds,lighting,2020-06,1919,0.263
+Lumileds,lighting,2020-07,2063,0.277
+Lumileds,lighting,2020-08,1803,0.2431
+Lumileds,lighting,2020-09,2179,0.3046
+Lumileds,lighting,2020-10,2083,0.2678
+Lumileds,lighting,2020-11,2128,0.2671
+Lumileds,lighting,2020-12,1987,0.259
+Lumileds,lighting,2021-01,1771,0.2159
+Lumileds,lighting,2021-02,1726,0.2365
+Lumileds,lighting,2021-03,1904,0.2358
+Lumileds,lighting,2021-04,1852,0.2424
+Lumileds,lighting,2021-05,1650,0.2115
+Lumileds,lighting,2021-06,1593,0.2247
+Lumileds,lighting,2021-07,1579,0.2093
+Lumileds,lighting,2021-08,1674,0.2233
+Lumileds,lighting,2021-09,1661,0.2353
+Lumileds,lighting,2021-10,1676,0.2339
+Lumileds,lighting,2021-11,1654,0.2449
+Lumileds,lighting,2021-12,1553,0.2274
+Lumileds,lighting,2022-01,1434,0.1895
+Lumileds,lighting,2022-02,1314,0.1888
+Lumileds,lighting,2022-03,1695,0.2298
+Lumileds,lighting,2022-04,1524,0.2177
+Lumileds,lighting,2022-05,1406,0.199
+Lumileds,lighting,2022-06,1495,0.222
+Lumileds,lighting,2022-07,1722,0.2459
+Lumileds,lighting,2022-08,2695,0.3732
+Lumileds,lighting,2022-09,2567,0.3466
+Lumileds,lighting,2022-10,1675,0.2236
+Lumileds,lighting,2022-11,1854,0.2481
+Lumileds,lighting,2022-12,1227,0.1681
+Lumileds,lighting,2023-01,1507,0.1906
+Lumileds,lighting,2023-02,1558,0.2236
+Lumileds,lighting,2023-03,1644,0.2112
+Lumileds,lighting,2023-04,1388,0.1916
+Lumileds,lighting,2023-05,1478,0.1906
+Lumileds,lighting,2023-06,1400,0.1871
+Lumileds,lighting,2023-07,1404,0.1782
+Lumileds,lighting,2023-08,1604,0.2056
+Lumileds,lighting,2023-09,1515,0.2042
+Lumileds,lighting,2023-10,1542,0.1952
+Lumileds,lighting,2023-11,1483,0.1954
+Lumileds,lighting,2023-12,1251,0.1608
+Lumileds,lighting,2024-01,1839,0.2118
+Lumileds,lighting,2024-02,1579,0.2072
+Lumileds,lighting,2024-03,1768,0.2187
+Lumileds,lighting,2024-04,1715,0.2235
+Lumileds,lighting,2024-05,1719,0.2253
+Lumileds,lighting,2024-06,1186,0.1648
+Lumileds,lighting,2024-07,1363,0.1787
+Lumileds,lighting,2024-08,1302,0.1721
+Lumileds,lighting,2024-09,1284,0.1791
+Lumileds,lighting,2024-10,1287,0.1729
+Lumileds,lighting,2024-11,1428,0.1941
+Lumileds,lighting,2024-12,1173,0.1569
+Lumileds,lighting,2025-01,1407,0.1742
+Lumileds,lighting,2025-02,1189,0.1678
+Lumileds,lighting,2025-03,1230,0.1589
+Lumileds,lighting,2025-04,1036,0.1486
+Lumileds,lighting,2025-05,963,0.135
+Lumileds,lighting,2025-06,861,0.1297
+Lumileds,lighting,2025-07,859,0.1233
+Lumileds,lighting,2025-08,1876,0.2638
+Lumileds,lighting,2025-09,1050,0.1518
+Lumileds,lighting,2025-10,1301,0.1819
+Lumileds,lighting,2025-11,1064,0.1536
+Lumileds,lighting,2025-12,786,0.1152
+Lumileds,lighting,2026-01,1047,0.1448
+Lumileds,lighting,2026-02,1106,0.1741
+Lumileds,lighting,2026-03,1030,0.1516
+Lumileds,lighting,2026-04,1637,0.2528
+Lumileds,lighting,2026-05,1089,0.1625
+Lumileds,lighting,2026-06,929,0.1463
+Lumileds,lighting,2026-07,845,0.1315
+Lumileds,lighting,2026-08,805,0.1262
+Lumileds,lighting,2026-09,729,0.1203
+Lumileds,lighting,2026-10,591,0.0987
+Lumileds,lighting,2026-11,584,0.1042

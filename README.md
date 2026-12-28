@@ -62,7 +62,8 @@ socialpulse-ai/
 ├── data/
 │   └── static/
 │       ├── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
-│       └── wikipedia_attention.csv    # Real Wikipedia page views and edits per topic
+│       ├── wikipedia_attention.csv    # Real Wikipedia page views and edits per topic
+│       └── wikipedia_trends.csv       # Monthly page views per topic since 2018
 ├── artifacts/
 │   └── .gitkeep                       # Generated model files are ignored
 ├── tests/
@@ -195,6 +196,8 @@ It answers a different question from the sentiment model:
 |---|---|
 | **What** are people paying attention to? | Wikipedia page views (real) |
 | **How** do people feel about it? | Reddit posts with labels (only 24 invented examples so far) |
+
+`data/static/wikipedia_trends.csv` holds monthly page views for the same topics from January 2018 to November 2026, for the trend charts. It leaves out known bots and is scaled to total Wikipedia traffic. Refresh it with `python -m samples.validation.pageview_trends --fetch`.
 
 Page views are not sentiment labels, so they are not used to train the model. How the counts were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`.
 

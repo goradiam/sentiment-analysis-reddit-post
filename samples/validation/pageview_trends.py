@@ -1,0 +1,104 @@
+"""Monthly page views for every keyword since 2018, for the dashboard's trend chart.
+
+    python -m samples.validation.pageview_trends --fetch   # fetch, resuming where it stopped
+    python -m samples.validation.pageview_trends           # rebuild the CSV from the saved data
+
+One request per title covers the whole range. The chart uses views without known bots, because bots
+create false peaks: Magnavox in 2022-07 had 66,417 views, of which 7% were people. Views are given per million views of English
+Wikipedia, so that a change in total traffic does not look like a change in interest.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import time
+import urllib.error
+import urllib.request
+
+from samples.validation.build_attention import topic_groups
+from samples.validation.pageview_comparison import DRIFT, HERE, USER_AGENT, keyword_titles
+from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly, month_bounds
+
+FIRST, LAST = "2018-01", "2026-11"
+AGENTS = ("all-agents", "user")  # "user" leaves out known bots, and is what the chart shows
+RAW = HERE / "pageview_trends_raw.json"
+OUTPUT = HERE.parents[1] / "data" / "static" / "wikipedia_trends.csv"
+TOTALS_URL = "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access"
+PAUSE = 2.0
+
+
+def months(first: str = FIRST, last: str = LAST) -> list[str]:
+    year, month = map(int, first.split("-"))
+    found = []
+    while f"{year:04d}-{month:02d}" <= last:
+        found.append(f"{year:04d}-{month:02d}")
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return found
+
+
+def fetch_totals(agent: str, opener=urllib.request.urlopen, sleep=time.sleep) -> dict[str, int]:
+    """Total English Wikipedia views per month. Waits as told when rate-limited."""
+    start, end = month_bounds(FIRST, LAST)
+    request = urllib.request.Request(f"{TOTALS_URL}/{agent}/monthly/{start}/{end}", headers={"User-Agent": USER_AGENT})
+    for _ in range(6):
+        try:
+            with opener(request, timeout=60) as response:
+                items = json.load(response)["items"]
+            return {f"{i['timestamp'][:4]}-{i['timestamp'][4:6]}": i["views"] for i in items}
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            sleep(int(error.headers.get("Retry-After") or 60) + 1)
+    raise PageviewError("totals: still rate-limited")
+
+
+def titles() -> dict[str, list[str]]:
+    return keyword_titles(DRIFT / "terms.tsv", DRIFT / "terms_by_period.tsv")
+
+
+def fetch() -> None:
+    raw = json.loads(RAW.read_text(encoding="utf-8")) if RAW.exists() else {a: {"total": {}, "titles": {}} for a in AGENTS}
+    for agent in AGENTS:
+        if not raw[agent]["total"]:
+            raw[agent]["total"] = fetch_totals(agent)
+        for name in dict.fromkeys(n for group in titles().values() for n in group):
+            if name in raw[agent]["titles"]:
+                continue
+            time.sleep(PAUSE)
+            try:
+                raw[agent]["titles"][name] = fetch_monthly(name, FIRST, LAST, USER_AGENT, agent=agent)
+            except ArticleMissing:
+                raw[agent]["titles"][name] = {}
+            RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+            print(agent, name, len(raw[agent]["titles"][name]), flush=True)
+
+
+def rows(raw: dict, agent: str = "user") -> list[dict]:
+    """One row per keyword and month. A month where no title has data is left out, not set to zero."""
+    groups, data = topic_groups(), raw[agent]
+    result = []
+    for keyword, names in titles().items():
+        for month in months():
+            found = [data["titles"][name][month] for name in names if month in data["titles"][name]]
+            if found:
+                views = sum(found)
+                result.append({"keyword": keyword, "group": groups[keyword], "month": month, "views": views,
+                               "per_million": round(views * 1_000_000 / data["total"][month], 4)})
+    return result
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--fetch", action="store_true")
+    if parser.parse_args(argv).fetch:
+        fetch()
+    table = rows(json.loads(RAW.read_text(encoding="utf-8")))
+    with OUTPUT.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+
+
+if __name__ == "__main__":
+    main()
