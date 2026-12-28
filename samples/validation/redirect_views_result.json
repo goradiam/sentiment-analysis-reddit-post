@@ -1,0 +1,796 @@
+[
+ {
+  "keyword": "Home appliance",
+  "redirects": 16,
+  "views": 1882440,
+  "gain": 0.6895,
+  "section_gain": 0.0001,
+  "change_before": -0.3461,
+  "change_after": -0.676,
+  "peak_before": "2022-05",
+  "peak_after": "2022-04",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "List_of_home_appliances",
+    "views": 907668,
+    "to_section": false
+   },
+   {
+    "title": "Home_appliances",
+    "views": 145045,
+    "to_section": false
+   },
+   {
+    "title": "Kitchen_appliance",
+    "views": 79875,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Health technology",
+  "redirects": 9,
+  "views": 378127,
+  "gain": 0.3683,
+  "section_gain": 0.0117,
+  "change_before": -0.4405,
+  "change_after": -0.5316,
+  "peak_before": "2019-10",
+  "peak_after": "2019-10",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Medical_technology",
+    "views": 99485,
+    "to_section": false
+   },
+   {
+    "title": "Medical_Technology",
+    "views": 27177,
+    "to_section": false
+   },
+   {
+    "title": "Medical_Technologies",
+    "views": 7182,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Compact disc",
+  "redirects": 30,
+  "views": 4126782,
+  "gain": 0.1913,
+  "section_gain": 0.0038,
+  "change_before": -0.1766,
+  "change_after": -0.2803,
+  "peak_before": "2018-10",
+  "peak_after": "2018-10",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Compact_Disc",
+    "views": 370678,
+    "to_section": false
+   },
+   {
+    "title": "CD",
+    "views": 248170,
+    "to_section": false
+   },
+   {
+    "title": "Cd",
+    "views": 99791,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "FDA",
+  "redirects": 42,
+  "views": 3840582,
+  "gain": 0.1632,
+  "section_gain": 0.0015,
+  "change_before": -0.4747,
+  "change_after": -0.516,
+  "peak_before": "2020-04",
+  "peak_after": "2020-04",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "FDA",
+    "views": 156193,
+    "to_section": false
+   },
+   {
+    "title": "U.S._Food_and_Drug_Administration",
+    "views": 144197,
+    "to_section": false
+   },
+   {
+    "title": "Food_and_Drug_Administration_(United_States)",
+    "views": 100415,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Lumileds",
+  "redirects": 2,
+  "views": 184657,
+  "gain": 0.1265,
+  "section_gain": 0.0,
+  "change_before": -0.5651,
+  "change_after": -0.5672,
+  "peak_before": "2019-10",
+  "peak_after": "2019-10",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Philips_Lumileds_Lighting_Company",
+    "views": 19939,
+    "to_section": false
+   },
+   {
+    "title": "Luxeon",
+    "views": 3413,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Cassette tape",
+  "redirects": 54,
+  "views": 3246511,
+  "gain": 0.1211,
+  "section_gain": 0.0069,
+  "change_before": -0.1063,
+  "change_after": -0.1366,
+  "peak_before": "2021-03",
+  "peak_after": "2021-03",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Compact_cassette",
+    "views": 221383,
+    "to_section": false
+   },
+   {
+    "title": "Compact_audio_cassette",
+    "views": 56357,
+    "to_section": false
+   },
+   {
+    "title": "Audio_cassette",
+    "views": 50818,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "NXP Semiconductors",
+  "redirects": 16,
+  "views": 1547866,
+  "gain": 0.076,
+  "section_gain": 0.0002,
+  "change_before": -0.2891,
+  "change_after": -0.2708,
+  "peak_before": "2025-10",
+  "peak_after": "2025-10",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "NXP",
+    "views": 90374,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Semiconductors",
+    "views": 14156,
+    "to_section": false
+   },
+   {
+    "title": "NXP_Semiconductor",
+    "views": 6543,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "CPAP",
+  "redirects": 11,
+  "views": 1856881,
+  "gain": 0.061,
+  "section_gain": 0.0,
+  "change_before": -0.6958,
+  "change_after": -0.7073,
+  "peak_before": "2020-04",
+  "peak_after": "2020-04",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "CPAP",
+    "views": 89397,
+    "to_section": false
+   },
+   {
+    "title": "CPAP_machine",
+    "views": 15682,
+    "to_section": false
+   },
+   {
+    "title": "Continuous_Positive_Airway_Pressure",
+    "views": 3993,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "CD-i",
+  "redirects": 15,
+  "views": 1076539,
+  "gain": 0.059,
+  "section_gain": 0.004,
+  "change_before": 0.138,
+  "change_after": 0.0668,
+  "peak_before": "2021-01",
+  "peak_after": "2021-01",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Green_Book_(CD_standard)",
+    "views": 23661,
+    "to_section": false
+   },
+   {
+    "title": "Green_Book_(CD-interactive_standard)",
+    "views": 9588,
+    "to_section": false
+   },
+   {
+    "title": "Cd-i",
+    "views": 7277,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Respironics",
+  "redirects": 2,
+  "views": 136151,
+  "gain": 0.0379,
+  "section_gain": 0.0,
+  "change_before": -0.4899,
+  "change_after": -0.4974,
+  "peak_before": "2020-03",
+  "peak_after": "2020-03",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Respironics,_Inc.",
+    "views": 4510,
+    "to_section": false
+   },
+   {
+    "title": "Respironics_Corporation",
+    "views": 646,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Ventilator",
+  "redirects": 36,
+  "views": 4686323,
+  "gain": 0.0348,
+  "section_gain": 0.0022,
+  "change_before": -0.8067,
+  "change_after": -0.8022,
+  "peak_before": "2020-03",
+  "peak_after": "2020-03",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Mechanical_ventilator",
+    "views": 47838,
+    "to_section": false
+   },
+   {
+    "title": "Biphasic_Cuirass_Ventilation",
+    "views": 33063,
+    "to_section": false
+   },
+   {
+    "title": "Ventilators",
+    "views": 18217,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "ProPublica",
+  "redirects": 8,
+  "views": 1019167,
+  "gain": 0.0243,
+  "section_gain": 0.0,
+  "change_before": -0.1431,
+  "change_after": -0.1466,
+  "peak_before": "2020-03",
+  "peak_after": "2020-03",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Propublica",
+    "views": 17465,
+    "to_section": false
+   },
+   {
+    "title": "Pro_Publica",
+    "views": 3714,
+    "to_section": false
+   },
+   {
+    "title": "ProPublica.org",
+    "views": 1546,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Magnavox",
+  "redirects": 3,
+  "views": 612504,
+  "gain": 0.0154,
+  "section_gain": 0.0,
+  "change_before": 0.0417,
+  "change_after": 0.0443,
+  "peak_before": "2022-09",
+  "peak_after": "2022-09",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Magnavox_Electronic_Systems",
+    "views": 7967,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Magnavox",
+    "views": 1317,
+    "to_section": false
+   },
+   {
+    "title": "Magnavox_Electronics_Systems",
+    "views": 125,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Philips",
+  "redirects": 74,
+  "views": 5880526,
+  "gain": 0.0148,
+  "section_gain": 0.0037,
+  "change_before": -0.2173,
+  "change_after": -0.2216,
+  "peak_before": "2018-08",
+  "peak_after": "2018-08",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Royal_Philips_Electronics",
+    "views": 26189,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Medical_Systems",
+    "views": 13188,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Healthcare",
+    "views": 9929,
+    "to_section": true
+   }
+  ]
+ },
+ {
+  "keyword": "Signify N.V.",
+  "redirects": 3,
+  "views": 325011,
+  "gain": 0.0146,
+  "section_gain": 0.0,
+  "change_before": 12.1649,
+  "change_after": 9.7368,
+  "peak_before": "2023-03",
+  "peak_after": "2023-03",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Color_Kinetics",
+    "views": 4720,
+    "to_section": false
+   },
+   {
+    "title": "Signify.com",
+    "views": 23,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Lighting_N.V.",
+    "views": 12,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "ASML Holding",
+  "redirects": 8,
+  "views": 3927573,
+  "gain": 0.006,
+  "section_gain": 0.0,
+  "change_before": 4.0661,
+  "change_after": 4.1013,
+  "peak_before": "2026-01",
+  "peak_after": "2026-01",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Peter_Wennink",
+    "views": 13473,
+    "to_section": false
+   },
+   {
+    "title": "ASML_Holding_N.V.",
+    "views": 5499,
+    "to_section": false
+   },
+   {
+    "title": "Asml",
+    "views": 3231,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Sleep apnea",
+  "redirects": 14,
+  "views": 6013611,
+  "gain": 0.0056,
+  "section_gain": 0.0009,
+  "change_before": -0.6281,
+  "change_after": -0.6286,
+  "peak_before": "2019-12",
+  "peak_after": "2019-12",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Sleep_apnoea",
+    "views": 19293,
+    "to_section": false
+   },
+   {
+    "title": "Sleep_Apnea",
+    "views": 7459,
+    "to_section": false
+   },
+   {
+    "title": "Mixed_sleep_apnea",
+    "views": 5543,
+    "to_section": true
+   }
+  ]
+ },
+ {
+  "keyword": "Peter Navarro",
+  "redirects": 9,
+  "views": 5390204,
+  "gain": 0.0047,
+  "section_gain": 0.0006,
+  "change_before": -0.4726,
+  "change_after": -0.4733,
+  "peak_before": "2025-04",
+  "peak_after": "2025-04",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Peter_navarro",
+    "views": 24056,
+    "to_section": false
+   },
+   {
+    "title": "Ron_Vara",
+    "views": 2900,
+    "to_section": true
+   },
+   {
+    "title": "Peter_W._Navarro",
+    "views": 753,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Eindhoven",
+  "redirects": 8,
+  "views": 2105093,
+  "gain": 0.0042,
+  "section_gain": 0.0003,
+  "change_before": -0.0963,
+  "change_after": -0.0987,
+  "peak_before": "2022-08",
+  "peak_after": "2022-10",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Eindhoven,_Netherlands",
+    "views": 6962,
+    "to_section": false
+   },
+   {
+    "title": "Eindhoven,_Noord-Brabant",
+    "views": 1180,
+    "to_section": false
+   },
+   {
+    "title": "History_of_Eindhoven",
+    "views": 508,
+    "to_section": true
+   }
+  ]
+ },
+ {
+  "keyword": "Exor (company)",
+  "redirects": 4,
+  "views": 2582988,
+  "gain": 0.0034,
+  "section_gain": 0.0,
+  "change_before": -0.1362,
+  "change_after": -0.1387,
+  "peak_before": "2018-07",
+  "peak_after": "2018-07",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "EXOR",
+    "views": 8560,
+    "to_section": false
+   },
+   {
+    "title": "Exor_S.p.A.",
+    "views": 194,
+    "to_section": false
+   },
+   {
+    "title": "Istituto_Finanziario_Industriale",
+    "views": 84,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Frits Philips",
+  "redirects": 2,
+  "views": 175636,
+  "gain": 0.0033,
+  "section_gain": 0.0,
+  "change_before": -0.0031,
+  "change_after": -0.0049,
+  "peak_before": "2023-05",
+  "peak_after": "2023-05",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Frits_philips",
+    "views": 474,
+    "to_section": false
+   },
+   {
+    "title": "Frederik_Jacques_Philips",
+    "views": 102,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Grundig",
+  "redirects": 3,
+  "views": 664039,
+  "gain": 0.0033,
+  "section_gain": 0.0,
+  "change_before": -0.277,
+  "change_after": -0.2769,
+  "peak_before": "2020-12",
+  "peak_after": "2020-12",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Grundig_AG",
+    "views": 1938,
+    "to_section": false
+   },
+   {
+    "title": "Grundig_(brand)",
+    "views": 156,
+    "to_section": false
+   },
+   {
+    "title": "Grundig_(Brand)",
+    "views": 77,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Hillhouse Investment",
+  "redirects": 4,
+  "views": 385963,
+  "gain": 0.0025,
+  "section_gain": 0.0,
+  "change_before": 0.3474,
+  "change_after": 0.349,
+  "peak_before": "2021-03",
+  "peak_after": "2021-03",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Hillhouse_capital",
+    "views": 795,
+    "to_section": false
+   },
+   {
+    "title": "Hillhouse_(investment_firm)",
+    "views": 110,
+    "to_section": false
+   },
+   {
+    "title": "Hillhouse_Investment_Management",
+    "views": 36,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "PSV Eindhoven",
+  "redirects": 7,
+  "views": 7413928,
+  "gain": 0.0021,
+  "section_gain": 0.0,
+  "change_before": 0.2191,
+  "change_after": 0.2156,
+  "peak_before": "2022-08",
+  "peak_after": "2022-08",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Psv_eindhoven",
+    "views": 8155,
+    "to_section": false
+   },
+   {
+    "title": "Philips_Sport_Vereniging",
+    "views": 4352,
+    "to_section": false
+   },
+   {
+    "title": "P.S.V._Eindhoven",
+    "views": 1065,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Gerard Philips",
+  "redirects": 1,
+  "views": 352033,
+  "gain": 0.0004,
+  "section_gain": 0.0,
+  "change_before": 0.2363,
+  "change_after": 0.2361,
+  "peak_before": "2023-03",
+  "peak_after": "2023-03",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Gerard_Leonard_Frederik_Philips",
+    "views": 147,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Anton Philips",
+  "redirects": 0,
+  "views": 208628,
+  "gain": 0.0,
+  "section_gain": 0.0,
+  "change_before": 0.8709,
+  "change_after": 0.8709,
+  "peak_before": "2019-10",
+  "peak_after": "2019-10",
+  "affected": false,
+  "biggest": []
+ },
+ {
+  "keyword": "Philips (family)",
+  "redirects": 0,
+  "views": 90267,
+  "gain": 0.0,
+  "section_gain": 0.0,
+  "change_before": 0.5392,
+  "change_after": 0.5392,
+  "peak_before": "2023-03",
+  "peak_after": "2023-03",
+  "affected": false,
+  "biggest": []
+ },
+ {
+  "keyword": "Feike Sijbesma",
+  "redirects": 0,
+  "views": 75092,
+  "gain": 0.0,
+  "section_gain": 0.0,
+  "change_before": 3.6867,
+  "change_after": 3.6867,
+  "peak_before": "2020-04",
+  "peak_after": "2020-04",
+  "affected": false,
+  "biggest": []
+ },
+ {
+  "keyword": "Frans van Houten",
+  "redirects": 0,
+  "views": 126512,
+  "gain": 0.0,
+  "section_gain": 0.0,
+  "change_before": -0.7354,
+  "change_after": -0.7354,
+  "peak_before": "2019-10",
+  "peak_after": "2019-10",
+  "affected": false,
+  "biggest": []
+ },
+ {
+  "keyword": "Philishave",
+  "redirects": 0,
+  "views": 102401,
+  "gain": 0.0,
+  "section_gain": 0.0,
+  "change_before": -0.248,
+  "change_after": -0.248,
+  "peak_before": "2019-12",
+  "peak_after": "2019-12",
+  "affected": false,
+  "biggest": []
+ },
+ {
+  "keyword": "Philips Norelco",
+  "redirects": 4,
+  "views": 220192,
+  "gain": 0.0,
+  "section_gain": 0.0127,
+  "change_before": -0.1978,
+  "change_after": -0.1978,
+  "peak_before": "2019-02",
+  "peak_after": "2019-02",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Robotskin",
+    "views": 2549,
+    "to_section": true
+   },
+   {
+    "title": "Noelco",
+    "views": 112,
+    "to_section": true
+   },
+   {
+    "title": "Norelco_Santa",
+    "views": 89,
+    "to_section": true
+   }
+  ]
+ }
+]

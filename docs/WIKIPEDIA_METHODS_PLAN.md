@@ -4,10 +4,40 @@ Started 2026-12-28. The ideas and their sources are in `UNUSED_WIKIPEDIA_METHODS
 
 | Step | What | Rule | Status |
 |---|---|---|---|
-| 1 | Add the views of every redirect to each article | A topic is affected if it gains 5% or more, or its 2018 to 2026 change moves by 5 points or more | Running |
+| 1 | Add the views of every redirect to each article | A topic is affected if it gains 5% or more, or its 2018 to 2026 change moves by 5 points or more | **Done** |
 | 2 | Plant fake jumps in real view data | Detectable: found at least 80% of the time. Reliable: at most 5% false alarms | **Done** |
 | 3 | Compare each topic with its neighbouring articles | A topic differs from its field if its change is outside the middle 80% of its neighbours' changes | **Done** |
-| 4 | Cleaner edit counts, views by country, dispute score | Only if steps 1 to 3 show a need | Not planned yet |
+| 4 | Cleaner edit counts, views by country, dispute score | Only if steps 1 to 3 show a need | Not needed so far |
+
+## Step 1: do missed redirects change our numbers?
+
+**Yes for 10 of 31 topics, but no topic changes direction.** A view through an old or alternative name, such as "FDA", is counted under that name, not under the article. We had left out 385 of these names.
+
+| Topic | Views added | Change 2018 to 2026 | With redirects |
+|---|---|---|---|
+| Home appliance | 69% (21% without one title, see below) | -35% | -68% (-38%) |
+| Health technology | 37% | -44% | -53% |
+| Compact disc | 19% | -18% | -28% |
+| FDA | 16% | -47% | -52% |
+| Lumileds | 13% | -57% | -57% |
+| Cassette tape | 12% | -11% | -14% |
+| NXP Semiconductors | 8% | -29% | -27% |
+| CPAP | 6% | -70% | -71% |
+| CD-i | 6% | +14% | +7% |
+| Signify N.V. | 1.5% | +1216% | +974% |
+
+- **Philips is not affected:** its 74 redirects add 1.5%, and its change stays at -22%.
+- **The other company and people pages barely change:** ASML, Respironics, Peter Navarro and the Philips family pages all gain under 5%.
+- **"List of home appliances" was a separate article** until 6 May 2024, so its earlier views belong to a different page. The figures in brackets leave it out. It was found by checking the four largest suspicious titles, so smaller cases may remain.
+- **Signify passes only because its 2018 figure is close to zero.** Its article did not exist then.
+- **Redirects to one section of an article** would add 1.3% at most, and are not counted.
+- **Step 3's verdicts stay the same.** The neighbours' own redirects were not counted, though, so that comparison is slightly uneven.
+
+Nothing on the dashboard or in the blind test has changed. Run it with `python -m samples.validation.redirect_views`. Results for all 31 topics are in `samples/validation/redirect_views_result.json`.
+
+## Is step 4 needed?
+
+**Not on this evidence.** Steps 1 to 3 found missed names, a new article and shared falls. Cleaner edit counts, views by country and dispute scores would not fix any of these.
 
 ## Step 2: how big must a rise be before we would notice it?
 

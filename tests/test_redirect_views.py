@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from samples.validation import redirect_views as rv
@@ -34,3 +36,8 @@ def test_missing_views_stop_the_report(monkeypatch):
     lists, raw = _setup(monkeypatch, {"Nickname": False})
     with pytest.raises(SystemExit, match="--fetch"):
         rv.report(lists, {}, raw)
+
+
+def test_saved_redirect_result_matches_the_saved_data():
+    lists, views, raw = (json.loads(p.read_text(encoding="utf-8")) for p in (rv.LISTS, rv.VIEWS, rv.RAW))
+    assert rv.report(lists, views, raw["user"]) == json.loads(rv.RESULT.read_text(encoding="utf-8"))
