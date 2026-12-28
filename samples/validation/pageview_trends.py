@@ -5,7 +5,8 @@
 
 One request per title covers the whole range. The chart uses views without known bots, because bots
 create false peaks: Magnavox in 2022-07 had 66,417 views, of which 7% were people. Views are given per million views of English
-Wikipedia, so that a change in total traffic does not look like a change in interest.
+Wikipedia, so that a change in total traffic does not look like a change in interest. Views through
+other names for the article are added; `dashboard_redirects.py` decides which.
 """
 from __future__ import annotations
 
@@ -74,18 +75,26 @@ def fetch() -> None:
             print(agent, name, len(raw[agent]["titles"][name]), flush=True)
 
 
-def rows(raw: dict, agent: str = "user") -> list[dict]:
-    """One row per keyword and month. A month where no title has data is left out, not set to zero."""
+def rows(raw: dict, agent: str = "user", redirects: dict | None = None) -> list[dict]:
+    """One row per keyword and month. A month where no title has data is left out, not set to zero.
+
+    `redirects` holds views to add per keyword and month. Without it, only the main titles count."""
     groups, data = topic_groups(), raw[agent]
     result = []
     for keyword, names in titles().items():
         for month in months():
             found = [data["titles"][name][month] for name in names if month in data["titles"][name]]
             if found:
-                views = sum(found)
+                views = sum(found) + (redirects or {}).get(keyword, {}).get(month, 0)
                 result.append({"keyword": keyword, "group": groups[keyword], "month": month, "views": views,
                                "per_million": round(views * 1_000_000 / data["total"][month], 4)})
     return result
+
+
+def saved_rows(with_redirects: bool = True) -> list[dict]:
+    """The table built from the saved data. The dashboard's version includes the redirects."""
+    from samples.validation.dashboard_redirects import redirect_views  # it imports this module
+    return rows(json.loads(RAW.read_text(encoding="utf-8")), redirects=redirect_views() if with_redirects else None)
 
 
 def main(argv=None) -> None:
@@ -93,7 +102,7 @@ def main(argv=None) -> None:
     parser.add_argument("--fetch", action="store_true")
     if parser.parse_args(argv).fetch:
         fetch()
-    table = rows(json.loads(RAW.read_text(encoding="utf-8")))
+    table = saved_rows()
     with OUTPUT.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, list(table[0]), lineterminator="\n")
         writer.writeheader()

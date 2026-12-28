@@ -78,6 +78,13 @@ def test_wikipedia_table_matches_the_committed_results():
     assert len(saved) == 93 and saved.to_dict("records") == rows()
 
 
+def test_monthly_table_shows_views_including_other_names(workdir):
+    saved = pd.read_csv(ROOT / "data" / "static" / "wikipedia_attention.csv")
+    fda = saved[(saved["keyword"] == "FDA") & (saved["month"] == "2026-08")].iloc[0]
+    assert fda["redirect_views"] > 0
+    assert _run(workdir).dataframe[-1].value.loc["FDA", "2026-08"] == fda["views"] + fda["redirect_views"]
+
+
 def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     notes = pd.read_csv(ROOT / "data" / "static" / "wikipedia_peak_notes.csv", keep_default_na=False)
     trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")

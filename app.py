@@ -58,6 +58,7 @@ if not attention_path.exists():
     st.info("The Wikipedia table is missing. Run `python -m samples.validation.build_attention`.")
 else:
     attention = pd.read_csv(attention_path)
+    attention["views"] += attention["redirect_views"]
     months = sorted(attention["month"].unique())
     groups = st.multiselect("Topic groups", sorted(attention["group"].unique()), default=None,
                             placeholder="All groups")
@@ -76,6 +77,7 @@ else:
     st.dataframe(table.style.format("{:,.0f}"), use_container_width=True)
     st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
                "traffic and include bots, so compare topics within a month rather than one topic across months. "
+               "Views through other names for an article, such as FDA, are included. "
                "Signify's article did not exist before January 2021. "
                "Source: Wikimedia pageviews (CC0).")
 if trends_path.exists():
@@ -90,5 +92,5 @@ if trends_path.exists():
     st.caption("Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "
-               "Old and new article titles are added together. "
+               "Old titles and other names for an article are added together. "
                "A peak shows that people looked, not why; only the numbered ones have been looked into. Source: Wikimedia pageviews (CC0).")

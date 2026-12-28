@@ -33,7 +33,23 @@ Started 2026-12-28. The ideas and their sources are in `UNUSED_WIKIPEDIA_METHODS
 - **Redirects to one section of an article** would add 1.3% at most, and are not counted.
 - **Step 3's verdicts stay the same.** The neighbours' own redirects were not counted, though, so that comparison is slightly uneven.
 
-Nothing on the dashboard or in the blind test has changed. Run it with `python -m samples.validation.redirect_views`. Results for all 31 topics are in `samples/validation/redirect_views_result.json`.
+The blind test has not changed. Run it with `python -m samples.validation.redirect_views`. Results for all 31 topics are in `samples/validation/redirect_views_result.json`.
+
+### Now on the dashboard
+
+The trend charts and the monthly table include these views since 2026-12-28. The rule for each name is in `samples/validation/dashboard_redirects.py`:
+
+- **Section redirects are left out**, as above.
+- **Names that were an article of their own for a week or more since 2018 are left out**, because some of their views were for a different page. The page history of all 183 names with 500 views or more was read. Five are left out: List of home appliances, Philips Design, Green Book (CD standard), Peter Wennink and The Real Cost.
+- **Smaller names are added without that check.** Together they are under 0.4% of any topic's views.
+
+This differs slightly from the table above, which leaves out nothing but section redirects. Home appliance gains 21% instead of 69%, and CD-i 4% instead of 6%.
+
+In the monthly table, Compact disc now ranks just above Philips in August 2026 (54,051 against 53,938 views). Without the other names it was 45,010 against 52,015. The table includes bots, so a gap this small says nothing about readers.
+
+- **Not checked:** whether a name pointed to a different article earlier. Its older views could then belong to another topic.
+- **Steps 2 and 3 still use the main titles only**, so their results stay as first recorded.
+- **In `wikipedia_attention.csv` the recorded views are unchanged.** The added views are in their own column.
 
 ## Is step 4 needed?
 

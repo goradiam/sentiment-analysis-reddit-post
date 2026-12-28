@@ -9,6 +9,8 @@ fake jumps are planted in 2024-01 to 2026-11, which the alarm level has not seen
 Rules set before the first run: a jump size is detectable if at least 80% of the planted jumps are
 found. A topic's alarm is reliable if at most 5% of the unplanted test months set it off. Real jumps
 in the test months also count as false alarms here, so that share is an upper limit.
+
+This uses the views of the main titles only, as in the first run. The dashboard now adds redirects too.
 """
 from __future__ import annotations
 
@@ -19,8 +21,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-TRENDS = ROOT / "data" / "static" / "wikipedia_trends.csv"
+from samples.validation.pageview_trends import saved_rows
+
 RESULT = Path(__file__).with_name("planted_jumps_result.json")
 START = "2020-05"  # hidden bots could not be separated before this month
 SPLIT = "2024-01"
@@ -66,7 +68,7 @@ def run(trends: pd.DataFrame) -> list[dict]:
 
 
 def main() -> None:
-    rows = run(pd.read_csv(TRENDS))
+    rows = run(pd.DataFrame(saved_rows(with_redirects=False)))
     RESULT.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("| Topic | Typical views a month | One month: smallest jump | False alarms | Six months: smallest jump | False alarms |")
     print("|---|---|---|---|---|---|")

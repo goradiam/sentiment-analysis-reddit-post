@@ -26,4 +26,4 @@ def test_test_stretches_do_not_reach_back_before_the_split():
 
 
 def test_saved_jump_result_matches_a_fresh_run():
-    assert pj.run(pd.read_csv(pj.TRENDS)) == json.loads(pj.RESULT.read_text(encoding="utf-8"))
+    assert pj.run(pd.DataFrame(pj.saved_rows(with_redirects=False))) == json.loads(pj.RESULT.read_text(encoding="utf-8"))

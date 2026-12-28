@@ -1,94 +1,94 @@
-keyword,group,month,views,edits
-Philips,company,2018-08,119352,4
-Eindhoven,place,2018-08,24140,7
-Signify N.V.,company,2018-08,855,0
-Respironics,recall/product,2018-08,2402,3
-Hillhouse Investment,investor,2018-08,3449,0
-Gerard Philips,founder family,2018-08,3511,3
-Anton Philips,founder family,2018-08,1488,0
-Frits Philips,founder family,2018-08,1681,1
-Philips (family),founder family,2018-08,774,0
-Feike Sijbesma,leadership,2018-08,283,0
-Frans van Houten,leadership,2018-08,1726,0
-Philishave,consumer product,2018-08,1162,0
-Philips Norelco,consumer product,2018-08,2607,0
-Magnavox,brand,2018-08,6165,0
-CD-i,product,2018-08,11155,23
-Compact disc,technology,2018-08,45752,20
-Cassette tape,technology,2018-08,34152,5
-Home appliance,category,2018-08,17146,0
-Health technology,category,2018-08,4935,16
-PSV Eindhoven,sponsor/partner,2018-08,97422,34
-ASML Holding,partner/peer,2018-08,15158,1
-NXP Semiconductors,partner/peer,2018-08,19264,0
-Exor (company),shareholder,2018-08,20927,3
-Grundig,competitor,2018-08,7512,5
-Sleep apnea,health condition,2018-08,80005,9
-CPAP,device,2018-08,26836,1
-Ventilator,device,2018-08,52176,1
-FDA,regulator,2018-08,48104,1
-ProPublica,media/investigation,2018-08,16425,25
-Peter Navarro,politics,2018-08,34223,2
-Lumileds,lighting,2018-08,3091,0
-Philips,company,2024-08,58831,6
-Eindhoven,place,2024-08,20817,3
-Signify N.V.,company,2024-08,5226,0
-Respironics,recall/product,2024-08,1344,0
-Hillhouse Investment,investor,2024-08,4801,0
-Gerard Philips,founder family,2024-08,3520,0
-Anton Philips,founder family,2024-08,2476,0
-Frits Philips,founder family,2024-08,2131,0
-Philips (family),founder family,2024-08,1190,0
-Feike Sijbesma,leadership,2024-08,1374,0
-Frans van Houten,leadership,2024-08,724,0
-Philishave,consumer product,2024-08,1309,0
-Philips Norelco,consumer product,2024-08,3322,0
-Magnavox,brand,2024-08,6801,1
-CD-i,product,2024-08,12474,0
-Compact disc,technology,2024-08,45923,20
-Cassette tape,technology,2024-08,34379,6
-Home appliance,category,2024-08,19095,2
-Health technology,category,2024-08,7515,0
-PSV Eindhoven,sponsor/partner,2024-08,89493,17
-ASML Holding,partner/peer,2024-08,54193,4
-NXP Semiconductors,partner/peer,2024-08,16085,13
-Exor (company),shareholder,2024-08,23926,2
-Grundig,competitor,2024-08,7808,13
-Sleep apnea,health condition,2024-08,46383,2
-CPAP,device,2024-08,14655,0
-Ventilator,device,2024-08,24230,2
-FDA,regulator,2024-08,40894,2
-ProPublica,media/investigation,2024-08,14432,6
-Peter Navarro,politics,2024-08,21739,3
-Lumileds,lighting,2024-08,1882,0
-Philips,company,2026-08,52015,10
-Eindhoven,place,2026-08,18550,1
-Signify N.V.,company,2026-08,4287,0
-Respironics,recall/product,2026-08,1831,0
-Hillhouse Investment,investor,2026-08,4395,0
-Gerard Philips,founder family,2026-08,3715,0
-Anton Philips,founder family,2026-08,2644,1
-Frits Philips,founder family,2026-08,1873,2
-Philips (family),founder family,2026-08,1134,1
-Feike Sijbesma,leadership,2026-08,1103,0
-Frans van Houten,leadership,2026-08,856,0
-Philishave,consumer product,2026-08,1113,1
-Philips Norelco,consumer product,2026-08,2247,1
-Magnavox,brand,2026-08,6275,2
-CD-i,product,2026-08,11958,4
-Compact disc,technology,2026-08,45010,11
-Cassette tape,technology,2026-08,31497,7
-Home appliance,category,2026-08,13489,1
-Health technology,category,2026-08,3580,5
-PSV Eindhoven,sponsor/partner,2026-08,93164,14
-ASML Holding,partner/peer,2026-08,51827,10
-NXP Semiconductors,partner/peer,2026-08,14760,4
-Exor (company),shareholder,2026-08,15890,0
-Grundig,competitor,2026-08,4813,0
-Sleep apnea,health condition,2026-08,29248,6
-CPAP,device,2026-08,8994,4
-Ventilator,device,2026-08,13894,1
-FDA,regulator,2026-08,38245,3
-ProPublica,media/investigation,2026-08,8001,3
-Peter Navarro,politics,2026-08,30307,3
-Lumileds,lighting,2026-08,1381,0
+keyword,group,month,views,edits,redirect_views
+Philips,company,2018-08,119352,4,1957
+Eindhoven,place,2018-08,24140,7,187
+Signify N.V.,company,2018-08,855,0,134
+Respironics,recall/product,2018-08,2402,3,128
+Hillhouse Investment,investor,2018-08,3449,0,2
+Gerard Philips,founder family,2018-08,3511,3,10
+Anton Philips,founder family,2018-08,1488,0,0
+Frits Philips,founder family,2018-08,1681,1,18
+Philips (family),founder family,2018-08,774,0,0
+Feike Sijbesma,leadership,2018-08,283,0,0
+Frans van Houten,leadership,2018-08,1726,0,0
+Philishave,consumer product,2018-08,1162,0,0
+Philips Norelco,consumer product,2018-08,2607,0,0
+Magnavox,brand,2018-08,6165,0,133
+CD-i,product,2018-08,11155,23,671
+Compact disc,technology,2018-08,45752,20,16093
+Cassette tape,technology,2018-08,34152,5,7783
+Home appliance,category,2018-08,17146,0,4816
+Health technology,category,2018-08,4935,16,2855
+PSV Eindhoven,sponsor/partner,2018-08,97422,34,438
+ASML Holding,partner/peer,2018-08,15158,1,26
+NXP Semiconductors,partner/peer,2018-08,19264,0,1600
+Exor (company),shareholder,2018-08,20927,3,129
+Grundig,competitor,2018-08,7512,5,72
+Sleep apnea,health condition,2018-08,80005,9,1255
+CPAP,device,2018-08,26836,1,3928
+Ventilator,device,2018-08,52176,1,2826
+FDA,regulator,2018-08,48104,1,13223
+ProPublica,media/investigation,2018-08,16425,25,420
+Peter Navarro,politics,2018-08,34223,2,203
+Lumileds,lighting,2018-08,3091,0,490
+Philips,company,2024-08,58831,6,1618
+Eindhoven,place,2024-08,20817,3,144
+Signify N.V.,company,2024-08,5226,0,80
+Respironics,recall/product,2024-08,1344,0,119
+Hillhouse Investment,investor,2024-08,4801,0,12
+Gerard Philips,founder family,2024-08,3520,0,0
+Anton Philips,founder family,2024-08,2476,0,0
+Frits Philips,founder family,2024-08,2131,0,24
+Philips (family),founder family,2024-08,1190,0,0
+Feike Sijbesma,leadership,2024-08,1374,0,0
+Frans van Houten,leadership,2024-08,724,0,0
+Philishave,consumer product,2024-08,1309,0,0
+Philips Norelco,consumer product,2024-08,3322,0,0
+Magnavox,brand,2024-08,6801,1,201
+CD-i,product,2024-08,12474,0,547
+Compact disc,technology,2024-08,45923,20,9003
+Cassette tape,technology,2024-08,34379,6,5813
+Home appliance,category,2024-08,19095,2,4334
+Health technology,category,2024-08,7515,0,1661
+PSV Eindhoven,sponsor/partner,2024-08,89493,17,254
+ASML Holding,partner/peer,2024-08,54193,4,180
+NXP Semiconductors,partner/peer,2024-08,16085,13,1840
+Exor (company),shareholder,2024-08,23926,2,63
+Grundig,competitor,2024-08,7808,13,57
+Sleep apnea,health condition,2024-08,46383,2,538
+CPAP,device,2024-08,14655,0,808
+Ventilator,device,2024-08,24230,2,2169
+FDA,regulator,2024-08,40894,2,9898
+ProPublica,media/investigation,2024-08,14432,6,852
+Peter Navarro,politics,2024-08,21739,3,328
+Lumileds,lighting,2024-08,1882,0,320
+Philips,company,2026-08,52015,10,1923
+Eindhoven,place,2026-08,18550,1,207
+Signify N.V.,company,2026-08,4287,0,111
+Respironics,recall/product,2026-08,1831,0,62
+Hillhouse Investment,investor,2026-08,4395,0,56
+Gerard Philips,founder family,2026-08,3715,0,26
+Anton Philips,founder family,2026-08,2644,1,0
+Frits Philips,founder family,2026-08,1873,2,21
+Philips (family),founder family,2026-08,1134,1,0
+Feike Sijbesma,leadership,2026-08,1103,0,0
+Frans van Houten,leadership,2026-08,856,0,0
+Philishave,consumer product,2026-08,1113,1,0
+Philips Norelco,consumer product,2026-08,2247,1,0
+Magnavox,brand,2026-08,6275,2,170
+CD-i,product,2026-08,11958,4,659
+Compact disc,technology,2026-08,45010,11,9041
+Cassette tape,technology,2026-08,31497,7,4604
+Home appliance,category,2026-08,13489,1,2787
+Health technology,category,2026-08,3580,5,1558
+PSV Eindhoven,sponsor/partner,2026-08,93164,14,424
+ASML Holding,partner/peer,2026-08,51827,10,783
+NXP Semiconductors,partner/peer,2026-08,14760,4,1475
+Exor (company),shareholder,2026-08,15890,0,163
+Grundig,competitor,2026-08,4813,0,93
+Sleep apnea,health condition,2026-08,29248,6,636
+CPAP,device,2026-08,8994,4,1937
+Ventilator,device,2026-08,13894,1,1511
+FDA,regulator,2026-08,38245,3,5167
+ProPublica,media/investigation,2026-08,8001,3,406
+Peter Navarro,politics,2026-08,30307,3,165
+Lumileds,lighting,2026-08,1381,0,360
