@@ -16,7 +16,7 @@ Run from the repository root:
 PYTHONPATH=. python samples/cross_period/run.py --output reports/cross_period.json
 ```
 
-The logic lives in `src/models/evaluate.py` (`cross_period_check`) and the placebo averaging in `src/models/critic.py` (`placebo_summary`). The training critic in `src/models/train.py` uses the same averaged placebo.
+The logic lives in `src/models/evaluate.py` (`cross_period_check`) and the placebo averaging in `src/models/critic.py` (`placebo_summary`). Training and CI use a stricter check, `review_cross_validated`. This sample keeps the older holdout rule, which random labels can pass, so do not read its verdict as proof of quality.
 
 Limits:
 - The dataset has 24 labelled posts, so each test half has 12. Results vary a lot with the split.

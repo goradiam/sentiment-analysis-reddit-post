@@ -1,6 +1,18 @@
 # Sentiment model review
 
-Reviewed 2026-12-28. Nothing in the model, API or dashboard was changed. Numbers come from `python -m samples.sentiment_review.run` (output in `samples/sentiment_review/results.json`), unless marked otherwise.
+Reviewed 2026-12-28.
+
+> **Update, same day: findings 3, 5 and 6 and part of 1 and 4 are fixed.** The text below describes the code as it was reviewed, and its line numbers refer to that version.
+>
+> - Accuracy now comes from repeated cross-validation with a range: 61% (42% to 78%). The saved model uses all posts.
+> - The gate compares the model with shuffled labels directly. On random labels it passes 12 of 200 runs (6%), down from about 1 in 4.
+> - VADER is the baseline to beat (62%). The model does not beat it, and the audit says so.
+> - The dashboard shows predictions made on unseen posts, accepts posts without labels, and marks the drift charts as teaching only.
+> - The API and dashboard warn when the model knows fewer than half of the words.
+>
+> **Not fixed, because they need real data:** missed complaints, negation and questions, and meaningless confidence.
+
+ Numbers come from `python -m samples.sentiment_review.run` (output in `samples/sentiment_review/results.json`), unless marked otherwise.
 
 ## Verdict
 
@@ -103,5 +115,5 @@ Labels must be made for this task. The Wikipedia counts measure attention, not f
 ## Limits of this review
 
 - Everything rests on the same 24 posts, so the 62% is uncertain too.
-- The VADER comparison was a one-off run with the `vaderSentiment` package and its standard cut-offs (0.05 either side of zero). It is not in the repository or in `results.json`.
+- The VADER comparison was a one-off run with the `vaderSentiment` package and its standard cut-offs (0.05 either side of zero). It is not in `results.json`. The baseline now in `src/models/baseline.py` gives the same 15 of 24.
 - The dashboard findings come from reading the code, not from using the app.

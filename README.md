@@ -15,10 +15,10 @@ Build the project in layers so students can see how a data science notebook beco
 3. **Start with reliable data**: use the labeled static dataset in `data/static/` so every student can run the lesson without API credentials, network access, or rate limits.
 4. **Engineer the NLP pipeline**: validate text, normalize URLs/mentions/hashtags, and create text-shape features.
 5. **Train a baseline**: use TF-IDF plus logistic regression because it is fast, explainable, and appropriate for teaching.
-6. **Evaluate honestly**: use a stratified holdout, accuracy, macro F1, a confusion matrix, and per-class precision/recall.
+6. **Evaluate honestly**: use repeated cross-validation, a likely range, a word-list baseline, a confusion matrix, and recall per class.
 7. **Explain and monitor**: show signed term weights, a word cloud, data drift, and model prediction drift.
 8. **Serve the model**: add FastAPI routes and Swagger so students can call the model as an API.
-9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the four teaching tabs.
+9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the five teaching tabs.
 10. **Automate delivery**: use GitHub Actions for checkout, Pylint, pytest reports, model training, Docker builds, and tagged releases.
 11. **Deploy**: push the project through GitHub Actions and deploy the Streamlit dashboard from the GitHub repository.
 
@@ -31,7 +31,7 @@ socialpulse-ai/
 ├── requirements.txt                   # Local, CI, and Streamlit Cloud dependencies
 ├── requirements-api.txt               # FastAPI container dependency set
 ├── requirements-dashboard.txt         # Streamlit container dependency set
-├── app.py                             # Four-tab Streamlit dashboard
+├── app.py                             # Five-tab Streamlit dashboard
 ├── api/
 │   ├── __init__.py
 │   ├── main.py                        # FastAPI application and Swagger setup
@@ -50,7 +50,9 @@ socialpulse-ai/
 │   │   └── text_features.py           # Text-shape features
 │   ├── models/
 │   │   ├── __init__.py
-│   │   ├── critic.py                  # Placebo check and model verdict
+│   │   ├── baseline.py                # VADER word-list baseline
+│   │   ├── critic.py                  # Model verdict rules
+│   │   ├── crossval.py                # Cross-validated scores with a range
 │   │   ├── train.py                   # TF-IDF / logistic regression training
 │   │   └── predict.py                 # Reusable prediction function
 │   └── monitoring/
@@ -59,7 +61,8 @@ socialpulse-ai/
 │       └── metrics.py                 # Prometheus counters
 ├── data/
 │   └── static/
-│       └── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+│       ├── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+│       └── wikipedia_attention.csv    # Real Wikipedia page views and edits per topic
 ├── artifacts/
 │   └── .gitkeep                       # Generated model files are ignored
 ├── tests/
@@ -83,7 +86,7 @@ socialpulse-ai/
     └── cd.yml                         # Tagged GHCR and GitHub Release deployment
 ```
 
-Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The static teaching dataset is the only data file that needs to be committed.
+Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The files in `data/static/` are the only data the app needs.
 
 ### Suggested classroom sequence
 
@@ -180,7 +183,20 @@ This version does not call the Reddit API. The project uses the bundled static d
 python -m src.data.ingestion --static --output data/raw/philips_social.csv
 ```
 
-It contains realistic Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
+It contains 24 invented, Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
+
+### Wikipedia attention data
+
+`data/static/wikipedia_attention.csv` holds real data built from Wikipedia: monthly page views and edit counts for 31 Philips-related topics in August 2018, 2024 and 2026. The dashboard shows it in tab 5. Rebuild it with `python -m samples.validation.build_attention`.
+
+It answers a different question from the sentiment model:
+
+| Question | Data |
+|---|---|
+| **What** are people paying attention to? | Wikipedia page views (real) |
+| **How** do people feel about it? | Reddit posts with labels (only 24 invented examples so far) |
+
+Page views are not sentiment labels, so they are not used to train the model. How the counts were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`.
 
 ## Input screening
 
@@ -204,7 +220,17 @@ python -m src.models.train --input data/raw/philips_social.csv --output artifact
 pytest
 ```
 
-Training also writes `artifacts/audit.json`: the metrics, a placebo check (the same model trained on shuffled labels), and a verdict of `not_satisfactory`, `satisfactory_with_caveats`, or `fully_satisfactory`. Small datasets usually get a caveat because the test split has few rows per class.
+Training scores the model with repeated cross-validation, then saves a model fitted on every labelled post. On the bundled 24 posts it is right about **61%** of the time, with a likely range of **42% to 78%**. VADER, a free word list that needs no training, gets 62%. Treat the model as a teaching demo.
+
+`artifacts/audit.json` holds the full scores and a verdict, which CI checks:
+
+| Verdict | Meaning |
+|---|---|
+| `not_satisfactory` | No better than the biggest class, or than shuffled labels. CI fails |
+| `satisfactory_with_caveats` | Some real signal, but too few posts, no better than VADER, or too many negative posts missed. The bundled data gets this |
+| `fully_satisfactory` | Passes every check, on at least 300 labelled posts |
+
+See `docs/SENTIMENT_MODEL_REVIEW.md` for the reasons.
 
 The Streamlit dashboard documents the EDA, model evaluation, drift, explainability, and NLP interpretation in one classroom-friendly interface.
 
