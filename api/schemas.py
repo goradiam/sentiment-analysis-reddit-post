@@ -13,3 +13,5 @@ class PredictionResponse(BaseModel):
     text: str
     sentiment: str
     confidence: float
+    known_word_share: float
+    warning: str | None = None

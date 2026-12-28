@@ -38,7 +38,7 @@ def score(truth, predicted) -> tuple[float, float]:
 
 
 def one_split(x, y, seed: int) -> dict:
-    """The training script's own procedure, with a different split seed."""
+    """The training procedure and gate rule as reviewed (since replaced), with a different split seed."""
     a, b, ya, yb = train_test_split(x, y, test_size=0.25, random_state=seed, stratify=y)
     accuracy, macro = score(yb, build_model().fit(a, ya).predict(b))
     placebo = placebo_summary(build_model, a, ya, b, yb)

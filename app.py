@@ -3,15 +3,15 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 import streamlit as st
-from sklearn.base import clone
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.model_selection import train_test_split
 from wordcloud import STOPWORDS, WordCloud
 
 from src.data.preprocessing import preprocess
 from src.data.prompt_guard import PromptRejected, validate_prompt
+from src.data.validation import validate_frame
+from src.models.baseline import word_list_accuracy
+from src.models.crossval import cross_validate, held_out_predictions
 from src.models.predict import load_model, predict
-from src.models.train import train_model
+from src.models.train import build_model, train_model
 from src.monitoring.drift import data_drift, model_drift
 
 st.set_page_config(page_title="SocialPulse AI Lab", page_icon="📊", layout="wide")
@@ -24,11 +24,23 @@ h1, h2, h3 { color: #173b35; }
 """, unsafe_allow_html=True)
 
 
+MIN_DRIFT_ROWS = 50  # per period; below this a drift chart is mostly noise
+
+
+@st.cache_data(show_spinner="Checking the model on posts it has not seen...")
+def evaluate_labelled(texts: list[str], cleaned: list[str], labels: list[str]) -> dict:
+    """Cross-validated scores and held-out predictions for labelled posts."""
+    predicted, confidence = held_out_predictions(build_model, cleaned, labels)
+    return {"scores": cross_validate(build_model, cleaned, labels, permutations=0),
+            "word_list": word_list_accuracy(texts, labels),
+            "predicted": predicted.tolist(), "confidence": confidence.tolist()}
+
+
 def chart_sentiment_counts(frame: pd.DataFrame) -> None:
-    counts = frame["sentiment"].value_counts().reindex(["positive", "neutral", "negative"], fill_value=0)
+    counts = frame["predicted_sentiment"].value_counts().reindex(["positive", "neutral", "negative"], fill_value=0)
     fig, axis = plt.subplots(figsize=(7, 3.5))
     bars = axis.bar(counts.index.str.title(), counts.values, color=["#0e7c66", "#e0a458", "#c94c4c"])
-    axis.set_title("Labeled Reddit posts by sentiment")
+    axis.set_title("Posts by predicted sentiment")
     axis.set_xlabel("Sentiment class")
     axis.set_ylabel("Number of posts")
     axis.grid(axis="y", alpha=0.25)
@@ -51,19 +63,33 @@ if not data_path.exists():
     data_path = static_path
 if not model_path.exists() and data_path.exists():
     with st.spinner("Preparing the classroom model from the bundled Reddit dataset..."):
-        train_model(pd.read_csv(data_path), model_path)
+        training = pd.read_csv(data_path)
+        train_model(training if "sentiment" in training else pd.read_csv(static_path), model_path)
 if not model_path.exists() or not data_path.exists():
     st.error("No dataset is available. Run `python -m src.data.ingestion --static` first.")
     st.stop()
 
 model = load_model(model_path)
 data = preprocess(pd.read_csv(data_path))
-if "sentiment" not in data:
-    st.error("The dataset needs a sentiment column for this dashboard.")
-    st.stop()
-
-data["predicted_sentiment"] = model.predict(data["text_clean"])
-data["confidence"] = model.predict_proba(data["text_clean"]).max(axis=1)
+labelled = "sentiment" in data and bool(data["sentiment"].notna().all())
+data = validate_frame(data, require_labels=labelled)
+if labelled:
+    # The saved model has seen these posts, so show predictions made without them.
+    evaluation = evaluate_labelled(data["text"].tolist(), data["text_clean"].tolist(), data["sentiment"].tolist())
+    data["predicted_sentiment"], data["confidence"] = evaluation["predicted"], evaluation["confidence"]
+    scores = evaluation["scores"]
+    st.warning(
+        f"Teaching demo. On posts it has not seen, the model is right about {scores['accuracy']:.0%} of the time "
+        f"(likely range {scores['accuracy_low']:.0%} to {scores['accuracy_high']:.0%}, from {scores['rows']} posts). "
+        "Do not use it to judge real opinion."
+    )
+else:
+    evaluation = None
+    data["predicted_sentiment"] = model.predict(data["text_clean"])
+    data["confidence"] = model.predict_proba(data["text_clean"]).max(axis=1)
+    st.warning("These posts have no labels, so the accuracy of the predictions below is unknown.")
+if "created_at" in data:
+    data = data.sort_values("created_at", kind="stable").reset_index(drop=True)
 reference = data.iloc[: max(1, len(data) // 2)].copy()
 current = data.iloc[max(1, len(data) // 2):].copy()
 reference_predictions = pd.Series(reference["predicted_sentiment"])
@@ -75,22 +101,22 @@ tab_prediction, tab_model, tab_data, tab_features = st.tabs([
 
 with tab_prediction:
     st.subheader("Executive snapshot")
-    positive_share = (data["sentiment"] == "positive").mean()
-    negative_share = (data["sentiment"] == "negative").mean()
+    positive_share = (data["predicted_sentiment"] == "positive").mean()
+    negative_share = (data["predicted_sentiment"] == "negative").mean()
     average_confidence = data["confidence"].mean()
     first, second, third, fourth = st.columns(4)
     with first: metric_card("Posts analyzed", f"{len(data):,}", "Rows in the current Reddit dataset")
-    with second: metric_card("Positive share", f"{positive_share:.1%}", "Share of labeled posts marked positive")
-    with third: metric_card("Negative share", f"{negative_share:.1%}", "Share of labeled posts marked negative")
-    with fourth: metric_card("Avg. confidence", f"{average_confidence:.1%}", "Mean probability of the predicted class")
+    with second: metric_card("Predicted positive", f"{positive_share:.0%}", "Share of posts the model calls positive")
+    with third: metric_card("Predicted negative", f"{negative_share:.0%}", "Share of posts the model calls negative")
+    with fourth: metric_card("Avg. confidence", f"{average_confidence:.0%}", "Mean probability of the predicted class. A three-way guess would be 33%")
     left, right = st.columns([1.2, 1])
     with left:
         chart_sentiment_counts(data)
     with right:
         st.subheader("View posts")
         sentiment_filter = st.multiselect("Sentiment filter", ["positive", "neutral", "negative"], default=["positive", "neutral", "negative"])
-        visible = data[data["sentiment"].isin(sentiment_filter)]
-        columns = [column for column in ["text", "sentiment", "confidence", "subreddit", "score", "permalink"] if column in visible]
+        visible = data[data["predicted_sentiment"].isin(sentiment_filter)]
+        columns = [column for column in ["text", "predicted_sentiment", "sentiment", "confidence", "subreddit", "score", "permalink"] if column in visible]
         st.dataframe(visible[columns].head(30), use_container_width=True, hide_index=True)
     st.divider()
     st.subheader("Try a new Reddit post")
@@ -104,42 +130,32 @@ with tab_prediction:
             result = predict(cleaned_text, model=model)
             first, second = st.columns(2)
             first.metric("Predicted sentiment", result["sentiment"].title())
-            second.metric("Confidence", f"{result['confidence']:.1%}")
+            second.metric("Confidence", f"{result['confidence']:.0%}")
+            if result["warning"]:
+                st.warning(result["warning"])
 
 with tab_model:
     st.subheader("Model evaluation")
-    st.write("Metrics are calculated on a stratified holdout set, not on the data used to fit the model.")
-    train_text, test_text, train_label, test_label = train_test_split(
-        data["text_clean"], data["sentiment"], test_size=0.25, random_state=42, stratify=data["sentiment"]
-    )
-    evaluation_model = clone(model).fit(train_text, train_label)
-    predictions = evaluation_model.predict(test_text)
-    report = classification_report(test_label, predictions, output_dict=True, zero_division=0)
-    first, second, third = st.columns(3)
-    with first: metric_card("Accuracy", f"{accuracy_score(test_label, predictions):.1%}", "Correct predictions divided by holdout rows")
-    with second: metric_card("Macro F1", f"{f1_score(test_label, predictions, average='macro'):.1%}", "Average F1 across sentiment classes")
-    with third: metric_card("Holdout rows", f"{len(test_label)}", "Rows reserved for evaluation")
-    left, right = st.columns(2)
-    with left:
-        matrix = confusion_matrix(test_label, predictions, labels=evaluation_model.classes_)
-        fig, axis = plt.subplots(figsize=(5, 4))
-        sns.heatmap(matrix, annot=True, fmt="d", cmap="Greens", cbar=False, ax=axis,
-                    xticklabels=[label.title() for label in evaluation_model.classes_],
-                    yticklabels=[label.title() for label in evaluation_model.classes_])
-        axis.set_title("Holdout confusion matrix")
+    if evaluation is None:
+        st.info("Add a sentiment column with labels to measure accuracy.")
+    else:
+        st.write("Every post is scored by models that did not train on it, repeated 20 times and averaged.")
+        first, second, third, fourth = st.columns(4)
+        with first: metric_card("Accuracy", f"{scores['accuracy']:.0%}", "Average share of correct predictions")
+        with second: metric_card("Likely range", f"{scores['accuracy_low']:.0%} to {scores['accuracy_high']:.0%}", "Approximate 95% range for this number of posts")
+        with third: metric_card("Word-list baseline", f"{evaluation['word_list']:.0%}", "VADER, which needs no training. The model should beat this")
+        with fourth: metric_card("Negative posts found", f"{scores['recall_by_class'].get('negative', 0):.0%}", "Share of truly negative posts called negative")
+        names = [name.title() for name in scores["classes"]]
+        fig, axis = plt.subplots(figsize=(6, 3.5))
+        sns.heatmap(pd.DataFrame(scores["confusion_share"]), annot=True, fmt=".0%", cmap="Greens", cbar=False,
+                    vmin=0, vmax=1, ax=axis, xticklabels=names, yticklabels=names)
+        axis.set_title("Where posts of each true class end up")
         axis.set_xlabel("Predicted sentiment")
         axis.set_ylabel("Actual sentiment")
         fig.tight_layout(); st.pyplot(fig, clear_figure=True)
-    with right:
-        per_class = pd.DataFrame(report).T.loc[[label for label in evaluation_model.classes_], ["precision", "recall", "f1-score"]]
-        fig, axis = plt.subplots(figsize=(6, 4))
-        per_class.plot.bar(ax=axis, color=["#0e7c66", "#e0a458", "#c94c4c"])
-        axis.set_title("Precision, recall, and F1 by class")
-        axis.set_xlabel("Sentiment class")
-        axis.set_ylabel("Score (0 to 1)")
-        axis.set_ylim(0, 1.05); axis.tick_params(axis="x", rotation=0); axis.legend(title="Metric")
-        fig.tight_layout(); st.pyplot(fig, clear_figure=True)
     st.subheader("Model drift")
+    if len(reference) < MIN_DRIFT_ROWS:
+        st.info(f"Shown for teaching only: each period has about {len(reference)} posts, too few to show real drift.")
     drift = model_drift(reference_predictions, current_predictions)
     drift_frame = pd.DataFrame({"Reference period": drift["reference_distribution"], "Current period": drift["current_distribution"]}).fillna(0).reindex(["positive", "neutral", "negative"])
     fig, axis = plt.subplots(figsize=(8, 3.5))
@@ -152,6 +168,8 @@ with tab_model:
 with tab_data:
     st.subheader("Data drift monitoring")
     st.write("The Kolmogorov-Smirnov test compares text-shape distributions between reference and current posts. A p-value below 0.05 is a drift signal.")
+    if len(reference) < MIN_DRIFT_ROWS:
+        st.info(f"Shown for teaching only: each period has about {len(reference)} posts, too few to show real drift.")
     results = data_drift(reference, current)
     drift_frame = pd.DataFrame(results).T
     drift_frame["status"] = drift_frame["drifted"].map({True: "Drift signal", False: "Stable"})

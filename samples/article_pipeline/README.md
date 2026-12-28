@@ -3,7 +3,7 @@
 Sample code inspired by the Netflix write-up on an agentic workflow for observational causal inference (InfoQ, 18 Aug 2026). It keeps the article's structure and drops the LLM.
 
 - **Actor:** proposes four TF-IDF settings (unigrams vs bigrams, two vocabulary sizes) and fits a logistic regression for each.
-- **Critic:** audits every run with the placebo check (shuffled labels) and the verdict rules in `src/models/critic.py`.
+- **Critic:** audits every run with repeated cross-validation, a shuffled-label test and the verdict rules in `src/models/critic.py`.
 - **Selection:** the best run is the highest verdict, then the highest macro F1. The full record is written to a JSON file.
 
 Run from the repository root:
@@ -14,7 +14,7 @@ PYTHONPATH=. python samples/article_pipeline/run_sample.py --output reports/samp
 
 ## What it shows on the bundled data
 
-All four specs get the same macro F1 (0.82) and the same verdict (`satisfactory_with_caveats`). The 24-row dataset is too small to separate these settings, so the loop picks the first candidate. That is the expected result here and a reason to prefer more labelled data before tuning.
+All four specs get the same verdict (`satisfactory_with_caveats`), with cross-validated macro F1 from 0.56 to 0.66. Single words score highest, so the loop picks that candidate. With 24 rows these gaps are well within the noise, so they are not a reason to change the model.
 
 ## Limits
 

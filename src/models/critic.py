@@ -3,6 +3,9 @@
 Inspired by process audits for agentic analysis: instead of trusting one metric,
 the run is checked against a placebo (shuffled labels) and simple sanity rules,
 and the result is written as an audit record next to the model.
+
+Training and CI use review_cross_validated(). The older review() scores a single holdout and is
+kept only for the cross-period sample: on 24 posts it passed about 1 in 4 runs with random labels.
 """
 from __future__ import annotations
 from collections.abc import Callable
@@ -59,3 +62,32 @@ def review(accuracy: float, macro_f1: float, placebo_f1: float, y_test, samples:
         "checks": checks,
         "verdict": verdict,
     }
+
+
+# --- the gate used by training and CI ---------------------------------------------------
+
+MAX_P_VALUE = 0.05
+MIN_GATE_ROWS = 300  # accuracy is then known to about 5 points either way
+MIN_GATE_ROWS_PER_CLASS = 50
+MIN_NEGATIVE_RECALL = 0.70
+
+
+def review_cross_validated(result: dict, labels, word_list_accuracy: float) -> dict:
+    """Verdict from cross_validate(). Hard checks decide 'not_satisfactory'; soft checks add caveats."""
+    counts = pd.Series(np.asarray(labels)).value_counts()
+    majority = float(counts.max() / counts.sum())
+    p_value = result["p_value"]
+    checks = {
+        "beats_majority_baseline": bool(result["accuracy"] > majority),
+        "better_than_shuffled_labels": bool(p_value is not None and p_value <= MAX_P_VALUE),
+        "beats_word_list_baseline": bool(result["accuracy"] > word_list_accuracy),
+        "finds_most_negative_posts": bool(result["recall_by_class"].get("negative", 0) >= MIN_NEGATIVE_RECALL),
+        "enough_rows": bool(result["rows"] >= MIN_GATE_ROWS),
+        "enough_rows_per_class": bool(counts.min() >= MIN_GATE_ROWS_PER_CLASS),
+    }
+    if not (checks["beats_majority_baseline"] and checks["better_than_shuffled_labels"]):
+        verdict = "not_satisfactory"
+    else:
+        verdict = "fully_satisfactory" if all(checks.values()) else "satisfactory_with_caveats"
+    return {"majority_baseline_accuracy": majority, "word_list_accuracy": word_list_accuracy,
+            "checks": checks, "verdict": verdict}

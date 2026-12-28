@@ -9,7 +9,7 @@ from src.models.critic import VERDICTS  # noqa: E402
 
 
 def test_sample_loop_audits_every_candidate():
-    runs = run_candidates(demo_frame())
+    runs = run_candidates(demo_frame(), permutations=3)
     assert len(runs) == len(CANDIDATE_SPECS)
     assert all(run["verdict"] in VERDICTS for run in runs)
 

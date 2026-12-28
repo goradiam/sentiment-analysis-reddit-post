@@ -27,7 +27,7 @@ def main() -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(record, indent=2), encoding="utf-8")
     for run in runs:
-        print(f"{run['spec']}  macro_f1={run['macro_f1']:.3f}  placebo={run['placebo_macro_f1']:.3f}  {run['verdict']}")
+        print(f"{run['spec']}  macro_f1={run['macro_f1']:.3f}  p={run['p_value']:.2f}  {run['verdict']}")
     print(f"best: {best['spec']} -> {best['verdict']}")
 
 
