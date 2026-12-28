@@ -30,8 +30,8 @@ Everything in `data/static/` is real:
 
 | File | What it holds | How to rebuild it |
 |---|---|---|
-| `wikipedia_attention.csv` | Page views and edits for 31 topics in August 2018, 2024 and 2026 | `python -m samples.validation.build_attention` |
-| `wikipedia_trends.csv` | Monthly page views from January 2018 to November 2026, without known bots, scaled to total Wikipedia traffic | `python -m samples.validation.pageview_trends --fetch` |
+| `wikipedia_attention.csv` | Page views and edits for 31 topics in August 2018, 2024 and 2026. Views through other names for an article are in their own column, `redirect_views` | `python -m samples.validation.build_attention` |
+| `wikipedia_trends.csv` | Monthly page views from January 2018 to November 2026, without known bots, scaled to total Wikipedia traffic. Includes views through other names | `python -m samples.validation.pageview_trends --fetch` |
 | `wikipedia_peak_notes.csv` | What is known about the largest peaks | Written by hand; evidence in `samples/validation/PEAKS.md` |
 
 How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas not used yet: `docs/UNUSED_WIKIPEDIA_METHODS.md`.

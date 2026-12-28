@@ -78,6 +78,13 @@ def test_wikipedia_table_matches_the_committed_results():
     assert len(saved) == 93 and saved.to_dict("records") == rows()
 
 
+def test_monthly_table_shows_views_including_other_names(workdir):
+    saved = pd.read_csv(ROOT / "data" / "static" / "wikipedia_attention.csv")
+    fda = saved[(saved["keyword"] == "FDA") & (saved["month"] == "2026-08")].iloc[0]
+    assert fda["redirect_views"] > 0
+    assert _run(workdir).dataframe[-1].value.loc["FDA", "2026-08"] == fda["views"] + fda["redirect_views"]
+
+
 def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     notes = pd.read_csv(ROOT / "data" / "static" / "wikipedia_peak_notes.csv", keep_default_na=False)
     trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")
@@ -88,7 +95,8 @@ def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     assert any("June 2020 (likely cause)" in item.value for item in app.markdown)
 
 
-def test_signify_chart_says_its_article_is_new(workdir):
+@pytest.mark.parametrize("topic, created", [("Signify N.V.", "26 January 2021"), ("Feike Sijbesma", "16 March 2018")])
+def test_chart_says_when_its_article_is_new(workdir, topic, created):
     app = _run(workdir)
-    next(box for box in app.multiselect if box.label == "Topics to compare").set_value(["Signify N.V."]).run()
-    assert not app.exception and any("created on 26 January 2021" in item.value for item in app.markdown)
+    next(box for box in app.multiselect if box.label == "Topics to compare").set_value([topic]).run()
+    assert not app.exception and any(f"created on {created}" in item.value for item in app.markdown)

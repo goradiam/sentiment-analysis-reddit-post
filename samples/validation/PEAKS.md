@@ -44,6 +44,10 @@ Taken together, people in India were probably checking whether Philips is a Chin
 
 Wikipedia's log shows "Signify (company)" was created on 26 January 2021 and moved to "Signify N.V." on 13 September 2022. "Philips Lighting" was only a redirect before that. The jump is not growing interest.
 
+## Feike Sijbesma, March 2018: the article is new
+
+The page history shows a redirect to "DSM (company)" from 22 May 2016. It became an article on 16 March 2018. The rise in the first months of 2018 is not growing interest.
+
 ## Sources and limits
 
 - Daily views: Wikimedia pageviews API, `agent=user`.

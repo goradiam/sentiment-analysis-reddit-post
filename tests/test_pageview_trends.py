@@ -22,6 +22,14 @@ def test_missing_months_are_left_out_and_titles_are_summed(monkeypatch):
     assert found == [("2018-01", 4, 4.0), ("2018-02", 8, 4.0)]
 
 
+def test_redirect_views_are_added_only_where_the_article_has_data(monkeypatch):
+    monkeypatch.setattr(trends, "titles", lambda: {"Philips": ["New"]})
+    monkeypatch.setattr(trends, "months", lambda: ["2018-01", "2018-02"])
+    raw = {"user": {"total": {"2018-01": 1_000_000, "2018-02": 1_000_000}, "titles": {"New": {"2018-02": 5}}}}
+    found = trends.rows(raw, redirects={"Philips": {"2018-01": 9, "2018-02": 2}})
+    assert [(r["month"], r["views"], r["per_million"]) for r in found] == [("2018-02", 7, 7.0)]
+
+
 def test_totals_wait_when_rate_limited():
     headers, waits, calls = Message(), [], []
     headers["Retry-After"] = "12"
@@ -39,9 +47,11 @@ def test_totals_wait_when_rate_limited():
 def test_saved_table_matches_the_raw_data_and_the_august_results():
     saved = pd.read_csv(trends.OUTPUT)
     raw = json.loads(trends.RAW.read_text(encoding="utf-8"))
-    assert saved.to_dict("records") == trends.rows(raw)
+    assert saved.to_dict("records") == trends.saved_rows()
+    plain = pd.DataFrame(trends.rows(raw))
     everything = pd.DataFrame(trends.rows(raw, "all-agents"))
-    assert len(saved) == len(everything) and (saved["views"] <= everything["views"]).all()
+    assert len(saved) == len(plain) == len(everything)
+    assert (plain["views"] <= everything["views"]).all() and (plain["views"] <= saved["views"]).all()
     augusts = pd.read_csv("data/static/wikipedia_attention.csv").merge(everything, on=["keyword", "month"])
     assert len(augusts) == 93
     assert (augusts["views_x"] == augusts["views_y"]).all()
