@@ -8,6 +8,8 @@ A view through an old or alternative name counts for the topic, unless
 - the name was an article of its own for a week or more since January 2018, so that some of its
   views were for a different page.
 
+Months in which a name led to a different article are left out; `redirect_targets.py` finds them.
+
 Names with fewer than 500 views since 2018 are added without the second check. Together they are
 under 0.4% of any topic's views.
 """
@@ -89,8 +91,11 @@ def saved_counted() -> dict[str, list[str]]:
 
 def redirect_views(all_agents: bool = False) -> dict[str, dict[str, int]]:
     """Views to add per topic and month, with bots for the monthly table and without them for the trends."""
-    views = _load(ALL_AGENTS if all_agents else VIEWS)
-    return {topic: by_month(names, views) for topic, names in saved_counted().items()}
+    from samples.validation.redirect_targets import misdirected, was_away  # it imports this module
+    views, away = _load(ALL_AGENTS if all_agents else VIEWS), misdirected()
+    return {topic: by_month(names, {name: {month: v for month, v in views.get(name, {}).items()
+                                           if not was_away(month, away.get(topic, {}).get(name, []))} for name in names})
+            for topic, names in saved_counted().items()}
 
 
 def check_history() -> None:

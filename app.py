@@ -58,27 +58,29 @@ if not attention_path.exists():
     st.info("The Wikipedia table is missing. Run `python -m samples.validation.build_attention`.")
 else:
     attention = pd.read_csv(attention_path)
-    attention["views"] += attention["redirect_views"]
+    attention["views"] += attention["redirect_views"] - attention["misdirected_views"]
+    attention["views"] = attention["views"].where(attention["views"] > 0)  # no article yet: blank, not zero
     months = sorted(attention["month"].unique())
     groups = st.multiselect("Topic groups", sorted(attention["group"].unique()), default=None,
                             placeholder="All groups")
     if groups:
         attention = attention[attention["group"].isin(groups)]
     month = st.selectbox("Month", months, index=len(months) - 1)
-    chosen = attention[attention["month"] == month].nlargest(15, "views").sort_values("views")
+    chosen = attention[attention["month"] == month].dropna(subset=["views"]).nlargest(15, "views").sort_values("views")
     fig, axis = plt.subplots(figsize=(9, max(2.0, 0.4 * len(chosen) + 1)))
     bars = axis.barh(chosen["keyword"], chosen["views"], color="#0e7c66")
-    axis.bar_label(bars, labels=[f"{value:,}" for value in chosen["views"]], padding=3)
+    axis.bar_label(bars, labels=[f"{value:,.0f}" for value in chosen["views"]], padding=3)
     axis.set_title(f"Most-read topics, {month}")
     axis.set_xlabel("Page views in the month")
     axis.margins(x=0.12); fig.tight_layout(); st.pyplot(fig, clear_figure=True)
     table = attention.pivot(index="keyword", columns="month", values="views").sort_values(months[-1], ascending=False)
     st.write("Views by month")
-    st.dataframe(table.style.format("{:,.0f}"), use_container_width=True)
+    st.dataframe(table.style.format("{:,.0f}", na_rep="–"), use_container_width=True)
     st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
                "traffic and include bots, so compare topics within a month rather than one topic across months. "
                "Views through other names for an article, such as FDA, are included. "
-               "Signify's article did not exist before January 2021. "
+               "Months in which a name led to a different article are left out. "
+               "Signify is blank for 2018 because its article did not exist before January 2021. "
                "Source: Wikimedia pageviews (CC0).")
 if trends_path.exists():
     st.divider()
@@ -92,5 +94,5 @@ if trends_path.exists():
     st.caption("Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "
-               "Old titles and other names for an article are added together. "
+               "Old titles and other names for an article are added together, except in months when a name led to a different article. "
                "A peak shows that people looked, not why; only the numbered ones have been looked into. Source: Wikimedia pageviews (CC0).")

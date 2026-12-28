@@ -1,0 +1,541 @@
+{
+"ASML": [
+{
+"action": "delete",
+"date": "2018-05-24",
+"page": 2875651,
+"to": null
+},
+{
+"action": "restore",
+"date": "2018-05-24",
+"page": 2875651,
+"to": null
+},
+{
+"action": "move",
+"date": "2018-05-24",
+"page": 2875651,
+"to": "ASML_Holding"
+},
+{
+"action": "restore",
+"date": "2018-05-24",
+"page": 57504089,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2026-03-28",
+"page": 57504089,
+"to": "ASML_(disambiguation)"
+},
+{
+"action": "delete_redir2",
+"date": "2026-03-28",
+"page": 82813495,
+"to": null
+}
+],
+"ASML_Holding": [
+{
+"action": "delete",
+"date": "2018-05-24",
+"page": 5365122,
+"to": null
+},
+{
+"action": "restore",
+"date": "2018-05-24",
+"page": 2875651,
+"to": null
+},
+{
+"action": "move",
+"date": "2026-03-28",
+"page": 2875651,
+"to": "ASML"
+}
+],
+"ASML_Holding_N.V.": [],
+"ASM_Lithography": [],
+"American_Food_and_Drug_Administration": [],
+"Anton_Philips": [],
+"Artificial_respirator": [],
+"Asml": [],
+"Assisted_Breathing": [],
+"Assisted_ventilation": [],
+"Audio_Cassette": [],
+"Audio_casette": [],
+"Audio_cassette": [],
+"Audio_cassette_tape": [],
+"Audio_cassettes": [],
+"Audiocassette": [],
+"Auto-reverse": [],
+"Autoreverse": [],
+"Biphasic_Cuirass_Ventilation": [],
+"Breathing_machine": [],
+"Bureau_of_Chemistry": [],
+"C-PAP": [],
+"C-cassette": [],
+"C.d.": [],
+"CD": [],
+"CD-I": [],
+"CD-Interactive": [],
+"CD-i": [
+{
+"action": "move",
+"date": "2019-10-24",
+"page": 34968143,
+"to": "Draft:Move/Philips_CD-i"
+}
+],
+"CDi": [],
+"CDs": [],
+"CPAP": [
+{
+"action": "delete",
+"date": "2020-03-29",
+"page": 511683,
+"to": null
+},
+{
+"action": "restore",
+"date": "2020-03-29",
+"page": 511683,
+"to": null
+},
+{
+"action": "delete",
+"date": "2020-03-29",
+"page": 511683,
+"to": null
+},
+{
+"action": "restore",
+"date": "2020-03-29",
+"page": 511683,
+"to": null
+},
+{
+"action": "move",
+"date": "2020-03-29",
+"page": 511683,
+"to": "CPAP_(disambiguation)"
+},
+{
+"action": "restore",
+"date": "2020-03-29",
+"page": 63511252,
+"to": null
+}
+],
+"CPAP_machine": [],
+"CPAP_machines": [],
+"C_D": [],
+"Casette_tape": [],
+"Cassete_tape": [],
+"Cassette-tape_recorder": [],
+"Cassette_Tape": [],
+"Cassette_tape": [
+{
+"action": "move",
+"date": "2018-11-04",
+"page": 144764,
+"to": "Compact_casette"
+},
+{
+"action": "move_redir",
+"date": "2020-03-12",
+"page": 65880,
+"to": "Compact_Cassette"
+},
+{
+"action": "delete_redir",
+"date": "2020-03-16",
+"page": 63358730,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2020-04-06",
+"page": 65880,
+"to": "Compact_Cassette"
+},
+{
+"action": "delete_redir",
+"date": "2020-04-06",
+"page": 63578348,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2020-04-25",
+"page": 65880,
+"to": "Compact_Cassette"
+},
+{
+"action": "delete_redir",
+"date": "2020-04-25",
+"page": 63769930,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2025-02-25",
+"page": 65880,
+"to": "Compact_Cassette"
+},
+{
+"action": "delete",
+"date": "2025-05-07",
+"page": 79321198,
+"to": null
+}
+],
+"Cassette_tape_recorder": [],
+"Cassette_tapes": [],
+"Cd": [],
+"Cd-i": [],
+"Color_Kinetics": [],
+"Compact_Audio_Cassette": [],
+"Compact_Casette": [],
+"Compact_Cassette": [
+{
+"action": "move",
+"date": "2018-11-04",
+"page": 65880,
+"to": "Cassette_tape"
+},
+{
+"action": "delete_redir",
+"date": "2020-03-12",
+"page": 58963726,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2020-03-16",
+"page": 65880,
+"to": "Cassette_tape"
+},
+{
+"action": "delete_redir",
+"date": "2020-04-06",
+"page": 63388333,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2020-04-06",
+"page": 65880,
+"to": "Cassette_tape"
+},
+{
+"action": "delete_redir",
+"date": "2020-04-25",
+"page": 63579901,
+"to": null
+},
+{
+"action": "move_redir",
+"date": "2020-04-25",
+"page": 65880,
+"to": "Cassette_tape"
+},
+{
+"action": "delete_redir",
+"date": "2025-02-25",
+"page": 63771072,
+"to": null
+},
+{
+"action": "move",
+"date": "2025-05-07",
+"page": 65880,
+"to": "Cassette_tape"
+}
+],
+"Compact_Disc": [],
+"Compact_Disc_Interactive": [],
+"Compact_Discs": [],
+"Compact_Disk": [],
+"Compact_Disks": [],
+"Compact_audio_cassette": [],
+"Compact_audio_disc": [],
+"Compact_casette": [],
+"Compact_casettes": [],
+"Compact_cassette": [],
+"Compact_cassette_tape": [],
+"Compact_disc": [],
+"Compact_discs": [],
+"Compact_disk": [],
+"Compact_disks": [],
+"Continuous_Positive_Airway_Pressure": [],
+"Continuous_positive_airway_pressure": [],
+"DTS-CD": [],
+"Deutsche_Philips_GmbH": [],
+"Domestic_appliance": [],
+"Domestic_appliances": [],
+"EXOR": [],
+"Eindhoven": [],
+"Eindhoven,_Netherlands": [],
+"Eindhoven,_Noord-Brabant": [],
+"Electric_appliances": [],
+"Electrical_appliance": [],
+"Exor_(company)": [],
+"FDA": [],
+"FDA_Regulation": [],
+"Fda": [],
+"Fda.gov": [],
+"Federal_Drug_Administration": [],
+"Feike_Sijbesma": [],
+"Food,_Drug,_and_Insecticide_Administration": [],
+"Food_&_Drug_Administration": [],
+"Food_and_Drug_Administration": [],
+"Food_and_Drug_Administration_(United_States)": [],
+"Food_and_Drugs_Administration": [],
+"Food_and_drug_administration": [],
+"Frans_van_Houten": [],
+"Frits_Philips": [],
+"Gerard_Philips": [],
+"Green_Book_(CD-interactive_standard)": [],
+"Green_Book_(CD_standard)": [],
+"Grundig": [],
+"Grundig_AG": [],
+"Health-technology": [],
+"Health_technology": [
+{
+"action": "move",
+"date": "2018-08-25",
+"page": 3255966,
+"to": "Health_technology_in_the_United_States"
+},
+{
+"action": "delete_redir",
+"date": "2020-06-15",
+"page": 58267156,
+"to": null
+}
+],
+"Health_technology_in_the_United_States": [
+{
+"action": "move_redir",
+"date": "2020-06-15",
+"page": 3255966,
+"to": "Health_technology"
+}
+],
+"Hillhouse_Capital": [
+{
+"action": "delete_redir",
+"date": "2023-03-15",
+"page": 47186617,
+"to": null
+},
+{
+"action": "move",
+"date": "2024-04-11",
+"page": 45020605,
+"to": "Hillhouse_Investment"
+}
+],
+"Hillhouse_Capital_Group": [
+{
+"action": "move_redir",
+"date": "2023-03-15",
+"page": 45020605,
+"to": "Hillhouse_Capital"
+},
+{
+"action": "move",
+"date": "2023-03-15",
+"page": 73295297,
+"to": "Hillhouse_(investment_firm)"
+}
+],
+"Hillhouse_Investment": [],
+"Hillhouse_capital": [],
+"Home_Appliances": [],
+"Home_appliance": [],
+"Home_appliances": [],
+"Household_appliance": [],
+"Household_appliances": [],
+"Intermittent_positive_pressure_ventilation": [],
+"Invasive_ventilation": [],
+"Kitchen_Appliances": [],
+"Kitchen_appliance": [],
+"Kitchen_appliances": [],
+"Koninklijke_Philips_Electronics": [],
+"Koninklijke_Philips_Electronics_N.V.": [],
+"Koninklijke_Philips_N.V.": [],
+"List_of_home_appliances": [],
+"Lumileds": [],
+"Luxeon": [],
+"Magnavox": [],
+"Magnavox_Electronic_Systems": [],
+"Mechanical_Ventilation": [],
+"Mechanical_respiration": [],
+"Mechanical_respirator": [],
+"Mechanical_ventilation": [],
+"Mechanical_ventilation_in_emergencies": [],
+"Mechanical_ventilator": [],
+"Medical_Technologies": [],
+"Medical_Technology": [],
+"Medical_respirator": [],
+"Medical_technologies": [],
+"Medical_technology": [],
+"Medical_ventilator": [
+{
+"action": "move",
+"date": "2020-03-17",
+"page": 261803,
+"to": "Ventilator"
+}
+],
+"Music-Cassette": [],
+"Music_cassette": [],
+"Musicassette": [],
+"Musicassettes": [],
+"N._V._Philips'_Gloeilampenfabrieken": [],
+"NXP": [],
+"NXPI": [],
+"NXP_Semiconductor": [],
+"NXP_Semiconductors": [],
+"NXP_Software": [],
+"NXP_semiconductors": [],
+"Noninvasive_positive_pressure_ventilation": [],
+"Norelco": [
+{
+"action": "move",
+"date": "2023-03-07",
+"page": 2314661,
+"to": "Philips_Norelco"
+}
+],
+"North_American_Philips": [],
+"Nxp": [
+{
+"action": "delete",
+"date": "2023-10-15",
+"page": 74638350,
+"to": null
+}
+],
+"P.S.V._Eindhoven": [],
+"PSV_(football_club)": [],
+"PSV_(voetbalclub)": [],
+"PSV_Eindhoven": [],
+"Peter_Navarro": [],
+"Peter_W._Navarro": [],
+"Peter_Wennink": [],
+"Peter_navarro": [],
+"Philips": [],
+"Philips_(family)": [],
+"Philips_CD-i": [
+{
+"action": "move",
+"date": "2019-10-24",
+"page": 24883,
+"to": "CD-i"
+}
+],
+"Philips_CDi": [],
+"Philips_Color_Kinetics": [],
+"Philips_Design": [],
+"Philips_Electronics": [],
+"Philips_Electronics_NV": [],
+"Philips_GmbH": [],
+"Philips_Interactive": [],
+"Philips_Interactive_Media": [],
+"Philips_Lighting": [],
+"Philips_Lumileds_Lighting_Company": [],
+"Philips_Magnavox": [],
+"Philips_Media": [],
+"Philips_Medical_Systems": [],
+"Philips_N.V.": [],
+"Philips_Norelco": [],
+"Philips_Research_Laboratories": [],
+"Philips_Respironics": [
+{
+"action": "delete_redir",
+"date": "2025-05-08",
+"page": 58070624,
+"to": null
+}
+],
+"Philips_Revue": [],
+"Philips_Semiconductors": [],
+"Philips_Solid-State_Lighting_Solutions": [],
+"Philips_Sport_Vereniging": [],
+"Philips_Technical_Review": [],
+"Philips_group": [],
+"Philishave": [],
+"Phillips-Magnavox": [],
+"Phillips_CD-i": [],
+"Phillips_CDi": [],
+"Phillips_cd-i": [],
+"Positive-pressure_airway_ventilator": [],
+"ProPublica": [],
+"ProPublica.org": [],
+"Pro_Publica": [],
+"Pro_Publica_Inc.": [],
+"Propublica": [],
+"Propublica.org": [],
+"Psv_eindhoven": [],
+"Respiratory_assistance": [],
+"Respiratory_monitoring": [],
+"Respironics": [
+{
+"action": "move_redir",
+"date": "2025-05-08",
+"page": 147968,
+"to": "Philips_Respironics"
+}
+],
+"Respironics,_Inc.": [],
+"Respironics_Corporation": [],
+"Revue_MBLE": [],
+"Royal_Philips": [],
+"Royal_Philips_Electronics": [],
+"Royal_Philips_Electronics_N.V.": [],
+"Royal_Philips_Lighting": [],
+"Signify_(company)": [
+{
+"action": "move",
+"date": "2022-09-13",
+"page": 66503387,
+"to": "Signify_N.V."
+}
+],
+"Signify_N.V.": [],
+"Sleep_Apnea": [],
+"Sleep_apnea": [],
+"Sleep_apnea_syndrome": [],
+"Sleep_apnea_syndromes": [],
+"Sleep_apnia": [],
+"Sleep_apnoea": [],
+"Sleep_apnoea_syndrome": [],
+"Tape_cassette": [],
+"The_Food_and_Drug_Administration_(FDA_or_USFDA)": [],
+"The_Real_Cost": [],
+"U.S._FDA": [],
+"U.S._Food_&_Drug_Administration": [],
+"U.S._Food_and_Drug_Administration": [],
+"U._S._Food_and_Drug_Administration": [],
+"USFDA": [],
+"US_FDA": [],
+"US_Food_and_Drug_Administration": [],
+"United_States_Food_&_Drug_Administration": [],
+"United_States_Food_and_Drug_Administration": [],
+"United_states_food_and_drug_administration": [],
+"Ventilator": [
+{
+"action": "delete",
+"date": "2020-03-17",
+"page": 52194803,
+"to": null
+}
+],
+"Ventilators": []
+}

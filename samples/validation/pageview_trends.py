@@ -6,7 +6,8 @@
 One request per title covers the whole range. The chart uses views without known bots, because bots
 create false peaks: Magnavox in 2022-07 had 66,417 views, of which 7% were people. Views are given per million views of English
 Wikipedia, so that a change in total traffic does not look like a change in interest. Views through
-other names for the article are added; `dashboard_redirects.py` decides which.
+other names for the article are added; `dashboard_redirects.py` decides which. Months in which a
+name led to a different article are left out; see `redirect_targets.py`.
 """
 from __future__ import annotations
 
@@ -75,6 +76,15 @@ def fetch() -> None:
             print(agent, name, len(raw[agent]["titles"][name]), flush=True)
 
 
+def without_misdirected(raw: dict, agent: str = "user") -> dict:
+    """The same data without the months in which a main title led to a different article."""
+    from samples.validation.redirect_targets import misdirected, was_away  # it imports this module
+    away = {name: stretches for names in misdirected().values() for name, stretches in names.items()}
+    kept = {name: {month: v for month, v in views.items() if not was_away(month, away.get(name, []))}
+            for name, views in raw[agent]["titles"].items()}
+    return {agent: {"total": raw[agent]["total"], "titles": kept}}
+
+
 def rows(raw: dict, agent: str = "user", redirects: dict | None = None) -> list[dict]:
     """One row per keyword and month. A month where no title has data is left out, not set to zero.
 
@@ -92,9 +102,10 @@ def rows(raw: dict, agent: str = "user", redirects: dict | None = None) -> list[
 
 
 def saved_rows(with_redirects: bool = True) -> list[dict]:
-    """The table built from the saved data. The dashboard's version includes the redirects."""
+    """The table built from the saved data. The dashboard's version includes the redirects and leaves out misdirected months."""
     from samples.validation.dashboard_redirects import redirect_views  # it imports this module
-    return rows(json.loads(RAW.read_text(encoding="utf-8")), redirects=redirect_views() if with_redirects else None)
+    raw = json.loads(RAW.read_text(encoding="utf-8"))
+    return rows(without_misdirected(raw), redirects=redirect_views()) if with_redirects else rows(raw)
 
 
 def main(argv=None) -> None:
