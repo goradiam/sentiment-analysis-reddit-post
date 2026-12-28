@@ -4,12 +4,12 @@ ASML Holding	partner/peer	ASML_Holding|ASML	13411	3127	47773	14990
 Philips	company	Philips|Philips_Electronics	108416	11313	47526	12430
 Sleep apnea	health condition	Sleep_apnea	75875	9440	41632	5797
 Compact disc	technology	Compact_disc	47972	10216	35326	10788
-Cassette tape	technology	Cassette_tape	0	0	26657	7494
+Cassette tape	technology	Cassette_tape	34051	6362	26657	7494
 FDA	regulator	Food_and_Drug_Administration	43044	7277	26412	6418
 Exor (company)	shareholder	Exor_(company)	19997	10741	22294	14451
 Peter Navarro	politics	Peter_Navarro	32204	7338	19114	1869
 Eindhoven	place	Eindhoven	20074	4258	16579	4932
-Ventilator	device	Ventilator|Mechanical_ventilation	22295	2525	16457	1866
+Ventilator	device	Ventilator|Mechanical_ventilation	52266	5958	16457	1866
 Home appliance	category	Home_appliance	16686	3365	15178	3186
 NXP Semiconductors	partner/peer	NXP_Semiconductors	16291	2952	13185	2454
 CPAP	device	Continuous_positive_airway_pressure	25964	3661	12740	1754
@@ -19,7 +19,7 @@ Grundig	competitor	Grundig	6113	1247	6220	1526
 Magnavox	brand	Magnavox	5183	1293	5252	1815
 Health technology	category	Health_technology	5866	10	4554	169
 Signify N.V.	company	Signify_N.V.|Philips_Lighting	0	0	4099	730
-Hillhouse Investment	investor	Hillhouse_Investment	0	0	3551	640
+Hillhouse Investment	investor	Hillhouse_Investment	3069	512	3551	640
 Gerard Philips	founder family	Gerard_Philips	2932	722	2926	966
 Philips Norelco	consumer product	Philips_Norelco	2201	350	2221	408
 Anton Philips	founder family	Anton_Philips	1059	282	1921	678

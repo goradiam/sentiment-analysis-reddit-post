@@ -35,6 +35,9 @@ def test_2018_titles_for_renamed_keywords():
     assert terms["Philips Norelco"] == ["Norelco"]
     assert terms["Health technology"] == ["Health_technology", "Health_technology_in_the_United_States"]
     assert terms["Signify N.V."] == ["Signify_(company)", "Philips_Lighting"]
+    assert terms["Cassette tape"] == ["Compact_Cassette", "Cassette_tape"]
+    assert terms["Ventilator"] == ["Medical_ventilator", "Ventilator", "Mechanical_ventilation"]
+    assert terms["Hillhouse Investment"] == ["Hillhouse_Capital_Group", "Hillhouse_Capital"]
 
 
 def test_2024_titles_use_current_names():

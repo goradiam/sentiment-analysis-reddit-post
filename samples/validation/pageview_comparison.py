@@ -25,8 +25,6 @@ VIEWS = HERE / "pageviews_by_title.json"
 COUNTS = HERE / "results_2018_08_2024_08.json"
 DEFAULT_RULES = "skip_deleted=True,same_month=True,exempt=True"
 USER_AGENT = "pageview-research-client/1.0 (generic research sample; contact not provided)"
-# Seen in the 2018-08 MediaWiki history dump (page 65880), not in terms_by_period.tsv.
-EXTRA_TITLES = {"Cassette tape": ["Compact_Cassette"]}
 
 
 def keyword_titles(terms: Path, overrides: Path) -> dict[str, list[str]]:
@@ -38,9 +36,6 @@ def keyword_titles(terms: Path, overrides: Path) -> dict[str, list[str]]:
                 titles[row[0]] = row[1].split("|")
     for item in load_overrides(overrides):
         titles[item.keyword].extend(item.titles)
-    for keyword, extra in EXTRA_TITLES.items():
-        if keyword in titles:
-            titles[keyword].extend(extra)
     return {keyword: list(dict.fromkeys(names)) for keyword, names in titles.items()}
 
 

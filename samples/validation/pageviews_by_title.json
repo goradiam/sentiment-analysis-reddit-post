@@ -162,5 +162,17 @@
  "Mechanical_ventilation": {
   "2018-08": 20986,
   "2024-08": 8743
+ },
+ "Hillhouse_Capital": {
+  "2018-08": 16,
+  "2024-08": 1108
+ },
+ "Medical_ventilator": {
+  "2018-08": 29529,
+  "2024-08": 793
+ },
+ "Hillhouse_Capital_Group": {
+  "2018-08": 3433,
+  "2024-08": 311
  }
 }

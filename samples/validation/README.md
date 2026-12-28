@@ -64,7 +64,7 @@ Keyword changes of 2 or more between the months, matched to logged moves in the 
 
 ## 5. Pageview check (titles combined)
 
-Monthly pageviews (all-access, all-agents) for 2018-08 and 2024-08 only. Views are recorded under the title a reader requested, so each keyword sums the same set of old and new titles in both months. Titles come from `terms.tsv` and `terms_by_period.tsv`, plus `Compact_Cassette`, which the 2018-08 dump shows was the title of the Cassette tape article (page 65880).
+Monthly pageviews (all-access, all-agents) for 2018-08 and 2024-08 only. Views are recorded under the title a reader requested, so each keyword sums the same set of old and new titles in both months. Titles come from `terms.tsv` and `terms_by_period.tsv`.
 
 Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC0).
 
@@ -74,7 +74,7 @@ Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC
 | Eindhoven | 24,140 | 20,817 | 7 | 3 | yes |
 | Signify N.V. | 855 | 5,226 | 0 | 0 | - |
 | Respironics | 2,402 | 1,344 | 3 | 0 | yes |
-| Hillhouse Investment | no data | 3,382 | 0 | 0 | - |
+| Hillhouse Investment | 3,449 | 4,801 | 0 | 0 | - |
 | Gerard Philips | 3,511 | 3,520 | 3 | 0 | no |
 | Anton Philips | 1,488 | 2,476 | 0 | 0 | - |
 | Frits Philips | 1,681 | 2,131 | 1 | 0 | no |
@@ -96,17 +96,17 @@ Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC
 | Grundig | 7,512 | 7,808 | 5 | 13 | yes |
 | Sleep apnea | 80,005 | 46,383 | 9 | 2 | yes |
 | CPAP | 26,836 | 14,655 | 1 | 0 | yes |
-| Ventilator | 22,647 | 23,437 | 1 | 2 | yes |
+| Ventilator | 52,176 | 24,230 | 1 | 2 | no |
 | FDA | 48,104 | 40,894 | 1 | 2 | no |
 | ProPublica | 16,425 | 14,432 | 25 | 6 | yes |
 | Peter Navarro | 34,223 | 21,739 | 2 | 3 | no |
 | Lumileds | 3,091 | 1,882 | 0 | 0 | - |
 
-- **Directions:** 12 keywords agree and 9 differ. A split like that is no better than a coin toss, so edits do not track readership here. Combining the titles did not change which keywords agree.
-- **Renames explained the biggest jumps.** With titles combined, Cassette tape goes from 1,419 to 34,152 views in 2018-08 and is flat (34,379 in 2024-08). CD-i is up 12%, not nearly five times. Ventilator is up 3%, not nearly nine times.
+- **Directions:** 11 keywords agree and 10 differ. That is no better than a coin toss, so edits do not track readership here.
+- **Renames explained the Cassette tape and CD-i jumps.** Cassette tape goes from 1,419 to 34,152 views in 2018-08 and is flat (34,379 in 2024-08). CD-i is up 12%, not nearly five times.
+- **Ventilator fell by about half** (52,176 to 24,230). It looked like growth of nearly nine times on the first title, and 3% before `Medical_ventilator` was added.
 - **ASML Holding still grows** (15,158 to 54,193), so that rise is not a rename effect.
-- Hillhouse Investment has no 2018-08 data under its known title.
-- `Ventilator` and `Mechanical_ventilation` are separate articles that share one keyword. Philips and Philips Norelco include old titles that now redirect.
+- `Ventilator` and `Mechanical_ventilation` are separate articles that share one keyword.
 - This is two months per keyword, and most edit changes are one to three edits. It is a description, not a correlation.
 
 ## Reading the results

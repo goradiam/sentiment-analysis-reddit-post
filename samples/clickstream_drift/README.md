@@ -6,6 +6,7 @@ Files:
 - `terms.tsv`: each keyword, the Wikipedia titles it maps to, and its group. Titles change over time (for example `ASML` vs `ASML_Holding`, `Philips_Lighting` vs `Signify_N.V.`), so check this mapping before reading a zero as a real drop.
 - `build.py`: counts inbound and outbound clicks per keyword and month, then writes the outputs below.
 - `philips_keywords.tsv`: counts for the sampling months, 2018-08 and 2024-08, with a final `TOTAL_ALL_CLICKS` row. The held-out month is not included.
+- `terms_by_period.tsv` and `title_events.tsv`: the titles each renamed article had in each sampling month, with the logged move as evidence. These override `terms.tsv`. Cassette tape (`Compact_Cassette`), Ventilator (`Medical_ventilator`) and Hillhouse Investment (`Hillhouse_Capital_Group`) were added after their 2018-08 clicks were found missing or too low. Signify N.V. is still 0 in 2018-08 because none of its known titles had clicks that month.
 - `drift_summary.md` and `drift_metrics.json`: inbound clicks per million total clicks, plus total variation (TVD) and Jensen-Shannon divergence (JSD) between months.
 
 Run from the repository root after downloading the dumps (about 350-500 MB each, not committed):
