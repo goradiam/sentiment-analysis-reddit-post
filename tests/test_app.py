@@ -70,6 +70,16 @@ def test_wikipedia_tab_filters_topics(workdir):
     assert set(app.dataframe[-1].value.index) == {"Philishave", "Philips Norelco"}
 
 
+def test_trend_charts_follow_the_chosen_topics(workdir):
+    app, _ = _run(workdir)
+    topics = next(box for box in app.multiselect if box.label == "Topics to compare")
+    assert topics.value == ["Philips", "Respironics", "Sleep apnea"]
+    topics.set_value(["Signify N.V."]).run()
+    assert not app.exception
+    topics.set_value([]).run()
+    assert not app.exception
+
+
 def test_wikipedia_table_matches_the_committed_results():
     from samples.validation.build_attention import OUTPUT, rows
 
