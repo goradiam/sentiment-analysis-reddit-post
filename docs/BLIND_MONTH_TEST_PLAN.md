@@ -1,6 +1,6 @@
 # Blind-month test plan
 
-Status: **APPROVED 2026-12-28 by the repository owner, not yet frozen.** Blind month: **2026-08**. Written from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write it. The pass rules below are fixed. The plan takes effect once the freeze steps are done.
+Status: **APPROVED 2026-12-28 by the repository owner, FROZEN 2026-12-28.** Blind month: **2026-08**. Written from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write it. The pass rules below are fixed. The blind month has not been downloaded or opened.
 
 ## Why 2026-08 and not 2026-03
 
@@ -54,12 +54,26 @@ Below n = 12, report test 2 as "not enough data". The test is weak: with n = 19 
 3. Extend the scripts to accept the blind month, and write the test script. Check that it reproduces the baselines above from the sampling months.
 4. Run the full test suite, commit, and record the commit hash here as the freeze point.
 
-**Freeze commit:** _not set_
+**Freeze commit:** `77f1abd29fb300272f24b826a77e1ffdf4e38f6a`
+
+Checks at the freeze:
+
+- **Titles:** the move log to 2026-08-31 needs no new titles. Cassette tape, Respironics and ASML Holding moved since 2024-08, and their old and new names are already mapped.
+- **Results:** `blind_test.py baseline` gives 0.63, 0.78, 10 of 19 and 0.92, as in the table above.
+- **Counting:** run on both sampling dumps from the 2026-11 snapshot, `blind_test.py edits` gives the same edit counts and article totals as the committed results, with no malformed rows.
+- **Guard:** the script refuses the blind month if any file in its `FROZEN` list differs from the freeze commit, and it never overwrites an edit count or result file. It does not stop someone from editing the plan or the guard itself; git history would show that.
 
 **Opening**
 
 5. Download the files and check integrity only: size, checksum, row count and share of malformed rows (stop if above 0.1%).
-6. Run the frozen script once and save the full output.
+6. Run the frozen script once and save the full output:
+
+   ```text
+   python -m samples.validation.blind_test edits --month 2026-08 --dump FILE --out samples/validation/blind_edits_2026_08.json
+   python -m samples.validation.blind_test views --month 2026-08 --out samples/validation/blind_views_2026_08.json
+   python -m samples.validation.blind_test evaluate --edits samples/validation/blind_edits_2026_08.json --views samples/validation/blind_views_2026_08.json --out samples/validation/blind_result_2026_08.json
+   ```
+
 
 **After opening**
 
