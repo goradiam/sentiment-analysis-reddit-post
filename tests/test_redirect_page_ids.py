@@ -12,9 +12,10 @@ def _archive():
     rng = random.Random(1)
     lines = [f"en.wikipedia T{i:06d} {i} desktop {i % 97 + 1} {rng.getrandbits(200):x}" for i in range(0, 60000, 2)]
     lines += [f"en.wikipedia T030000 {n} mobile-web 1 {rng.getrandbits(200):x}" for n in range(15000)]
+    broken = ["en.wikipedia T011000x", "a_title_with", "line_breaks null mobile-app 1 A1"]
     lines = sorted(lines, key=lambda line: line.split(" ")[1])
     tail = [f"zz.wikipedia Z{i:06d} 1 desktop 1 {rng.getrandbits(200):x}" for i in range(20000)]
-    text = "\n".join(["aa.wikipedia A 1 desktop 1 A1", *lines, *tail]) + "\n"
+    text = "\n".join(["aa.wikipedia A 1 desktop 1 A1", *lines[:5501], *broken, *lines[5501:], *tail]) + "\n"
     return bz2.compress(text.encode()), lines
 
 

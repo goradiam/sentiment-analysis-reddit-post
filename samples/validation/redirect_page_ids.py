@@ -37,6 +37,7 @@ MONTHS = ("2018-08", "2026-08")
 WIKI = b"en.wikipedia"
 MAGIC = 0x314159265359  # starts every bzip2 block, at any bit
 CHUNK = 700_000
+FIELDS = 6  # a few titles contain line breaks, which split a record into shorter lines
 
 
 def first_block(data: bytes) -> int | None:
@@ -57,7 +58,7 @@ def first_block(data: bytes) -> int | None:
 
 
 def unpack(data: bytes) -> list[bytes]:
-    """The complete lines in the whole blocks of a piece cut from the middle of a bzip2 file."""
+    """The complete records in the whole blocks of a piece cut from the middle of a bzip2 file."""
     start = first_block(data)
     if start is None:
         return []
@@ -72,7 +73,7 @@ def unpack(data: bytes) -> list[bytes]:
             text += reader.decompress(data[at:at + 50_000])
         except OSError:
             break  # the end of the file holds a checksum of the whole file, which a piece cannot match
-    return text.split(b"\n")[1:-1]
+    return [line for line in text.split(b"\n")[1:-1] if line.count(b" ") == FIELDS - 1]
 
 
 def key(line: bytes) -> tuple[bytes, bytes]:
