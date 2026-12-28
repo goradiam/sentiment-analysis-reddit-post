@@ -1,0 +1,17 @@
+kind,text,expected
+praise with new words,Absolutely fantastic shaver and worth every cent.,positive
+praise with new words,Best purchase I have made this year.,positive
+praise with new words,So happy with my new toothbrush.,positive
+complaint with new words,Total waste of money.,negative
+complaint with new words,The handle snapped off on day one.,negative
+complaint with new words,Terrible battery life and awful customer service.,negative
+negation,The airfryer is not easy to clean.,negative
+negation,The picture quality is not great.,negative
+negation,I have no complaints about the coffee machine.,positive
+question,Is the airfryer easy to clean?,neutral
+question,Does the television have great picture quality?,neutral
+question,Which toothbrush head fits this model?,neutral
+sarcasm,Great - another blender that died after a week.,negative
+sarcasm,Love paying extra for filters every month.,negative
+off topic,Eindhoven is a city in the Netherlands.,neutral
+off topic,The meeting starts at nine tomorrow.,neutral
