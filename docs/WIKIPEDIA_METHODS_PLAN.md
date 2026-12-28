@@ -63,7 +63,8 @@ The trend chart shows Signify N.V. rising from about 60 views a month to about 5
 
 - Do not compare Signify before and after January 2021.
 - The dashboard now says so under the Signify chart and the monthly table.
-- Feike Sijbesma's first three months (January to March 2018) are also unusually low. The reason is not confirmed.
+- **Feike Sijbesma has the same problem.** The page was a redirect until 16 March 2018, so the +369% change from 2018 to 2026 is overstated. The dashboard does not say this yet.
+- No other topic was found with it. All 32 articles were checked for their creation date, and all 31 topics for a lasting jump to four times the earlier views or more. Only Signify, Feike Sijbesma and Peter Navarro had one, and Navarro's follows news coverage. A smaller jump could have been missed.
 
 **How it works:** each month is compared with the median of the 12 months before it. The alarm level comes from 2021-05 to 2023-12, and is tested on 2024-01 to 2026-11.
 
