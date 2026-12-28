@@ -1,0 +1,201 @@
+{
+ "blind_month": "2026-08",
+ "compared_with": "2024-08",
+ "freeze_commit": "77f1abd29fb300272f24b826a77e1ffdf4e38f6a",
+ "keywords": 29,
+ "excluded": [
+  "Philips",
+  "Respironics"
+ ],
+ "dropped_no_views": [],
+ "test_1_primary": {
+  "correlation": 0.6572469412998356,
+  "p_value": 0.00019998000199980003,
+  "n": 29,
+  "passed": true
+ },
+ "test_2": {
+  "agree": [
+   "Eindhoven",
+   "Anton Philips",
+   "Compact disc",
+   "Home appliance",
+   "NXP Semiconductors",
+   "Exor (company)",
+   "Grundig",
+   "Ventilator",
+   "ProPublica"
+  ],
+  "differ": [
+   "Frits Philips",
+   "Philips (family)",
+   "Philishave",
+   "Philips Norelco",
+   "Magnavox",
+   "CD-i",
+   "Cassette tape",
+   "Health technology",
+   "PSV Eindhoven",
+   "ASML Holding",
+   "Sleep apnea",
+   "CPAP",
+   "FDA"
+  ],
+  "n": 22,
+  "needed": 16,
+  "passed": false
+ },
+ "test_3": {
+  "correlation": 0.9763546798029553,
+  "n": 29,
+  "passed": true
+ },
+ "excluded_values": {
+  "Philips": {
+   "before": {
+    "edits": 6,
+    "views": 58831
+   },
+   "after": {
+    "edits": 10,
+    "views": 52015
+   }
+  },
+  "Respironics": {
+   "before": {
+    "edits": 0,
+    "views": 1344
+   },
+   "after": {
+    "edits": 0,
+    "views": 1831
+   }
+  }
+ },
+ "values": {
+  "Philips": {
+   "edits": 10,
+   "views": 52015
+  },
+  "Eindhoven": {
+   "edits": 1,
+   "views": 18550
+  },
+  "Signify N.V.": {
+   "edits": 0,
+   "views": 4287
+  },
+  "Respironics": {
+   "edits": 0,
+   "views": 1831
+  },
+  "Hillhouse Investment": {
+   "edits": 0,
+   "views": 4395
+  },
+  "Gerard Philips": {
+   "edits": 0,
+   "views": 3715
+  },
+  "Anton Philips": {
+   "edits": 1,
+   "views": 2644
+  },
+  "Frits Philips": {
+   "edits": 2,
+   "views": 1873
+  },
+  "Philips (family)": {
+   "edits": 1,
+   "views": 1134
+  },
+  "Feike Sijbesma": {
+   "edits": 0,
+   "views": 1103
+  },
+  "Frans van Houten": {
+   "edits": 0,
+   "views": 856
+  },
+  "Philishave": {
+   "edits": 1,
+   "views": 1113
+  },
+  "Philips Norelco": {
+   "edits": 1,
+   "views": 2247
+  },
+  "Magnavox": {
+   "edits": 2,
+   "views": 6275
+  },
+  "CD-i": {
+   "edits": 4,
+   "views": 11958
+  },
+  "Compact disc": {
+   "edits": 11,
+   "views": 45010
+  },
+  "Cassette tape": {
+   "edits": 7,
+   "views": 31497
+  },
+  "Home appliance": {
+   "edits": 1,
+   "views": 13489
+  },
+  "Health technology": {
+   "edits": 5,
+   "views": 3580
+  },
+  "PSV Eindhoven": {
+   "edits": 14,
+   "views": 93164
+  },
+  "ASML Holding": {
+   "edits": 10,
+   "views": 51827
+  },
+  "NXP Semiconductors": {
+   "edits": 4,
+   "views": 14760
+  },
+  "Exor (company)": {
+   "edits": 0,
+   "views": 15890
+  },
+  "Grundig": {
+   "edits": 0,
+   "views": 4813
+  },
+  "Sleep apnea": {
+   "edits": 6,
+   "views": 29248
+  },
+  "CPAP": {
+   "edits": 4,
+   "views": 8994
+  },
+  "Ventilator": {
+   "edits": 1,
+   "views": 13894
+  },
+  "FDA": {
+   "edits": 3,
+   "views": 38245
+  },
+  "ProPublica": {
+   "edits": 3,
+   "views": 8001
+  },
+  "Peter Navarro": {
+   "edits": 3,
+   "views": 30307
+  },
+  "Lumileds": {
+   "edits": 0,
+   "views": 1381
+  }
+ }
+}

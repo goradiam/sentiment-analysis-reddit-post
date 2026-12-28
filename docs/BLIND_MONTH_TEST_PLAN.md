@@ -1,6 +1,26 @@
 # Blind-month test plan
 
-Status: **APPROVED 2026-12-28 by the repository owner, FROZEN 2026-12-28.** Blind month: **2026-08**. Written from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write it. The pass rules below are fixed. The blind month has not been downloaded or opened.
+Status: **APPROVED 2026-12-28 by the repository owner, FROZEN and RUN 2026-12-28.** The month is used up. Blind month: **2026-08**. Written from the two sampling months only (2018-08 and 2024-08). No blind-month value was opened to write the plan. The pass rules below are fixed.
+
+## Result
+
+Run once with the frozen script at `77f1abd`. No bug was found, and nothing was rerun or changed after opening.
+
+| # | Claim | Result | Pass rule | Outcome | Predicted |
+|---|---|---|---|---|---|
+| **1 (primary)** | Articles read more are edited more, within a month | Correlation **0.66**, p = 0.0002, 29 keywords | At least 0.50 and p below 0.05 | **Pass** | Pass |
+| 2 | Changes in edits follow changes in views | **9 of 22** agree | At least 16 of 22 | **Not shown** | Fail |
+| 3 | The readership ranking is stable | Correlation **0.98** | At least 0.80 | **Pass** | Pass |
+
+What this supports:
+
+- Edit counts give a rough ranking of which of these articles get more attention in a month.
+- Edit counts should not be used to say whether attention to an article went up or down.
+- It says nothing about sentiment, or about articles outside these 29 keywords.
+
+Kept out of the scoring, as planned: Philips (views 58,831 to 52,015, edits 6 to 10) and Respironics (views 1,344 to 1,831, edits 0 to 0), from 2024-08 to 2026-08.
+
+Data check: 6,454,966 rows, none malformed; file size 570,705,272 bytes; SHA-256 `a091ee96e4849baac12f9f95b120bbd5bce474066bcaa84acd6f8c38ca0b8dc3`. All 44 titles returned pageviews. The full output is in `samples/validation/blind_result_2026_08.json`, with its inputs in `blind_edits_2026_08.json` and `blind_views_2026_08.json`.
 
 ## Why 2026-08 and not 2026-03
 
