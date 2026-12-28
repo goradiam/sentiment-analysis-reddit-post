@@ -5,8 +5,8 @@
   ],
   "pairs": {
     "2018-08_vs_2024-08": {
-      "total_variation": 0.1937,
-      "jensen_shannon": 0.0758
+      "total_variation": 0.1753,
+      "jensen_shannon": 0.0469
     }
   },
   "per_million_inbound": [
@@ -15,6 +15,13 @@
       "per_million_inbound": {
         "2018-08": 15.87,
         "2024-08": 6.83
+      }
+    },
+    {
+      "keyword": "Ventilator",
+      "per_million_inbound": {
+        "2018-08": 7.65,
+        "2024-08": 2.37
       }
     },
     {
@@ -29,13 +36,6 @@
       "per_million_inbound": {
         "2018-08": 1.96,
         "2024-08": 6.87
-      }
-    },
-    {
-      "keyword": "Cassette tape",
-      "per_million_inbound": {
-        "2018-08": 0.0,
-        "2024-08": 3.83
       }
     },
     {
@@ -74,10 +74,10 @@
       }
     },
     {
-      "keyword": "Ventilator",
+      "keyword": "Cassette tape",
       "per_million_inbound": {
-        "2018-08": 3.26,
-        "2024-08": 2.37
+        "2018-08": 4.99,
+        "2024-08": 3.83
       }
     },
     {
@@ -92,13 +92,6 @@
       "per_million_inbound": {
         "2018-08": 2.94,
         "2024-08": 2.38
-      }
-    },
-    {
-      "keyword": "Hillhouse Investment",
-      "per_million_inbound": {
-        "2018-08": 0.0,
-        "2024-08": 0.51
       }
     },
     {
@@ -179,6 +172,13 @@
       }
     },
     {
+      "keyword": "Hillhouse Investment",
+      "per_million_inbound": {
+        "2018-08": 0.45,
+        "2024-08": 0.51
+      }
+    },
+    {
       "keyword": "Frits Philips",
       "per_million_inbound": {
         "2018-08": 0.19,
@@ -241,7 +241,7 @@
       "CD-i",
       "Cassette_tape",
       "Health_technology",
-      "Hillhouse_Investment",
+      "Hillhouse_Capital",
       "Philips_Electronics",
       "Philips_Lighting",
       "Philips_Respironics",
