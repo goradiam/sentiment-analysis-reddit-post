@@ -102,7 +102,8 @@ Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC
 | Peter Navarro | 34,223 | 21,739 | 2 | 3 | no |
 | Lumileds | 3,091 | 1,882 | 0 | 0 | - |
 
-- **Directions:** 11 keywords agree and 10 differ. That is no better than a coin toss, so edits do not track readership here.
+- **Directions:** 11 keywords agree and 10 differ. That is no better than a coin toss, so *changes* in edits do not follow *changes* in readership here.
+- **Within one month the two do line up:** across the 31 keywords, articles with more views also have more edits (Spearman correlation 0.60 in 2018-08 and 0.79 in 2024-08). An earlier version said edits do not track readership at all, which was too strong.
 - **Renames explained the Cassette tape and CD-i jumps.** Cassette tape goes from 1,419 to 34,152 views in 2018-08 and is flat (34,379 in 2024-08). CD-i is up 12%, not nearly five times.
 - **Ventilator fell by about half** (52,176 to 24,230). It looked like growth of nearly nine times on the first title, and 3% before `Medical_ventilator` was added.
 - **ASML Holding still grows** (15,158 to 54,193), so that rise is not a rename effect.
