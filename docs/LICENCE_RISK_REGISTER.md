@@ -13,10 +13,14 @@ Last checked: 2026-12-28. This records what was read and the rule the project fo
 | 5 | SentiWordNet | CC BY-SA 4.0, stated in the file header | Medium if used | Attribute it, and keep derived lists under CC BY-SA 4.0 | Nothing further | - |
 | 6 | Wikipedia article text | CC BY-SA 4.0 | Medium if used | No article text is committed. Attribute and share alike if that changes | Nothing further | - |
 | 7 | Wikimedia analytics data (clickstream, pageviews, MediaWiki history) | CC0, stated on the Wikimedia download pages | Low | Free to use and publish. Cite the source and month | Nothing further | - |
-| 8 | VADER, WordNet | MIT; Princeton licence | Low | Keep the notices. VADER is the first choice if a lexicon is needed | Nothing further | - |
+| 8 | VADER, WordNet | MIT; Princeton licence | Low | Keep the notices. VADER is used as the baseline to beat | Nothing further | - |
 | 9 | Python dependencies | Runtime packages listed in the requirements files are permissive (BSD, MIT, Apache 2.0, PSF). `pylint` is GPL and `pytest-html` is MPL; both are development tools that are not shipped | Low | Keep GPL packages out of the runtime requirements | Recheck when a dependency is added. Indirect dependencies were not checked | - |
+| 10 | Reddit posts | Reddit bans collecting posts, and training models on them, without its consent, including for non-commercial use. New public API requests closed on 31 October 2026 | **High** if used | Do not collect, scrape or train on Reddit content | Approval through Reddit for Researchers (university link and ethics review needed), or written consent | Repository owner |
+| 11 | GoEmotions | Apache 2.0 on the repository, but the text is Reddit users' comments | **High** if used | Do not use. An old notebook loaded it; no comment text is saved here | Reddit's consent | Repository owner |
+| 12 | DynaSent | CC BY 4.0, but built from Yelp review sentences. The authors cannot say whether Yelp's terms carry over | Medium if used | Non-commercial learning only. Attribute it, and do not commit the files | Yelp's agreement read, or Yelp confirms | Optional |
+| 13 | Amazon Reviews 2023 | No licence; the maintainers say they cannot assign one | **High** if used | Do not use | A licence from the rights holders | - |
 
-No sentiment lexicon and no MIND data is used by the code or committed today, so items 2 to 5 are controls on future use, not current breaches.
+The code uses VADER (item 8) through its Python package. No MIND, Reddit or other restricted data is used or committed today, so items 2 to 5 and 10 to 13 are controls on future use, not current breaches.
 
 ## Personal data
 
