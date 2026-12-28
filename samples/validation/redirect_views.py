@@ -124,7 +124,7 @@ def report(lists: dict, views: dict, raw: dict) -> list[dict]:
         base = by_month(titles()[keyword], raw["titles"])
         same = by_month([t for t, section in extras.items() if not section], views)
         section = by_month([t for t, is_section in extras.items() if is_section], views)
-        both = {m: base.get(m, 0) + same.get(m, 0) for m in base.keys() | same.keys()}
+        both = {m: base.get(m, 0) + same.get(m, 0) for m in sorted(base.keys() | same.keys())}
         before, after = change(base, raw["total"]), change(both, raw["total"])
         gain = sum(same.values()) / sum(base.values())
         shift = None if before is None or after is None else after - before
@@ -134,7 +134,7 @@ def report(lists: dict, views: dict, raw: dict) -> list[dict]:
             "section_gain": round(sum(section.values()) / sum(base.values()), 4),
             "change_before": None if before is None else round(before, 4),
             "change_after": None if after is None else round(after, 4),
-            "peak_before": max(base, key=base.get), "peak_after": max(both, key=both.get),
+            "peak_before": max(sorted(base), key=base.get), "peak_after": max(both, key=both.get),
             "affected": gain >= MIN_GAIN or (shift is not None and abs(shift) >= MIN_TREND_SHIFT),
             "biggest": [{"title": t, "views": v, "to_section": extras[t]} for v, t in biggest if v],
         })
