@@ -88,7 +88,8 @@ def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     assert any("June 2020 (likely cause)" in item.value for item in app.markdown)
 
 
-def test_signify_chart_says_its_article_is_new(workdir):
+@pytest.mark.parametrize("topic, created", [("Signify N.V.", "26 January 2021"), ("Feike Sijbesma", "16 March 2018")])
+def test_chart_says_when_its_article_is_new(workdir, topic, created):
     app = _run(workdir)
-    next(box for box in app.multiselect if box.label == "Topics to compare").set_value(["Signify N.V."]).run()
-    assert not app.exception and any("created on 26 January 2021" in item.value for item in app.markdown)
+    next(box for box in app.multiselect if box.label == "Topics to compare").set_value([topic]).run()
+    assert not app.exception and any(f"created on {created}" in item.value for item in app.markdown)
