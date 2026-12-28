@@ -10,7 +10,7 @@ Reading status:
 
 ## 1. Netflix agentic workflow for observational causal inference (August 2026)
 
-- **Used in**: `samples/article_pipeline/` (the actor-critic sample, now in `src/models/actor_critic.py`).
+- **Used in**: `src/models/actor_critic.py`. The runnable sample is on the [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) branch.
 - **InfoQ news article**, 18 Aug 2026: https://www.infoq.com/news/2026/08/netflix-oci-agent/ (Excerpt).
   - Claim: Netflix open-sourced an agentic workflow for observational causal inference. An actor agent writes a spec and runs a templated notebook. A critic agent rates the output as `not_satisfactory`, `satisfactory_with_caveats` or `fully_satisfactory`.
   - Claim: the workflow was tested on a retention case study. The critic flagged early adopter bias and a failed placebo test.

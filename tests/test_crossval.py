@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data.ingestion import static_frame
+from made_up import posts_frame
 from src.data.preprocessing import preprocess
 from src.models.baseline import word_list_accuracy, word_list_sentiment
 from src.models.critic import review_cross_validated
@@ -49,7 +49,7 @@ def test_wilson_interval_matches_a_known_value():
 
 
 def test_static_data_accuracy_and_range():
-    data = preprocess(static_frame())
+    data = preprocess(posts_frame())
     result = cross_validate(build_model, data["text_clean"], data["sentiment"], permutations=0)
     assert 0.55 < result["accuracy"] < 0.67
     assert result["accuracy_low"] < 0.45 and result["accuracy_high"] > 0.75
@@ -79,7 +79,7 @@ def test_word_list_baseline():
 
 
 def test_predict_warns_when_most_words_are_unknown():
-    data = preprocess(static_frame())
+    data = preprocess(posts_frame())
     model = build_model().fit(data["text_clean"], data["sentiment"])
     unknown = predict("Total waste of money", model=model)
     assert unknown["known_word_share"] < 0.5 and "unreliable" in unknown["warning"]

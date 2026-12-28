@@ -21,7 +21,6 @@ RUN python -m venv /home/app/.venv \
 # 3. Copy application code. COPY writes root-owned files, so the app user can read but not change them.
 COPY api ./api
 COPY src ./src
-COPY data/static ./data/static
 COPY artifacts ./artifacts
 
 EXPOSE 8000
