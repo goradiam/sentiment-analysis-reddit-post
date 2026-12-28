@@ -85,3 +85,13 @@ def test_wikipedia_table_matches_the_committed_results():
 
     saved = pd.read_csv(OUTPUT)
     assert len(saved) == 93 and saved.to_dict("records") == rows()
+
+
+def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
+    notes = pd.read_csv(ROOT / "data" / "static" / "wikipedia_peak_notes.csv", keep_default_na=False)
+    trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")
+    assert len(notes.merge(trends, on=["keyword", "month"])) == len(notes)
+    assert set(notes["status"]) <= {"likely", "not found"}
+    assert all(note.source.startswith("https://") for note in notes.itertuples() if note.status == "likely")
+    app, _ = _run(workdir)
+    assert any("June 2020 (likely cause)" in item.value for item in app.markdown)

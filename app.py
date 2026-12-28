@@ -51,8 +51,10 @@ def chart_sentiment_counts(frame: pd.DataFrame) -> None:
     st.pyplot(fig, clear_figure=True)
 
 
-def chart_trend(series: pd.DataFrame, topic: str) -> None:
-    """One topic on its own scale, with a fixed time axis so the charts line up."""
+def chart_trend(series: pd.DataFrame, topic: str, notes: pd.DataFrame) -> None:
+    """One topic on its own scale, with a fixed time axis so the charts line up.
+
+    Months with a note are numbered on the chart and explained below it."""
     fig, axis = plt.subplots(figsize=(10, 2.4))
     axis.plot(series["month"], series["per_million"], color="#0e7c66", linewidth=1.8)
     peak = series.loc[series["per_million"].idxmax()]
@@ -60,12 +62,22 @@ def chart_trend(series: pd.DataFrame, topic: str) -> None:
     axis.set_title(f"Peak: {peak['month']:%b %Y}, {peak['views']:,} views", loc="right", fontsize=9, color="#c94c4c")
     axis.axvline(BOT_FILTER_START, color="#8a948f", linestyle="--", linewidth=1)
     axis.set_xlim(TREND_START, TREND_END)
-    axis.set_ylim(0, series["per_million"].max() * 1.15)
+    axis.set_ylim(0, series["per_million"].max() * 1.25)
+    for number, note in enumerate(notes.itertuples(), start=1):
+        value = series.loc[series["month"] == note.month, "per_million"].iloc[0]
+        axis.annotate(str(number), (note.month, value), xytext=(0, 7), textcoords="offset points",
+                      ha="center", fontsize=10, fontweight="bold")
     axis.set_title(topic, loc="left", fontsize=11)
     axis.set_ylabel("Views per million", fontsize=9)
     axis.grid(axis="y", alpha=0.25)
     axis.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(); st.pyplot(fig, clear_figure=True)
+    lines = []
+    for number, note in enumerate(notes.itertuples(), start=1):
+        heading = f"**{note.month:%B %Y}" + (" (likely cause):**" if note.status == "likely" else ":**")
+        lines.append(f"{number}. {heading} {note.note}" + (f" [Source]({note.source})" if note.source else ""))
+    if lines:
+        st.markdown("\n".join(lines))
 
 
 def metric_card(label: str, value: str, help_text: str) -> None:
@@ -80,6 +92,7 @@ data_path = Path("data/raw/philips_social.csv")
 static_path = Path("data/static/reddit_posts.csv")
 attention_path = Path("data/static/wikipedia_attention.csv")
 trends_path = Path("data/static/wikipedia_trends.csv")
+peak_notes_path = Path("data/static/wikipedia_peak_notes.csv")
 if not data_path.exists():
     data_path = static_path
 if not model_path.exists() and data_path.exists():
@@ -268,10 +281,11 @@ with tab_wiki:
         trends = pd.read_csv(trends_path, parse_dates=["month"])
         topics = st.multiselect("Topics to compare", sorted(trends["keyword"].unique()),
                                 default=["Philips", "Respironics", "Sleep apnea"], max_selections=6)
+        peak_notes = pd.read_csv(peak_notes_path, parse_dates=["month"], keep_default_na=False)
         for topic in topics:
-            chart_trend(trends[trends["keyword"] == topic], topic)
+            chart_trend(trends[trends["keyword"] == topic], topic, peak_notes[peak_notes["keyword"] == topic])
         st.caption("Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                    "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                    "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "
                    "Old and new article titles are added together. "
-                   "A peak shows that people looked, not why. Source: Wikimedia pageviews (CC0).")
+                   "A peak shows that people looked, not why; only the numbered ones have been looked into. Source: Wikimedia pageviews (CC0).")
