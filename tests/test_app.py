@@ -59,3 +59,19 @@ def test_api_returns_the_warning_and_a_clear_503(workdir):
     with pytest.raises(HTTPException) as error:
         prediction(request)
     assert error.value.status_code == 503 and "src.models.train" in error.value.detail
+
+
+def test_wikipedia_tab_filters_topics(workdir):
+    app, _ = _run(workdir)
+    assert any("Which Philips-related topics" in item.value for item in app.subheader)
+    groups = next(box for box in app.multiselect if box.label == "Topic groups")
+    groups.set_value(["consumer product"]).run()
+    assert not app.exception
+    assert set(app.dataframe[-1].value.index) == {"Philishave", "Philips Norelco"}
+
+
+def test_wikipedia_table_matches_the_committed_results():
+    from samples.validation.build_attention import OUTPUT, rows
+
+    saved = pd.read_csv(OUTPUT)
+    assert len(saved) == 93 and saved.to_dict("records") == rows()

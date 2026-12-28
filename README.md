@@ -18,7 +18,7 @@ Build the project in layers so students can see how a data science notebook beco
 6. **Evaluate honestly**: use repeated cross-validation, a likely range, a word-list baseline, a confusion matrix, and recall per class.
 7. **Explain and monitor**: show signed term weights, a word cloud, data drift, and model prediction drift.
 8. **Serve the model**: add FastAPI routes and Swagger so students can call the model as an API.
-9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the four teaching tabs.
+9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the five teaching tabs.
 10. **Automate delivery**: use GitHub Actions for checkout, Pylint, pytest reports, model training, Docker builds, and tagged releases.
 11. **Deploy**: push the project through GitHub Actions and deploy the Streamlit dashboard from the GitHub repository.
 
@@ -31,7 +31,7 @@ socialpulse-ai/
 ├── requirements.txt                   # Local, CI, and Streamlit Cloud dependencies
 ├── requirements-api.txt               # FastAPI container dependency set
 ├── requirements-dashboard.txt         # Streamlit container dependency set
-├── app.py                             # Four-tab Streamlit dashboard
+├── app.py                             # Five-tab Streamlit dashboard
 ├── api/
 │   ├── __init__.py
 │   ├── main.py                        # FastAPI application and Swagger setup
@@ -61,7 +61,8 @@ socialpulse-ai/
 │       └── metrics.py                 # Prometheus counters
 ├── data/
 │   └── static/
-│       └── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+│       ├── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+│       └── wikipedia_attention.csv    # Real Wikipedia page views and edits per topic
 ├── artifacts/
 │   └── .gitkeep                       # Generated model files are ignored
 ├── tests/
@@ -85,7 +86,7 @@ socialpulse-ai/
     └── cd.yml                         # Tagged GHCR and GitHub Release deployment
 ```
 
-Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The static teaching dataset is the only data file that needs to be committed.
+Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The files in `data/static/` are the only data the app needs.
 
 ### Suggested classroom sequence
 
@@ -183,6 +184,19 @@ python -m src.data.ingestion --static --output data/raw/philips_social.csv
 ```
 
 It contains 24 invented, Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
+
+### Wikipedia attention data
+
+`data/static/wikipedia_attention.csv` holds real data built from Wikipedia: monthly page views and edit counts for 31 Philips-related topics in August 2018, 2024 and 2026. The dashboard shows it in tab 5. Rebuild it with `python -m samples.validation.build_attention`.
+
+It answers a different question from the sentiment model:
+
+| Question | Data |
+|---|---|
+| **What** are people paying attention to? | Wikipedia page views (real) |
+| **How** do people feel about it? | Reddit posts with labels (only 24 invented examples so far) |
+
+Page views are not sentiment labels, so they are not used to train the model. How the counts were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`.
 
 ## Input screening
 

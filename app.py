@@ -59,6 +59,7 @@ st.caption("A practical Reddit sentiment dashboard: business KPIs, model quality
 model_path = Path("artifacts/model.joblib")
 data_path = Path("data/raw/philips_social.csv")
 static_path = Path("data/static/reddit_posts.csv")
+attention_path = Path("data/static/wikipedia_attention.csv")
 if not data_path.exists():
     data_path = static_path
 if not model_path.exists() and data_path.exists():
@@ -95,8 +96,9 @@ current = data.iloc[max(1, len(data) // 2):].copy()
 reference_predictions = pd.Series(reference["predicted_sentiment"])
 current_predictions = pd.Series(current["predicted_sentiment"])
 
-tab_prediction, tab_model, tab_data, tab_features = st.tabs([
-    "1. Prediction & KPIs", "2. Model evaluation & drift", "3. Data drift & NLP", "4. Feature importance"
+tab_prediction, tab_model, tab_data, tab_features, tab_wiki = st.tabs([
+    "1. Prediction & KPIs", "2. Model evaluation & drift", "3. Data drift & NLP", "4. Feature importance",
+    "5. Wikipedia attention"
 ])
 
 with tab_prediction:
@@ -212,3 +214,31 @@ with tab_features:
     axis.set_ylabel("TF-IDF term or phrase")
     axis.axvline(0, color="#173b35", linewidth=0.8); fig.tight_layout(); st.pyplot(fig, clear_figure=True)
     st.caption("Green terms support the selected class; red terms pull away from it. This is association, not causation.")
+
+with tab_wiki:
+    st.subheader("Which Philips-related topics people read about")
+    st.write("Real monthly page views of English Wikipedia articles. This measures attention, not opinion: "
+             "a topic can be widely read for good or bad reasons.")
+    if not attention_path.exists():
+        st.info("The Wikipedia table is missing. Run `python -m samples.validation.build_attention`.")
+    else:
+        attention = pd.read_csv(attention_path)
+        months = sorted(attention["month"].unique())
+        groups = st.multiselect("Topic groups", sorted(attention["group"].unique()), default=None,
+                                placeholder="All groups")
+        if groups:
+            attention = attention[attention["group"].isin(groups)]
+        month = st.selectbox("Month", months, index=len(months) - 1)
+        chosen = attention[attention["month"] == month].nlargest(15, "views").sort_values("views")
+        fig, axis = plt.subplots(figsize=(9, max(2.0, 0.4 * len(chosen) + 1)))
+        bars = axis.barh(chosen["keyword"], chosen["views"], color="#0e7c66")
+        axis.bar_label(bars, labels=[f"{value:,}" for value in chosen["views"]], padding=3)
+        axis.set_title(f"Most-read topics, {month}")
+        axis.set_xlabel("Page views in the month")
+        axis.margins(x=0.12); fig.tight_layout(); st.pyplot(fig, clear_figure=True)
+        table = attention.pivot(index="keyword", columns="month", values="views").sort_values(months[-1], ascending=False)
+        st.write("Views by month")
+        st.dataframe(table.style.format("{:,.0f}"), use_container_width=True)
+        st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
+                   "traffic, so compare topics within a month rather than one topic across months. "
+                   "Source: Wikimedia pageviews (CC0).")
