@@ -62,15 +62,52 @@ Keyword changes of 2 or more between the months, matched to logged moves in the 
 - Health technology (16 to 0): moves on 2018-08-25 and 2020-06-15 are in the window. Explains part of the change.
 - ASML Holding, Eindhoven, Gerard Philips, Grundig, Home appliance, NXP Semiconductors, PSV Eindhoven, Philips, ProPublica, Respironics, Sleep apnea: no logged move in the window. These are edit-activity changes, not title changes.
 
-## 5. Pageview check
+## 5. Pageview check (titles combined)
 
-Monthly pageviews (all-access, all-agents) for each keyword's first title in `terms.tsv`, for 2018-08 and 2024-08 only. Results: `pageviews.json` is kept in the scratchpad (not committed). Only two months are compared, so this is a descriptive comparison, not a correlation.
+Monthly pageviews (all-access, all-agents) for 2018-08 and 2024-08 only. Views are recorded under the title a reader requested, so each keyword sums the same set of old and new titles in both months. Titles come from `terms.tsv` and `terms_by_period.tsv`, plus `Compact_Cassette`, which the 2018-08 dump shows was the title of the Cassette tape article (page 65880).
 
-- 28 keywords have views in both months. Three returned no pageview data for that title in 2018-08 (Hillhouse Investment, Philips Norelco, Signify N.V.).
-- Among the keywords whose count changed between the months, the direction of the count change matches the direction of the pageview change in 12 cases and differs in 9.
-- Directions differ for CD-i, Exor (company), FDA, Frits Philips, Gerard Philips, Health technology, NXP Semiconductors, Peter Navarro and Philips. Most of these rest on changes of one to three edits.
-- **Title limit:** views were fetched for the first title in `terms.tsv` only, not for the title in use that month. CD-i was at `Philips_CD-i` in 2018-08, so its 2018 views (2,088) are not the article's full views. Ventilator, ASML Holding, Respironics and Philips also have a second title that was not added. Read the view changes for these keywords as unreliable until the titles are combined.
-- Edit counts and pageviews measure different things. The comparison shows where they diverge, not which one is right.
+Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC0).
+
+| Keyword | Views 2018-08 | Views 2024-08 | Edits 2018-08 | Edits 2024-08 | Same direction |
+|---|---|---|---|---|---|
+| Philips | 119,352 | 58,831 | 4 | 6 | no |
+| Eindhoven | 24,140 | 20,817 | 7 | 3 | yes |
+| Signify N.V. | 855 | 5,226 | 0 | 0 | - |
+| Respironics | 2,402 | 1,344 | 3 | 0 | yes |
+| Hillhouse Investment | no data | 3,382 | 0 | 0 | - |
+| Gerard Philips | 3,511 | 3,520 | 3 | 0 | no |
+| Anton Philips | 1,488 | 2,476 | 0 | 0 | - |
+| Frits Philips | 1,681 | 2,131 | 1 | 0 | no |
+| Philips (family) | 774 | 1,190 | 0 | 0 | - |
+| Feike Sijbesma | 283 | 1,374 | 0 | 0 | - |
+| Frans van Houten | 1,726 | 724 | 0 | 0 | - |
+| Philishave | 1,162 | 1,309 | 0 | 0 | - |
+| Philips Norelco | 2,607 | 3,322 | 0 | 0 | - |
+| Magnavox | 6,165 | 6,801 | 0 | 1 | yes |
+| CD-i | 11,155 | 12,474 | 23 | 0 | no |
+| Compact disc | 45,752 | 45,923 | 20 | 20 | - |
+| Cassette tape | 34,152 | 34,379 | 5 | 6 | yes |
+| Home appliance | 17,146 | 19,095 | 0 | 2 | yes |
+| Health technology | 4,935 | 7,515 | 16 | 0 | no |
+| PSV Eindhoven | 97,422 | 89,493 | 34 | 17 | yes |
+| ASML Holding | 15,158 | 54,193 | 1 | 4 | yes |
+| NXP Semiconductors | 19,264 | 16,085 | 0 | 13 | no |
+| Exor (company) | 20,927 | 23,926 | 3 | 2 | no |
+| Grundig | 7,512 | 7,808 | 5 | 13 | yes |
+| Sleep apnea | 80,005 | 46,383 | 9 | 2 | yes |
+| CPAP | 26,836 | 14,655 | 1 | 0 | yes |
+| Ventilator | 22,647 | 23,437 | 1 | 2 | yes |
+| FDA | 48,104 | 40,894 | 1 | 2 | no |
+| ProPublica | 16,425 | 14,432 | 25 | 6 | yes |
+| Peter Navarro | 34,223 | 21,739 | 2 | 3 | no |
+| Lumileds | 3,091 | 1,882 | 0 | 0 | - |
+
+- **Directions:** 12 keywords agree and 9 differ. A split like that is no better than a coin toss, so edits do not track readership here. Combining the titles did not change which keywords agree.
+- **Renames explained the biggest jumps.** With titles combined, Cassette tape goes from 1,419 to 34,152 views in 2018-08 and is flat (34,379 in 2024-08). CD-i is up 12%, not nearly five times. Ventilator is up 3%, not nearly nine times.
+- **ASML Holding still grows** (15,158 to 54,193), so that rise is not a rename effect.
+- Hillhouse Investment has no 2018-08 data under its known title.
+- `Ventilator` and `Mechanical_ventilation` are separate articles that share one keyword. Philips and Philips Norelco include old titles that now redirect.
+- This is two months per keyword, and most edit changes are one to three edits. It is a description, not a correlation.
 
 ## Reading the results
 
