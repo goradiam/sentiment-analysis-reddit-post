@@ -23,9 +23,17 @@ Started 2026-12-28. The ideas and their sources are in `UNUSED_WIKIPEDIA_METHODS
 
 - **Philips itself is steadier than most:** a rise of 50% is found at least 80% of the time, with no false alarms in the test months.
 - **The alarm is reliable for only 16 of 31 topics** for single months, and 22 of 31 for six months.
-- **It does not work** for Peter Navarro, whose news coverage swamps everything, or for Signify N.V., where even a fivefold rise is missed.
+- **It does not work** for Peter Navarro, whose news coverage swamps everything, or for Signify N.V., where even a fivefold rise is missed because of the gap described below.
 
 **What this means:** do not read a single-month rise below about double as a real event, unless the topic's own row says it can be detected. This fits the 2021 Respironics recall barely showing: that topic needs a doubling, and its alarm is not reliable.
+
+### Found along the way: Signify's rise is not real
+
+The trend chart shows Signify N.V. rising from about 60 views a month to about 5,000 in early 2021. **That is the article being created, not interest growing.** The log shows it was created on 26 January 2021. Before that, "Philips Lighting" was only a redirect, so there was no article to read.
+
+- Do not compare Signify before and after January 2021.
+- The dashboard does not say this yet.
+- Feike Sijbesma's first three months (January to March 2018) are also unusually low. The reason is not confirmed.
 
 **How it works:** each month is compared with the median of the 12 months before it. The alarm level comes from 2021-05 to 2023-12, and is tested on 2024-01 to 2026-11.
 
