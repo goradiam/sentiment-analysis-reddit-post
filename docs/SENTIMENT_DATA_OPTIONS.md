@@ -60,7 +60,7 @@ If you are at a university, apply to Reddit for Researchers in parallel. It is t
 ## Effect on this project
 
 - The 24 example posts are invented and now used only in tests, and the code does not call Reddit, so nothing here breaks the rules above.
-- `scratchpad2.ipynb` loaded GoEmotions from Hugging Face. Its saved outputs hold only counts, charts and invented examples, not real comments. Do not rerun that cell.
+- `scratchpad2.ipynb`, now only on the `learning` branch, loaded GoEmotions from Hugging Face. Its saved outputs hold only counts, charts and invented examples, not real comments. Do not rerun that cell.
 - The project should be described as sentiment on **product comments**, not as a Reddit monitoring tool, until Reddit data is allowed.
 
 ## Not checked
