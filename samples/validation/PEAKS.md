@@ -40,6 +40,10 @@ Taken together, people in India were probably checking whether Philips is a Chin
 - Gerard Philips, Philips (family) and Signify rose slightly on some of the same days. Panasonic, Sony and Siemens did not, so it was about Philips and not electronics in general.
 - Philips announcements found for that month came later, or were too small to explain it.
 
+## Signify, January 2021: the article is new
+
+Wikipedia's log shows "Signify (company)" was created on 26 January 2021 and moved to "Signify N.V." on 13 September 2022. "Philips Lighting" was only a redirect before that. The jump is not growing interest.
+
 ## Sources and limits
 
 - Daily views: Wikimedia pageviews API, `agent=user`.

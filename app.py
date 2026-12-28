@@ -76,6 +76,7 @@ else:
     st.dataframe(table.style.format("{:,.0f}"), use_container_width=True)
     st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
                "traffic and include bots, so compare topics within a month rather than one topic across months. "
+               "Signify's article did not exist before January 2021. "
                "Source: Wikimedia pageviews (CC0).")
 if trends_path.exists():
     st.divider()

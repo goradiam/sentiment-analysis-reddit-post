@@ -96,6 +96,10 @@ Moves can split one article's views across two titles. The logging dump records 
 
 Wikipedia text, including the text dumps, is published under CC BY-SA 4.0. The analytics datasets (clickstream, pageviews, MediaWiki history) are CC0. See `docs/LICENCE_RISK_REGISTER.md`. Check the licence before publishing anything derived from them, including labelled datasets.
 
+## Pitfall: a new article can look like a rise in interest
+
+A topic has almost no views until someone writes its article. Signify N.V. went from about 60 views a month to about 5,000 because its article was created on 26 January 2021. Check the creation date before reading a rise as interest.
+
 ## Pitfall: bots can look like public interest
 
 `agent=all-agents` counts bots. In July 2022, Magnavox had 66,417 views, about ten times its usual level, but only 7% came from people. For trends, use `agent=user`.
