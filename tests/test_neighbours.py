@@ -1,4 +1,5 @@
 import gzip
+import json
 
 import pytest
 
@@ -48,3 +49,9 @@ def test_new_articles_do_not_count_as_neighbours(monkeypatch):
     others = {f"N{i}": _series(100, 90) for i in range(9)} | {"New": {m: 90 for m in MONTHS if m > "2020"}}
     row = _report(monkeypatch, 90, others)
     assert row["neighbours"] == 9 and row["verdict"] == "too few neighbours"
+
+
+def test_saved_result_matches_the_saved_views():
+    chosen, views, result = (json.loads(p.read_text(encoding="utf-8")) for p in (nb.CHOSEN, nb.VIEWS, nb.RESULT))
+    raw = json.loads(nb.RAW.read_text(encoding="utf-8"))["user"]
+    assert nb.report(chosen, views, raw) == result

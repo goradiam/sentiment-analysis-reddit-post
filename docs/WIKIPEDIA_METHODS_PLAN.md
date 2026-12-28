@@ -6,7 +6,7 @@ Started 2026-12-28. The ideas and their sources are in `UNUSED_WIKIPEDIA_METHODS
 |---|---|---|---|
 | 1 | Add the views of every redirect to each article | A topic is affected if it gains 5% or more, or its 2018 to 2026 change moves by 5 points or more | Running |
 | 2 | Plant fake jumps in real view data | Detectable: found at least 80% of the time. Reliable: at most 5% false alarms | **Done** |
-| 3 | Compare each topic with its neighbouring articles | A topic differs from its field if its change is outside the middle 80% of its neighbours' changes | Running |
+| 3 | Compare each topic with its neighbouring articles | A topic differs from its field if its change is outside the middle 80% of its neighbours' changes | **Done** |
 | 4 | Cleaner edit counts, views by country, dispute score | Only if steps 1 to 3 show a need | Not planned yet |
 
 ## Step 2: how big must a rise be before we would notice it?
@@ -80,3 +80,25 @@ People were left out after a first list, seen without any view numbers, included
 - An article that lost readers and stopped being clicked by 2024 cannot be chosen, which may make the field look healthier than it was.
 - Sleep apnea and CPAP share some neighbours, so their verdicts are not independent.
 - One topic in five would fall outside the middle 80% by chance alone.
+
+### Result
+
+**Philips, Sleep apnea and CPAP moved with their fields. ASML rose far more than its field.**
+
+| Topic | Change | Typical neighbour | Middle 80% of neighbours | Verdict |
+|---|---|---|---|---|
+| Philips | -22% | -32% | -71% to +14% | Moved with its field |
+| Sleep apnea | -63% | -62% | -72% to -55% | Moved with its field |
+| CPAP | -70% | -59% | -83% to -16% | Moved with its field |
+| ASML Holding | +407% | -28% | -57% to +76% | **Rose more than its field** |
+| Respironics | -49% | - | - | No verdict: one neighbour |
+
+Changes are in share of all Wikipedia traffic. Total traffic itself fell 17% between the two periods.
+
+- **Sleep apnea is the clearest case.** Every neighbour fell by 50% or more, so its fall says nothing particular about sleep apnea.
+- **Philips and CPAP are weaker results.** Their neighbours vary so much that only a very large difference would have shown. "Moved with its field" means no difference was found, not that there is none.
+- **ASML's rise is not a new article.** Its views grow every year from 2018 to 2025, with no gap. ASM International, its former parent, rose 259%.
+- **Some neighbours are poor matches**, such as ASAP Mob for sleep apnea and Concorde for CPAP. They were kept because the rule was already set.
+- This does not say why a field fell. Fewer people reaching Wikipedia, or fewer people interested, would look the same.
+
+Run it with `python -m samples.validation.neighbours`. Each neighbour's change is in `samples/validation/neighbours_result.json`.
