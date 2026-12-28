@@ -44,6 +44,8 @@ https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/{ac
 
 Hourly view counts for every page are published under `https://dumps.wikimedia.org/other/pageviews/`. Each file is several hundred MB compressed, so scanning a month means downloading tens of gigabytes. The project did not use them. The API covers the titles needed here.
 
+**Which page did readers reach?** The monthly files under `https://dumps.wikimedia.org/other/pageview_complete/monthly/` (CC0) also hold a page ID, taken after any redirect. They are about 3 GB each but sorted by title, so `samples/validation/redirect_page_ids.py` reads only the parts it needs. Use this rather than a page history, which follows a page when it is moved and can describe the wrong title. A few titles contain line breaks and split a record; skip lines without six fields.
+
 ## 5. SQL dumps for titles
 
 Files in `https://dumps.wikimedia.org/enwiki/latest/`:

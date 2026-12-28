@@ -11,6 +11,12 @@ Rules set before the first run:
 - A topic is affected if its views change by 5% or more, or its 2018 to 2026 change moves by 5 points
   or more. These are the limits used when the redirects were first counted.
 
+The main titles that are redirects today are checked too. That was added after the first run.
+
+A page history follows the page when it is moved, so it can describe another title. `LOGGED` gives the
+names where that happened, dated from the move log and confirmed by the page IDs in
+`redirect_page_ids.json`. The report lists every other name whose history and page ID disagree about the topic.
+
 Views from before a name's first saved edit are reported separately. The page history cannot say
 where they went: another page may have had the name before it was moved.
 """
@@ -30,6 +36,10 @@ from samples.validation.redirect_views import (
     LISTS, MIN_GAIN, MIN_TREND_SHIFT, PAUSE, VIEWS, by_month, change, underscore)
 
 TARGETS, RESULT = HERE / "redirect_targets.json", HERE / "redirect_targets_result.json"
+LOGGED = {
+    "ASML": [["2010-01-01T00:00:00Z", "ASML"], ["2018-05-24T00:00:00Z", "ASML_(disambiguation)"], ["2026-03-28T00:00:00Z", "ASML"]],
+    "CPAP": [["2010-01-01T00:00:00Z", "CPAP_(disambiguation)"], ["2020-03-29T00:00:00Z", "Continuous_positive_airway_pressure"]],
+}
 LINK = re.compile(r"#\s*redirect\s*:?\s*\[\[\s*:?([^\]|]+)", re.IGNORECASE)
 
 
@@ -78,9 +88,30 @@ def elsewhere(history: list[list], own: set[str], end: str) -> list[dict]:
     return result
 
 
+def wanted_names(lists: dict) -> list[str]:
+    """The added names that were checked, and the main titles that are redirects today."""
+    mains = [n for group in titles().values() for n in group if lists["current_title"].get(n, n) != n]
+    return list(dict.fromkeys([*_load(HISTORY), *mains]))
+
+
+def disagreements(history: dict, ids: dict, pages: dict, own: dict[str, set[str]]) -> list[dict]:
+    """Names that led to a topic in some month by page history but not by page ID, or the reverse."""
+    result = []
+    for month, found in ids.items():
+        for name, stretches in history.items():
+            known = {p: v for p, v in found[name].items() if p != "null"}
+            at = [page for start, page in stretches if start[:7] < month]
+            if not known or not at or any(start[:7] == month for start, _ in stretches):
+                continue
+            by_id, by_history = pages[max(known, key=known.get)], (at[-1] or name).partition("#")[0]
+            if any(name in group and (by_id in group) != (by_history in group) for group in own.values()):
+                result.append({"name": name, "month": month, "history": by_history, "page_id": by_id})
+    return result
+
+
 def fetch() -> None:
     saved = _load(TARGETS)
-    wanted = list(_load(HISTORY))
+    wanted = wanted_names(_load(LISTS))
     for title in wanted:
         if title in saved:
             continue
@@ -93,14 +124,16 @@ def fetch() -> None:
 def report(lists: dict, views: dict, raw: dict, history: dict, end: str) -> dict:
     """Names that led elsewhere, views with no known target, and each affected topic's figures."""
     own, moved, early, topics = same_topic_names(lists), [], [], []
-    for topic, names in saved_counted().items():
+    views = views | raw["titles"]
+    for topic, added in saved_counted().items():
+        names = list(dict.fromkeys(titles()[topic] + added))
         cleaned = dict(views)
         for name in names:
             if name not in history:
-                continue  # under 500 views in all, not checked
+                continue  # an article today, or under 500 views in all
             first = history[name][0][0][:7]
             before = sum(v for month, v in views[name].items() if month < first)
-            if before:
+            if before and name in added:  # a main title was the article itself before it moved
                 early.append({"topic": topic, "name": name, "first_edit": history[name][0][0][:10], "views_before": before})
             away = elsewhere(history[name], own[topic], end)
             if sum(stretch["days"] for stretch in away) < MAX_ARTICLE_DAYS:
@@ -112,13 +145,13 @@ def report(lists: dict, views: dict, raw: dict, history: dict, end: str) -> dict
                           "views_elsewhere": sum(views[name].values()) - sum(kept.values())})
         if cleaned == views:
             continue
-        base = by_month(titles()[topic], raw["titles"])
-        now, clean = ({m: base[m] + extra.get(m, 0) for m in base} for extra in (by_month(names, views), by_month(names, cleaned)))
+        now, clean = by_month(names, views), by_month(names, cleaned)
         loss = 1 - sum(clean.values()) / sum(now.values())
         old, new = change(now, raw["total"]), change(clean, raw["total"])
-        shift = abs(new - old) if old is not None and new is not None else 0
-        topics.append({"topic": topic, "views_removed": round(loss, 4), "change_now": round(old, 4), "change_cleaned": round(new, 4),
-                       "affected": loss >= MIN_GAIN or shift >= MIN_TREND_SHIFT})
+        shift = abs(new - old) if new is not None else None  # no figure left counts as affected
+        topics.append({"topic": topic, "views_removed": round(loss, 4), "change_now": round(old, 4),
+                       "change_cleaned": None if new is None else round(new, 4),
+                       "affected": loss >= MIN_GAIN or shift is None or shift >= MIN_TREND_SHIFT})
     return {"led_elsewhere": sorted(moved, key=lambda r: -r["views_elsewhere"]), "topics": topics,
             "before_first_edit": sorted(early, key=lambda r: -r["views_before"])}
 
@@ -130,10 +163,12 @@ def main(argv=None) -> None:
         fetch()
         return
     history = _load(TARGETS)
-    missing = set(_load(HISTORY)) - set(history)
+    missing = set(wanted_names(_load(LISTS))) - set(history)
     if missing:
         raise SystemExit(f"{len(missing)} names have no saved history yet; run --fetch")
-    result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history, "2026-12-01T00:00:00Z")
+    result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history | LOGGED, "2026-12-01T00:00:00Z")
+    result["history_and_page_id_disagree"] = disagreements(
+        history, _load(HERE / "redirect_page_ids.json"), _load(HERE / "redirect_pages.json"), same_topic_names(_load(LISTS)))
     RESULT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=1))
 

@@ -47,9 +47,56 @@ This differs slightly from the table above, which leaves out nothing but section
 
 In the monthly table, Compact disc now ranks just above Philips in August 2026 (54,051 against 53,938 views). Without the other names it was 45,010 against 52,015. The table includes bots, so a gap this small says nothing about readers.
 
-- **Not checked:** whether a name pointed to a different article earlier. Its older views could then belong to another topic.
+- **Some names led to a different article for part of the time.** See the next section. The dashboard still counts those views.
 - **Steps 2 and 3 still use the main titles only**, so their results stay as first recorded.
 - **In `wikipedia_attention.csv` the recorded views are unchanged.** The added views are in their own column.
+
+### Did the names always lead to the same topic?
+
+**Mostly yes. Two topics pass the limit for "affected": ASML Holding and Signify N.V.** The limits are the ones used above: 5% of the views, or 5 points on the 2018 to 2026 change. No topic changes direction.
+
+Every main title was checked, and every added name with 500 views or more. Without the months in which a name led elsewhere:
+
+| Topic | Views removed | Change now | Change without them | Affected |
+|---|---|---|---|---|
+| ASML Holding | 3.0% | +409% | +417% | **Yes** |
+| Signify N.V. | 2.6% | +974% | no figure | **Yes** |
+| CPAP | 2.9% | -71% | -67% | No |
+| Home appliance | 1.2% | -38% | -36% | No |
+| Lumileds | 1.3% | -57% | -57% | No |
+| Cassette tape | 0.1% | -14% | -14% | No |
+| Compact disc | 0.1% | -28% | -28% | No |
+
+| Name | Led to | When (since 2018) |
+|---|---|---|
+| ASML | a list of meanings | 24 May 2018 to 28 March 2026 |
+| CPAP | a list of meanings | until 29 March 2020 |
+| Philips Lighting | Philips | until 19 February 2021 |
+| Color Kinetics | Philips | until 25 March 2021 |
+| Domestic appliance | Major appliance | until 20 January 2026 |
+| Electrical appliance, Electric appliances | Small appliance | until 6 May 2020 |
+| Luxeon | Philips | 18 January 2019 to 18 April 2024 |
+| DTS-CD | 5.1 Music Disc | until 4 September 2023 |
+| Eight cassette names | Audiotape, or the separate article Cassette (format) | parts of 2025 and 2026 |
+
+- **Signify has no 2018 figure without them.** What was counted for 2018 were visits to the Philips page. This confirms the advice not to compare it before and after January 2021.
+- **A list of meanings is not a different topic for every reader.** Many who looked up "ASML" probably wanted the company. The views are removed because we cannot tell.
+
+**How it was checked.** Three sources, because each one misses something:
+
+1. **Page IDs** in Wikimedia's monthly "pageview complete" files (CC0) say which page readers reached. All 227 names were looked up in August 2018 and August 2026. The views matched the API in all 454 cases.
+2. **Page histories** give the dates in between. They follow a page when it is moved, so they can describe the wrong title. This happened for ASML and CPAP.
+3. **The move log** dates those two.
+
+Wherever they could be compared, the page IDs and the page histories agree on whether a name led to its topic.
+
+**Limits**
+
+- Page IDs were read for two months only. In between, the dates rest on histories and the log.
+- Where "Cassette tape" led from February to May 2025 is not known, because that page was deleted. This is outside the months compared.
+- The main titles and the two dates from the log were added after the first run. The limits did not change.
+
+The scripts are `samples/validation/redirect_page_ids.py` and `redirect_targets.py`.
 
 ## Is step 4 needed?
 

@@ -35,3 +35,22 @@ def test_months_that_led_elsewhere_are_removed(monkeypatch):
     assert result["led_elsewhere"][0]["views_elsewhere"] == 50
     assert result["before_first_edit"] == [{"topic": "T", "name": "Alias", "first_edit": "2018-03-05", "views_before": 50}]
     assert len(result["topics"]) == 1 and result["topics"][0]["change_now"] < result["topics"][0]["change_cleaned"]
+
+
+def test_a_main_title_that_led_elsewhere_can_leave_no_base_figure(monkeypatch):
+    monkeypatch.setattr(rt, "titles", lambda: {"T": ["New", "Old"]})
+    monkeypatch.setattr(rt, "saved_counted", lambda: {"T": []})
+    months = [f"{y}-{m:02d}" for y in (2018, 2026) for m in range(1, 12)]
+    raw = {"titles": {"New": {"2026-01": 9000}, "Old": dict.fromkeys(months, 1)}, "total": dict.fromkeys(months, 1000)}
+    history = {"Old": [["2010-01-01T00:00:00Z", "Parent"], ["2021-01-26T00:00:00Z", "New"]]}
+    topic = rt.report({"current_title": {"Old": "New"}, "to_section": {}}, {}, raw, history, "2026-12-01T00:00:00Z")["topics"][0]
+    assert topic["change_cleaned"] is None and topic["affected"]
+
+
+def test_histories_are_compared_with_page_ids():
+    history = {"A": [["2010-01-01T00:00:00Z", "X#Part"]], "B": [["2010-01-01T00:00:00Z", None]], "C": [["2018-08-02T00:00:00Z", "X"]]}
+    ids = {"2018-08": {"A": {"1": 5, "null": 9}, "B": {"1": 5}, "C": {"2": 1}}}
+    found = rt.disagreements(history, ids, {"1": "X", "2": "Y"}, {"T": {"A", "B", "C", "X"}})
+    assert found == []
+    found = rt.disagreements(history, ids, {"1": "Z", "2": "Y"}, {"T": {"A", "B", "C", "X"}})
+    assert found == [{"name": n, "month": "2018-08", "history": h, "page_id": "Z"} for n, h in (("A", "X"), ("B", "B"))]
