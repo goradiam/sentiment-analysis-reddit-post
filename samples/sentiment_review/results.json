@@ -1,0 +1,210 @@
+{
+ "rows": 24,
+ "class_counts": {
+  "positive": 9,
+  "neutral": 8,
+  "negative": 7
+ },
+ "majority_accuracy": 0.375,
+ "seed_42": {
+  "seed": 42,
+  "accuracy": 0.8333333333333334,
+  "macro_f1": 0.8222222222222223,
+  "verdict": "satisfactory_with_caveats"
+ },
+ "splits": {
+  "count": 200,
+  "accuracy": {
+   "p5": 0.3333333333333333,
+   "median": 0.6666666666666666,
+   "p95": 0.8333333333333334
+  },
+  "macro_f1": {
+   "p5": 0.3333333333333333,
+   "median": 0.5333333333333333,
+   "p95": 0.8222222222222223
+  },
+  "verdicts": {
+   "satisfactory_with_caveats": 168,
+   "not_satisfactory": 32
+  },
+  "share_scoring_at_or_above_seed_42": 0.175
+ },
+ "gate_on_shuffled_labels": {
+  "runs": 200,
+  "passed": 51
+ },
+ "cross_validation": {
+  "accuracy": 0.6208333333333333,
+  "labels": [
+   "negative",
+   "neutral",
+   "positive"
+  ],
+  "confusion_share_by_true_class": [
+   [
+    0.524,
+    0.199,
+    0.277
+   ],
+   [
+    0.249,
+    0.384,
+    0.368
+   ],
+   [
+    0.073,
+    0.036,
+    0.891
+   ]
+  ],
+  "shuffled_label_accuracy": {
+   "p5": 0.16666666666666666,
+   "median": 0.3333333333333333,
+   "p95": 0.5416666666666666
+  },
+  "p_value_vs_shuffled": 0.009950248756218905,
+  "unseen_word_share": 0.4763059475246975
+ },
+ "confidence": {
+  "held_out_mean": 0.3810954186201387,
+  "when_right": 0.38185766872570115,
+  "when_wrong": 0.37987779832164265,
+  "served_model_on_all_posts_as_dashboard_shows": 0.4739768605083912,
+  "served_model_accuracy_on_its_training_rows": 1.0
+ },
+ "probes": {
+  "right": 4,
+  "count": 16,
+  "rows": [
+   {
+    "kind": "praise with new words",
+    "text": "Absolutely fantastic shaver and worth every cent.",
+    "expected": "positive",
+    "predicted": "positive",
+    "confidence": 0.41,
+    "known_words": "2/7"
+   },
+   {
+    "kind": "praise with new words",
+    "text": "Best purchase I have made this year.",
+    "expected": "positive",
+    "predicted": "neutral",
+    "confidence": 0.367,
+    "known_words": "1/6"
+   },
+   {
+    "kind": "praise with new words",
+    "text": "So happy with my new toothbrush.",
+    "expected": "positive",
+    "predicted": "positive",
+    "confidence": 0.364,
+    "known_words": "2/6"
+   },
+   {
+    "kind": "complaint with new words",
+    "text": "Total waste of money.",
+    "expected": "negative",
+    "predicted": "neutral",
+    "confidence": 0.346,
+    "known_words": "0/4"
+   },
+   {
+    "kind": "complaint with new words",
+    "text": "The handle snapped off on day one.",
+    "expected": "negative",
+    "predicted": "positive",
+    "confidence": 0.352,
+    "known_words": "3/7"
+   },
+   {
+    "kind": "complaint with new words",
+    "text": "Terrible battery life and awful customer service.",
+    "expected": "negative",
+    "predicted": "positive",
+    "confidence": 0.377,
+    "known_words": "1/7"
+   },
+   {
+    "kind": "negation",
+    "text": "The airfryer is not easy to clean.",
+    "expected": "negative",
+    "predicted": "positive",
+    "confidence": 0.434,
+    "known_words": "7/7"
+   },
+   {
+    "kind": "negation",
+    "text": "The picture quality is not great.",
+    "expected": "negative",
+    "predicted": "positive",
+    "confidence": 0.433,
+    "known_words": "6/6"
+   },
+   {
+    "kind": "negation",
+    "text": "I have no complaints about the coffee machine.",
+    "expected": "positive",
+    "predicted": "neutral",
+    "confidence": 0.42,
+    "known_words": "3/7"
+   },
+   {
+    "kind": "question",
+    "text": "Is the airfryer easy to clean?",
+    "expected": "neutral",
+    "predicted": "positive",
+    "confidence": 0.453,
+    "known_words": "6/6"
+   },
+   {
+    "kind": "question",
+    "text": "Does the television have great picture quality?",
+    "expected": "neutral",
+    "predicted": "positive",
+    "confidence": 0.435,
+    "known_words": "5/7"
+   },
+   {
+    "kind": "question",
+    "text": "Which toothbrush head fits this model?",
+    "expected": "neutral",
+    "predicted": "neutral",
+    "confidence": 0.414,
+    "known_words": "2/6"
+   },
+   {
+    "kind": "sarcasm",
+    "text": "Great - another blender that died after a week.",
+    "expected": "negative",
+    "predicted": "negative",
+    "confidence": 0.378,
+    "known_words": "4/7"
+   },
+   {
+    "kind": "sarcasm",
+    "text": "Love paying extra for filters every month.",
+    "expected": "negative",
+    "predicted": "neutral",
+    "confidence": 0.342,
+    "known_words": "5/7"
+   },
+   {
+    "kind": "off topic",
+    "text": "Eindhoven is a city in the Netherlands.",
+    "expected": "neutral",
+    "predicted": "positive",
+    "confidence": 0.358,
+    "known_words": "2/6"
+   },
+   {
+    "kind": "off topic",
+    "text": "The meeting starts at nine tomorrow.",
+    "expected": "neutral",
+    "predicted": "negative",
+    "confidence": 0.371,
+    "known_words": "2/6"
+   }
+  ]
+ }
+}
