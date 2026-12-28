@@ -1,0 +1,101 @@
+{
+ "month": "2026-08",
+ "file": "2026-11.enwiki.2026-08.tsv.bz2",
+ "bytes": 570705272,
+ "sha256": "a091ee96e4849baac12f9f95b120bbd5bce474066bcaa84acd6f8c38ca0b8dc3",
+ "rows": 6454966,
+ "malformed": 0,
+ "article_edits": 3667723,
+ "selected_pages": {
+  "ASML Holding|ASML": [
+   2875651
+  ],
+  "Anton Philips|Anton_Philips": [
+   3482932
+  ],
+  "CD-i|CD-i": [
+   24883
+  ],
+  "CPAP|Continuous_positive_airway_pressure": [
+   7727600
+  ],
+  "Cassette tape|Cassette_tape": [
+   65880
+  ],
+  "Compact disc|Compact_disc": [
+   6429
+  ],
+  "Eindhoven|Eindhoven": [
+   9420
+  ],
+  "FDA|Food_and_Drug_Administration": [
+   11632
+  ],
+  "Frits Philips|Frits_Philips": [
+   3337471
+  ],
+  "Health technology|Health_technology": [
+   3255966
+  ],
+  "Home appliance|Home_appliance": [
+   185982
+  ],
+  "Magnavox|Magnavox": [
+   39448
+  ],
+  "NXP Semiconductors|NXP_Semiconductors": [
+   6794062
+  ],
+  "PSV Eindhoven|PSV_Eindhoven": [
+   79820
+  ],
+  "Peter Navarro|Peter_Navarro": [
+   9736746
+  ],
+  "Philips|Philips": [
+   23550
+  ],
+  "Philips (family)|Philips_(family)": [
+   47376129
+  ],
+  "Philips Norelco|Philips_Norelco": [
+   2314661
+  ],
+  "Philishave|Philishave": [
+   2438769
+  ],
+  "ProPublica|ProPublica": [
+   13743889
+  ],
+  "Sleep apnea|Sleep_apnea": [
+   28445
+  ],
+  "Ventilator|Mechanical_ventilation": [
+   279711
+  ]
+ },
+ "edits": {
+  "ASML Holding": 10,
+  "Anton Philips": 1,
+  "CD-i": 4,
+  "CPAP": 4,
+  "Cassette tape": 7,
+  "Compact disc": 11,
+  "Eindhoven": 1,
+  "FDA": 3,
+  "Frits Philips": 2,
+  "Health technology": 5,
+  "Home appliance": 1,
+  "Magnavox": 2,
+  "NXP Semiconductors": 4,
+  "PSV Eindhoven": 14,
+  "Peter Navarro": 3,
+  "Philips": 10,
+  "Philips (family)": 1,
+  "Philips Norelco": 1,
+  "Philishave": 1,
+  "ProPublica": 3,
+  "Sleep apnea": 6,
+  "Ventilator": 1
+ }
+}

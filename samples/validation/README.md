@@ -1,6 +1,6 @@
 # Validation of the MediaWiki keyword counts
 
-Sampling months only: 2018-08 and 2024-08. The held-out month is not read.
+Sections 1 to 5 use the sampling months only, 2018-08 and 2024-08. The blind test on 2026-08 was run once, separately: see `docs/BLIND_MONTH_TEST_PLAN.md`. It confirmed that edits and views rank articles similarly within a month (0.66), and did not show that their changes move together (9 of 22).
 
 Script: `mediawiki_validation.py` (fixed seed 42). Results: `results_2018_08_2024_08.json`. Live API check: `audit_api_check.json`.
 
