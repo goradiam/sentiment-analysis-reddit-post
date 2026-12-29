@@ -77,6 +77,20 @@
    "views_elsewhere": 6019
   },
   {
+   "topic": "CD-i",
+   "name": "Green_Book_(CD-interactive_standard)",
+   "elsewhere": [
+    {
+     "target": "Green_Book_(CD_standard)",
+     "start": "2018-01-01",
+     "end": "2019-10-10",
+     "days": 647.7
+    }
+   ],
+   "views": 9588,
+   "views_elsewhere": 2943
+  },
+  {
    "topic": "Signify N.V.",
    "name": "Color_Kinetics",
    "elsewhere": [
@@ -300,6 +314,13 @@
    "change_now": 9.7368,
    "change_cleaned": null,
    "affected": true
+  },
+  {
+   "topic": "CD-i",
+   "views_removed": 0.0026,
+   "change_now": 0.1246,
+   "change_cleaned": 0.1379,
+   "affected": false
   },
   {
    "topic": "Compact disc",

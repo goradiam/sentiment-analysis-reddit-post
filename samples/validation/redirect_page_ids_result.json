@@ -2,6 +2,16 @@
  "checked": 454,
  "led_elsewhere": [
   {
+   "topic": "Philips",
+   "name": "Philips_Design",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Philips_Design",
+   "page": "3199479",
+   "views": 154,
+   "views_elsewhere": 153
+  },
+  {
    "topic": "Signify N.V.",
    "name": "Philips_Lighting",
    "month": "2018-08",
@@ -20,6 +30,26 @@
    "page": "23550",
    "views": 93,
    "views_elsewhere": 72
+  },
+  {
+   "topic": "CD-i",
+   "name": "Green_Book_(CD-interactive_standard)",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Green_Book_(CD_standard)",
+   "page": "4965300",
+   "views": 123,
+   "views_elsewhere": 123
+  },
+  {
+   "topic": "CD-i",
+   "name": "Green_Book_(CD_standard)",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Green_Book_(CD_standard)",
+   "page": "4965300",
+   "views": 641,
+   "views_elsewhere": 635
   },
   {
    "topic": "Compact disc",
@@ -60,6 +90,16 @@
    "page": "176571",
    "views": 209,
    "views_elsewhere": 207
+  },
+  {
+   "topic": "Home appliance",
+   "name": "List_of_home_appliances",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "List_of_home_appliances",
+   "page": "185805",
+   "views": 18513,
+   "views_elsewhere": 18452
   },
   {
    "topic": "ASML Holding",
