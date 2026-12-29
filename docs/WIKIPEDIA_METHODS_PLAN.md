@@ -67,6 +67,7 @@ Every main title was checked, and every added name with 500 views or more. Witho
 | Lumileds | 1.3% | -57% | -57% | No |
 | Cassette tape | 0.1% | -14% | -14% | No |
 | Compact disc | 0.1% | -28% | -28% | No |
+| CD-i | 0.3% | +12% | +14% | No |
 
 | Name | Led to | When (since 2018) |
 |---|---|---|
@@ -78,6 +79,7 @@ Every main title was checked, and every added name with 500 views or more. Witho
 | Electrical appliance, Electric appliances | Small appliance | until 6 May 2020 |
 | Luxeon | Philips | 18 January 2019 to 18 April 2024 |
 | DTS-CD | 5.1 Music Disc | until 4 September 2023 |
+| Green Book (CD-interactive standard) | Green Book (CD standard), then a separate article | until 10 October 2019 |
 | Eight cassette names | Audiotape, or the separate article Cassette (format) | parts of 2025 and 2026 |
 
 - **Signify has no 2018 figure without them.** What was counted for 2018 were visits to the Philips page. This confirms the advice not to compare it before and after January 2021.
@@ -92,6 +94,8 @@ Every main title was checked, and every added name with 500 views or more. Witho
 3. **The move log** dates those two.
 
 Wherever they could be compared, the page IDs and the page histories agree on whether a name led to its topic.
+
+**Corrected on 2026-12-29:** the Green Book name was missed at first, because the article it led to now belongs to the CD-i topic. The check judged an old view by where the name leads today. It now treats every former article as a different page. No other name was affected.
 
 **Limits**
 

@@ -67,11 +67,15 @@ def spans(revisions: list[dict]) -> list[list]:
 
 
 def same_topic_names(lists: dict) -> dict[str, set[str]]:
-    """Per topic, every title that is, was or leads to one of its articles."""
+    """Per topic, every title that is, was or leads to one of its articles.
+
+    A title that was a separate article for a week or more since 2018 is not one of them, even if it
+    leads to the topic now: names that pointed to it then led to that other article."""
+    former = {name for name, seen in _load(HISTORY).items() if seen["article_days"] >= MAX_ARTICLE_DAYS}
     result = {}
     for topic, names in titles().items():
         articles = {lists["current_title"].get(name, name) for name in names}
-        result[topic] = set(names) | articles | {t for a in articles for t in lists["to_section"].get(a, {})}
+        result[topic] = set(names) | articles | {t for a in articles for t in lists["to_section"].get(a, {})} - former
     return result
 
 

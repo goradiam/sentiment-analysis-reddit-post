@@ -54,3 +54,8 @@ def test_histories_are_compared_with_page_ids():
     assert found == []
     found = rt.disagreements(history, ids, {"1": "Z", "2": "Y"}, {"T": {"A", "B", "C", "X"}})
     assert found == [{"name": n, "month": "2018-08", "history": h, "page_id": "Z"} for n, h in (("A", "X"), ("B", "B"))]
+
+
+def test_a_name_that_pointed_to_a_former_article_led_elsewhere():
+    away = rt.misdirected()["CD-i"]["Green_Book_(CD-interactive_standard)"]
+    assert [(s["target"], s["start"], s["end"]) for s in away] == [("Green_Book_(CD_standard)", "2018-01-01", "2019-10-10")]
