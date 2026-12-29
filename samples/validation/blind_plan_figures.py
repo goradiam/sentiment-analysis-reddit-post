@@ -3,7 +3,8 @@
     python -m samples.validation.blind_plan_figures
 
 Uses the saved data, which stops at November 2026. Views are the dashboard's: without known bots, with
-other names added, and without the months in which a name led to a different article.
+other names added, and without the months in which a name led to a different article. For the two months
+with saved page IDs, they are also counted by article ID, as the plan will do in March 2027.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from samples.validation.build_attention import OUTPUT as ATTENTION
 from samples.validation.pageview_trends import NEXT_BLIND_MONTH, RAW, rows, saved_rows, titles
 from samples.validation.planted_jumps import QUANTILE, SPLIT, START, WINDOW, scores
 from samples.validation.redirect_page_ids import IDS, PAGES
-from samples.validation.redirect_targets import _load, misdirected, same_topic_names, was_away
+from samples.validation.redirect_targets import _load
 from samples.validation.redirect_views import LISTS
 
 LEFT_OUT = "PSV Eindhoven"  # its views follow the football season
@@ -43,25 +44,24 @@ def pass_chance(edits: pd.Series, views: pd.Series, groups: pd.Series | None = N
     return passed / SAMPLES
 
 
-def reached(month: str, corrected: bool = True) -> dict[str, float]:
-    """Per topic, the share of counted views with a page ID that reached one of the topic's pages.
+def article_ids() -> dict[str, set[str]]:
+    """Per topic, the page ID of its article. Ventilator has two articles."""
+    number, now = {title: page for page, title in _load(PAGES).items()}, _load(LISTS)["current_title"]
+    return {topic: {number[now.get(name, name)] for name in names} for topic, names in titles().items()}
 
-    Without the correction, the months in which a name led elsewhere are counted too."""
-    ids, pages, own, away = _load(IDS)[month], _load(PAGES), same_topic_names(_load(LISTS)), misdirected()
+
+def by_article(month: str) -> pd.DataFrame:
+    """Per topic: views that reached its article, and the share of views saved without a page ID."""
     from samples.validation.dashboard_redirects import saved_counted  # it imports modules that import this data
-    result = {}
-    for topic, added in saved_counted().items():
-        right = total = 0
-        for name in dict.fromkeys(titles()[topic] + added):
-            if name not in ids or (corrected and was_away(month, away.get(topic, {}).get(name, []))):
-                continue
-            for page, views in ids[name].items():
-                if page != "null":
-                    total += views
-                    right += views if pages[page] in own[topic] else 0
-        if total and topic != LEFT_OUT:
-            result[topic] = right / total
-    return result
+    looked_up, added, result = _load(IDS)[month], saved_counted(), {}
+    for topic, wanted in article_ids().items():
+        found = pd.Series([(page, views) for name in dict.fromkeys(titles()[topic] + added[topic])
+                           for page, views in looked_up.get(name, {}).items()], dtype=object)
+        total = sum(views for _, views in found)
+        right = sum(views for page, views in found if page in wanted)
+        if right:
+            result[topic] = {"views": right, "no_id": sum(v for page, v in found if page == "null") / total}
+    return pd.DataFrame(result).T.drop(LEFT_OUT)
 
 
 def alarms(shares: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
@@ -91,18 +91,23 @@ def figures() -> dict:
     for month in EDIT_MONTHS:
         some = edits[month][edits[month] > 0]
         first[month] = {"topics": int(views[month].notna().sum()), "correlation": rank_match(edits[month], views[month]),
-                        "without_correction": rank_match(edits[month], plain[month]),
+                        "main_titles_only": rank_match(edits[month], plain[month]),
                         "edited_topics_only": rank_match(some, views[month]), "edited_topics": len(some),
                         "pass_chance": pass_chance(edits[month], views[month]),
                         "pass_chance_by_group": pass_chance(edits[month], views[month], groups)}
+    counted = {}
+    for month in ("2018-08", "2026-08"):
+        table = by_article(month)
+        kept = (table["views"] / views[month]).dropna()
+        counted[month] = {"topics": len(table), "correlation": rank_match(edits[month], table["views"]),
+                          "typical_loss": 1 - kept.median(), "largest_loss": 1 - kept.min(), "most_without_id": table["no_id"].max()}
     count, doubled = alarms(shares.drop(NO_ALARM))
     return {"test_1": first, "edits_2026_with_views_2024": rank_match(edits["2026-08"], views["2024-08"]),
-            "test_2_lowest": {month: {kind: min(reached(month, fix).items(), key=lambda x: x[1]) for kind, fix in
-                                      (("corrected", True), ("not_corrected", False))} for month in ("2018-08", "2026-08")},
-            "test_2_below_95_not_corrected": sorted(t for t, v in reached("2018-08", False).items() if v < 0.95),
-            "test_3": {"months": len(count), "at_most_3": int((count <= 3).sum()), "mean": float(count.mean()), "most": int(count.max())},
-            "test_4": {"lowest": float(doubled.min()), "highest": float(doubled.max())},
-            "test_5": [rank_match(shares[f"{y - 1}-08"], shares[f"{y}-03"]) for y in range(2019, 2027)]}
+            "by_article_id": counted,
+            "test_2": {"months": len(count), "at_most_3": int((count <= 3).sum()), "mean": float(count.mean()), "most": int(count.max()),
+                       "marches": {m: int(n) for m, n in count.items() if m.endswith("-03")}},
+            "test_3": {"lowest": float(doubled.min()), "highest": float(doubled.max())},
+            "test_4": [rank_match(shares[f"{y - 1}-08"], shares[f"{y}-03"]) for y in range(2019, 2027)]}
 
 
 if __name__ == "__main__":
