@@ -1,6 +1,6 @@
 # Blind test plan for March 2027
 
-Status: **DRAFT 3, 2026-12-29. Not approved, not frozen.** Blind month: **2027-03**, approved by the owner on 2026-12-29, before it had happened. How it was chosen: `BLIND_MONTH_HISTORY.md`. Two independent reviews led to this version; see the end.
+Status: **claims and pass rules approved by the owner on 2026-12-29 (draft 3). Not frozen yet.** Blind month: **2027-03**, approved by the owner on 2026-12-29, before it had happened. How it was chosen: `BLIND_MONTH_HISTORY.md`. Two independent reviews led to this version; see the end.
 
 The month cannot be reused, so nothing in this file may change after the freeze.
 
@@ -86,7 +86,7 @@ The script applies this rule, and dropped topics are named. The pass rules stay 
 
 **Before the month**
 
-1. The owner approves the claims and pass rules.
+1. The owner approves the claims and pass rules. Done on 2026-12-29.
 2. Write the script, and test it on invented data: a rename, a name with a new use, a dropped topic, a failed download and an interrupted run.
 3. Rehearse everything on 2026-11, which needs the ID files for 2025-11 to 2026-11, and repeat test 1 by article ID on 2018-08, 2024-08 and 2026-08. If test 1 differs from the table by more than 0.05 in any of them, go back to the owner before the freeze.
 4. Independent review of the script.
