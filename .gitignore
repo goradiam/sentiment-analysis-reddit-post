@@ -40,3 +40,6 @@ data/lexicons/
 
 # Real comments and labels for the test set: may contain personal data
 data/labelling/private/
+
+# Rehearsals of the March 2027 test: rebuilt by the script, not kept
+samples/validation/march_2027/rehearsal_*/
