@@ -10,6 +10,17 @@ A learning project, as of 2026-12-29. **Checked by AI tools, not yet peer review
 
 **Aim now:** to learn whether public Wikipedia data can show which Philips-related topics get attention, and where it misleads. Sentiment is on hold, on the `sentiment` branch.
 
+## Wider objectives
+
+The wider aim was to learn how to take a small sample to something dependable, and to know when the data cannot support a claim.
+
+| Objective | Where it stands |
+|---|---|
+| Take ideas from blog posts from sample to production | Partly met: a quality gate is built and tested, but there is no real model for it to judge |
+| A reusable way to handle Wikipedia data, including renames and rate limits | Largely met, as scripts and a guide; not packaged as a skill |
+| Click labels from behaviour, using the layout of the MIND news dataset | Only on invented data: MIND's licence limits its use, and Wikipedia click counts cannot give these labels |
+| Explain the quiet and busy periods | Partly met: the charts show the changes, but most causes are unknown |
+
 ## Question
 
 For Philips-related topics on English Wikipedia: are articles that are read more also edited more? It measures attention, not opinion.
@@ -45,6 +56,7 @@ A second blind test on March 2027 is planned, and can still be changed until it 
 2. Are a correlation of 0.50 and the other pass marks fair?
 3. Does choosing the topics by hand make the result too weak?
 4. What must I declare about AI help and reused code?
+5. Is the method reusable on another topic or dataset? We have not tested this; everything was built around Philips.
 
 ## Declarations
 
