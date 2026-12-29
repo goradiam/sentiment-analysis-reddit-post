@@ -39,7 +39,7 @@ The counting method has changed since the test: other names for an article are a
 
 ## Choosing the next one
 
-**Status: March 2027 (2027-03), approved by the owner on 2026-12-29.** Nobody can have seen it, because it had not happened yet. The test plan is still to be written and frozen.
+**Status: March 2027 (2027-03), approved by the owner on 2026-12-29.** Nobody can have seen it, because it had not happened yet. The test plan, `BLIND_TEST_PLAN_2027_03.md`, was approved the same day; it is not frozen yet.
 
 | | March 2027 | August 2027 |
 |---|---|---|
