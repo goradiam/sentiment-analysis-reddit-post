@@ -48,7 +48,14 @@ def unpack(data: bytes) -> list[bytes]:
 
 
 def key(line: bytes) -> tuple[bytes, bytes]:
+    """The wiki and title, as the file is sorted.
+
+    A title holding a quotation mark is written inside extra quotes, with its own quotes escaped,
+    but sorts by the title itself. Left as written, it sends the search to the wrong place.
+    """
     wiki, title = line.split(b" ", 2)[:2]
+    if len(title) > 1 and title.startswith(b'"') and title.endswith(b'"'):
+        title = title[1:-1].replace(b'\\"', b'"').replace(b"\\\\", b"\\")
     return wiki, title
 
 
