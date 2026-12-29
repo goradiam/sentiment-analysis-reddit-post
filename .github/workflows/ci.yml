@@ -19,7 +19,7 @@ jobs:
       - name: Verify package imports
         run: python -c "from src.data.preprocessing import clean_text; from src.models.predict import predict; print(clean_text('CI import check'))"
       - name: Pylint report
-        run: set -o pipefail; pylint src api app.py --fail-under=7.0 --output-format=text | tee reports/pylint.txt
+        run: set -o pipefail; pylint src api app.py samples/validation --fail-under=7.0 --fail-on=E,F --output-format=text | tee reports/pylint.txt
       - name: Pytest reports
         run: pytest -q --junitxml=reports/pytest.xml --html=reports/pytest.html --self-contained-html
       - name: Upload quality reports
@@ -37,3 +37,27 @@ jobs:
       - run: docker build -f docker/Dockerfile.api -t socialpulse-ai-api:test .
       - run: docker build -f docker/Dockerfile.dashboard -t socialpulse-ai-dashboard:test .
       - run: docker compose -f docker/docker-compose.yml config
+      # Start both with the real settings, and wait until their health checks pass.
+      - name: Start the containers
+        run: docker compose -f docker/docker-compose.yml --profile api up --build --detach --wait --wait-timeout 120
+      # Streamlit reports healthy even if the page itself fails, so load the page as well.
+      - name: Load the dashboard page
+        run: |
+          docker compose -f docker/docker-compose.yml exec -T dashboard python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("app.py", default_timeout=60).run()
+          assert not app.exception, app.exception
+          assert app.title and len(app.dataframe) == 1, "the page is missing its title or table"
+          print("Dashboard page loaded:", app.title[0].value)
+          PY
+      # main has no sentiment model, so a prediction must be refused with 503, not crash.
+      - name: Check the API answers
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/health
+          code=$(curl --silent --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' \
+            -d '{"text": "The lamp works well"}' http://127.0.0.1:8000/api/v1/predict)
+          echo " predict answered $code"
+          test "$code" = 503
+      - name: Container logs
+        if: failure()
+        run: docker compose -f docker/docker-compose.yml --profile api logs --no-color
