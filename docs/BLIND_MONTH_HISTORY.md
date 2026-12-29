@@ -39,16 +39,27 @@ The counting method has changed since the test: other names for an article are a
 
 ## Choosing the next one
 
-**Status: not decided. The owner chooses.** The safest choice is a month that has not happened yet.
+**Status: not decided. The owner chooses. Recommended: March 2027.** The safest choice is a month that has not happened yet.
 
 | | March 2027 | August 2027 |
 |---|---|---|
 | Can anyone have seen it? | No | No |
-| Wait | About 3 months | About 8 months |
-| Same season as the sampling months (August) | No | Yes |
+| Month ends in | About 3 months | About 8 months |
+| Same season as the sampling months (August) | No, but this hardly matters; see below | Yes |
+| Charts must stay frozen, at least | Until April 2027 | Until September 2027 |
+| Risk that someone opens it by accident | Lower, shorter wait | Higher, longer wait |
+| Articles renamed or redirected meanwhile | Fewer | More |
 | Time to write and freeze a plan first | Enough | Plenty |
 
-March 2027 is quicker. August 2027 is the fairer comparison with the two sampling months.
+The edit data comes out some weeks after the month ends, so the test runs later than the dates above.
+
+**Does the season matter?** Checked on the saved page views for 2018 to 2026:
+
+- **The ranking of topics is as stable in March as in August.** The match with the August two years earlier averages 0.953 for March and 0.956 for August.
+- **A typical topic gets the same share of views** in March as in the Augusts on either side (ratio 1.00).
+- **One topic is truly seasonal:** PSV Eindhoven, a football club, gets 44% less in March. A March test should leave it out of the scoring, and say so in the plan before any data is opened.
+
+Limits: this covers page views, not edits, which were not checked. March is also five months closer to the August it is compared with, which helps it slightly. Run it with `python -m samples.validation.season_check`.
 
 ## Rules, so this does not happen again
 
@@ -58,4 +69,4 @@ March 2027 is quicker. August 2027 is the fairer comparison with the two samplin
 4. **Freeze the plan first:** topics, method and pass marks, before any data for that month is downloaded.
 5. **Run it once** and report the result, pass or fail.
 
-Rule 3 is not enforced by the code yet. When a month is chosen, a check that refuses to download it should be added.
+Until a month is chosen, the charts stay fixed at November 2026, and the dashboard says so. Rule 3 is not enforced by the code yet. When a month is chosen, a check that refuses to download it should be added.

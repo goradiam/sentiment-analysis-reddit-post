@@ -22,6 +22,8 @@ from samples.validation.build_attention import topic_groups
 from samples.validation.pageview_comparison import DRIFT, HERE, USER_AGENT, keyword_titles
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly, month_bounds
 
+# LAST is fixed on purpose. Do not move it before a blind month is chosen, nor past that month until
+# its test has run. See docs/BLIND_MONTH_HISTORY.md.
 FIRST, LAST = "2018-01", "2026-11"
 AGENTS = ("all-agents", "user")  # "user" leaves out known bots, and is what the chart shows
 RAW = HERE / "pageview_trends_raw.json"

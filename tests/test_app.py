@@ -113,3 +113,14 @@ def test_chart_says_when_its_article_is_new(workdir, topic, created):
     app = _run(workdir)
     next(box for box in app.multiselect if box.label == "Topics to compare").set_value([topic]).run()
     assert not app.exception and any(f"created on {created}" in item.value for item in app.markdown)
+
+
+def test_charts_state_the_period_they_cover(workdir, monkeypatch):
+    import matplotlib.pyplot as plt
+    labels, real = [], plt.Axes.set_xlabel
+    monkeypatch.setattr(plt.Axes, "set_xlabel", lambda axis, text, **options: (labels.append(text), real(axis, text, **options))[1])
+    app = _run(workdir)
+    assert labels.count("Period covered: January 2018 to November 2026") == 3
+    next(box for box in app.multiselect if box.label == "Topics to compare").set_value(["Signify N.V."]).run()
+    assert labels[-1] == "Period covered: January 2021 to November 2026"
+    assert any("The charts stop at November 2026" in item.value for item in app.caption)
