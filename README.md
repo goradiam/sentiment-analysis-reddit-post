@@ -34,7 +34,22 @@ Everything in `data/static/` is real:
 | `wikipedia_trends.csv` | Monthly page views from January 2018 to November 2026, without known bots, scaled to total Wikipedia traffic. Includes views through other names, except in months when a name led to a different article | `python -m samples.validation.pageview_trends --fetch` |
 | `wikipedia_peak_notes.csv` | What is known about the largest peaks | Written by hand; evidence in `samples/validation/PEAKS.md` |
 
+**Where the project stands and what is open:** `docs/CHECKPOINT.md`.
+
 How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Plan for the next one, March 2027: `docs/BLIND_TEST_PLAN_2027_03.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas not used yet: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
+
+### Sources
+
+Every number in the tables above comes from Wikimedia. Its analytics datasets are CC0 (public domain) unless a page says otherwise: [Wikimedia's licence page](https://dumps.wikimedia.org/legal.html), checked on 2026-12-29.
+
+| What | Source | Used for |
+|---|---|---|
+| Page views per name and month | [Wikimedia pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html) | All views in both tables |
+| Edits | [MediaWiki history files](https://dumps.wikimedia.org/other/mediawiki_history/readme.html) | `edits` |
+| The article each name led to | [Pageview complete files](https://dumps.wikimedia.org/other/pageview_complete/readme.html), and Wikipedia's page histories and move log | `misdirected_views`, and the months left out of the trends |
+| Clicks between articles | [Clickstream files](https://dumps.wikimedia.org/other/clickstream/readme.html) | The peak notes only |
+
+**How to read our explanations:** a number is a measurement. A reason for a peak is a hint, and only as strong as the source linked beside it. Where no cause was found, the note says so. The topic list was chosen by hand.
 
 The tests use invented examples in `tests/fixtures/made_up_posts.csv`. Never use them to train or judge a real model.
 
