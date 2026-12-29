@@ -34,7 +34,7 @@ Everything in `data/static/` is real:
 | `wikipedia_trends.csv` | Monthly page views from January 2018 to November 2026, without known bots, scaled to total Wikipedia traffic. Includes views through other names, except in months when a name led to a different article | `python -m samples.validation.pageview_trends --fetch` |
 | `wikipedia_peak_notes.csv` | What is known about the largest peaks | Written by hand; evidence in `samples/validation/PEAKS.md` |
 
-How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas not used yet: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
+How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Plan for the next one, March 2027: `docs/BLIND_TEST_PLAN_2027_03.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas not used yet: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
 
 The tests use invented examples in `tests/fixtures/made_up_posts.csv`. Never use them to train or judge a real model.
 
