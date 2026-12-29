@@ -12,7 +12,7 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 |---|---|
 | **Attention dashboard** | Works, on real Wikimedia data (CC0) for 31 topics, from January 2018 to November 2026 |
 | **Do edits and views line up?** | Yes within a month: 0.66 in the first blind test. Changes in one did not follow changes in the other (9 of 22 topics) |
-| **Next blind test, March 2027** | Plan approved on 2026-12-29. Test script not written, plan not frozen |
+| **Next blind test, March 2027** | Plan approved on 2026-12-29. Test script written, not yet rehearsed, reviewed or frozen |
 | **Sentiment** | Not part of `main`. On hold on the `sentiment` branch, which also lists its own conditions for coming back |
 | **Reuse in a product** | Not planned. It is also not cleared, because the original author has given no licence |
 
@@ -36,7 +36,7 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 
 | # | Action | Waits for | By when |
 |---|---|---|---|
-| 1 | Write and rehearse the March 2027 test script, and have it reviewed | A go-ahead | Early February 2027 |
+| 1 | Rehearse the March 2027 test script, and have it reviewed | A go-ahead | Early February 2027 |
 | 2 | Freeze the plan and script | Action 1 | **2027-02-28**, or the month is lost |
 | 3 | Run the blind test once | Wikimedia publishing the March data | April to July 2027 |
 | 4 | Try the release workflow `cd.yml`, and check its action versions | A decision to publish a release | Before the first release |
