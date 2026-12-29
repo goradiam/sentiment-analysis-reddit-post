@@ -68,7 +68,7 @@ Files in `https://dumps.wikimedia.org/enwiki/latest/`:
 
 Titles change. Before you read a zero as a real drop, check whether the title moved:
 
-- **Rename check:** a drop in views for a renamed article is most likely a rename, not a decline. Check the title history in the logging dump before reading it as a change. Not yet confirmed for any keyword in the sampling months.
+- **Rename check:** a drop in views for a renamed article is most likely a rename, not a decline. Check the title history in the logging dump before reading it as a change. Confirmed cases: Respironics (worked example below), and Cassette tape and CD-i, whose title changes explained large jumps between 2018 and 2024 (`samples/validation/README.md`).
 - **Method:** use the redirect dump for the current target, and the logging dump for history. Record each mapping with its period.
 - **Rule:** do not change `samples/clickstream_drift/terms.tsv` until the mapping for each period is checked.
 
@@ -78,6 +78,10 @@ Titles change. Before you read a zero as a real drop, check whether the title mo
 - Record the agent setting, access setting, date range and download date with every number.
 - Run one API request at a time, with pauses, and stop on the first 429.
 - Keep downloads in the scratchpad or `data/`, never in git.
+
+## 8. Licence
+
+Wikipedia text, including the text dumps, is published under CC BY-SA 4.0. The analytics datasets (clickstream, pageviews, MediaWiki history) are CC0. See `docs/LICENCE_RISK_REGISTER.md`. Check the licence before publishing anything derived from them, including labelled datasets.
 
 ## 9. Code in this repository
 
@@ -93,10 +97,6 @@ The `samples/clickstream_drift/` folder is the sample CLI around the clickstream
 ### Worked example: Philips_Respironics
 
 Moves can split one article's views across two titles. The logging dump records such moves. For example, an article moved from `Respironics` to `Philips_Respironics` (8 May 2025) has its earlier views under the old title. Combine the titles before reading a change as readership.
-
-## 8. Licence
-
-Wikipedia text, including the text dumps, is published under CC BY-SA 4.0. The analytics datasets (clickstream, pageviews, MediaWiki history) are CC0. See `docs/LICENCE_RISK_REGISTER.md`. Check the licence before publishing anything derived from them, including labelled datasets.
 
 ## Pitfall: a new article can look like a rise in interest
 

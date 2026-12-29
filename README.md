@@ -30,7 +30,7 @@ Everything in `data/static/` is real:
 
 **Where the project stands and what is open:** `docs/CHECKPOINT.md`.
 
-How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Plan for the next one, March 2027: `docs/BLIND_TEST_PLAN_2027_03.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas not used yet: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
+How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Plan for the next one, March 2027: `docs/BLIND_TEST_PLAN_2027_03.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas tried and not tried: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
 
 ### Sources
 

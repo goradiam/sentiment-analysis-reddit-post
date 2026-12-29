@@ -1,20 +1,18 @@
-# Wikipedia ideas we found but have not used
+# Wikipedia ideas: what was tried and what was not
 
-> Work on this list has started. See `WIKIPEDIA_METHODS_PLAN.md`.
+Listed 2026-12-28 from this project's own notes and searches. No new sources were read for this list. **Updated 2026-12-29:** two of the five ideas have since been used; the results are in `WIKIPEDIA_METHODS_PLAN.md`.
 
-Listed 2026-12-28 from this project's own notes and searches. No new sources were read for this list.
+## The five ideas
 
 **How each was read:** *Extract* = long excerpts of the paper. *Snippet* = only a short search excerpt or abstract. **Nothing here was read in full, so read the source before building on it.**
 
-## Worth trying, best first
-
-| # | Idea | Source | What our pipeline does now | What it would add | Effort |
+| # | Idea | Source | State | What it adds or would add | Effort |
 |---|---|---|---|---|---|
-| 1 | Add up views over **all redirects** to an article | [Between News and History](https://arxiv.org/pdf/2211.07616), 2023 (extract); [Generous et al.](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1003892), 2014 (snippet) | Adds only the old and new titles listed by hand | Catches missed views. In one example in Generous et al., the fit improved from 0.55 to 0.65 | Small |
-| 2 | Compare each topic with its **neighbouring articles** | [Emerging trends with context networks](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0141892), 2015 (snippet) | Compares with all of English Wikipedia | Shows whether Philips is falling, or its whole field is | Medium. The clickstream reader already exists |
-| 3 | Count **distinct human editors**, and leave out **bots and reverted edits** | [Even Good Bots Fight](https://arxiv.org/pdf/1609.04285), 2016 (extract); [2024 US election reverts](https://www.nature.com/articles/s41599-026-06810-2), 2026 (extract) | Counts every edit | A cleaner edit count. The history dump has the fields | Medium. Needs the monthly dumps again |
-| 4 | Views **by country** | [Climate change interest in 213 countries](https://dl.acm.org/doi/10.1145/3614419.3644007), 2024 (snippet) | Used once by hand to explain peaks | Shows where interest comes from | Medium. Noise is added on purpose, so small topics are unreliable |
-| 5 | A **dispute score** from editors undoing each other | [Dynamics of conflicts](https://arxiv.org/pdf/1202.3643v2), 2012 (extract) | Nothing | Flags disputed articles. It shows arguments between editors, **not** public opinion | Large |
+| 1 | Add up views over **all redirects** to an article | [Between News and History](https://arxiv.org/pdf/2211.07616), 2023 (extract); [Generous et al.](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1003892), 2014 (snippet) | **Used** on the dashboard | Catches missed views. In one example in Generous et al., the fit improved from 0.55 to 0.65 | Small |
+| 2 | Compare each topic with its **neighbouring articles** | [Emerging trends with context networks](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0141892), 2015 (snippet) | **Tried** for 5 topics; not on the dashboard | Shows whether Philips is falling, or its whole field is | Medium. The clickstream reader already exists |
+| 3 | Count **distinct human editors**, and leave out **bots and reverted edits** | [Even Good Bots Fight](https://arxiv.org/pdf/1609.04285), 2016 (extract); [2024 US election reverts](https://www.nature.com/articles/s41599-026-06810-2), 2026 (extract) | Not used: every edit is counted | A cleaner edit count. The history dump has the fields | Medium. Needs the monthly dumps again |
+| 4 | Views **by country** | [Climate change interest in 213 countries](https://dl.acm.org/doi/10.1145/3614419.3644007), 2024 (snippet) | Not used, except once by hand to explain peaks | Shows where interest comes from | Medium. Noise is added on purpose, so small topics are unreliable |
+| 5 | A **dispute score** from editors undoing each other | [Dynamics of conflicts](https://arxiv.org/pdf/1202.3643v2), 2012 (extract) | Not used | Flags disputed articles. It shows arguments between editors, **not** public opinion | Large |
 
 Ideas 1 and 3 change how things are counted. The blind test is finished and its rules are frozen, so any new version must be reported separately, never as a replacement for that result.
 
@@ -55,8 +53,6 @@ These help with **how we work**. None would run inside the pipeline. Description
 
 Skills for Indian markets, currency and petroleum data do not apply here.
 
-## Suggested order
+## What is left
 
-1. **Redirects** (idea 1): cheap, and it checks whether our current numbers miss views.
-2. **Planted-jump test**: shows how large a change the method can detect.
-3. **Neighbouring articles** (idea 2): the most useful new view for the dashboard.
+The planted-jump test, suggested with these ideas, has also been done. Ideas 3 to 5 were left because the first checks showed no need for them (`WIKIPEDIA_METHODS_PLAN.md`, "Is step 4 needed?").
