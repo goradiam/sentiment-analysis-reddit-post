@@ -10,17 +10,11 @@ It measures **attention, not opinion**. Page views show that people looked, not 
 |---|---|
 | `main` | Real data only: the Wikipedia tables, how they were built and checked, and reusable code |
 | [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) | The classroom version: 24 invented posts, a sentiment model trained on them, and the five-tab dashboard. A frozen copy from 28 December 2026 |
+| [`sentiment`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/sentiment) | On hold: judging opinion from real comments. Not to be merged until real labelled comments exist |
 
-## Why there is no sentiment here
+## Scope
 
-The only labelled posts so far are 24 invented ones. The model trained on them was right 61% of the time, no better than a free word list (62%), and it missed about half of the complaints. See `docs/SENTIMENT_MODEL_REVIEW.md`.
-
-Sentiment comes back to `main` only when a model:
-
-1. is trained on data we are allowed to use (`docs/SENTIMENT_DATA_OPTIONS.md`), and
-2. beats the word list on 300 real, human-labelled comments. Draft rules for collecting them: `docs/LABELLING_RULES.md`.
-
-The code for that is kept and tested here: text cleaning, input screening, training, cross-validation and the quality gate. `main` ships no trained model.
+`main` has no sentiment feature and no trained model. That goal has its own branch, `sentiment`, and comes back here only once real labelled comments exist. The general text code stays here and is tested.
 
 **Reuse:** the original author has not given this code a licence, so it is not cleared for use in a product. See `docs/LICENCE_RISK_REGISTER.md`.
 
@@ -111,14 +105,13 @@ Open `http://localhost:8501`. The dashboard reads the saved tables, so it needs 
 ```text
 ├── app.py                 # Wikipedia attention dashboard
 ├── data/
-│   ├── static/            # The three published Wikipedia tables
-│   └── labelling/         # Blank templates; real comments are ignored by git
+│   └── static/            # The three published Wikipedia tables
 ├── samples/
 │   ├── validation/        # Builds and checks the Wikipedia tables
 │   ├── clickstream_drift/ # How readers move between articles, and the topic list
 │   └── click_labels/      # Synthetic sample for click-based labels
 ├── src/
-│   ├── data/              # Wikipedia readers, text cleaning, input screening, label checks
+│   ├── data/              # Wikipedia readers, text cleaning, input screening
 │   ├── features/          # Text-shape features
 │   ├── models/            # Training, cross-validation, quality gate
 │   └── monitoring/        # Drift checks and counters

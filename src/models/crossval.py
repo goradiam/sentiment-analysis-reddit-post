@@ -1,6 +1,6 @@
 """Cross-validated evaluation: every post is scored by a model that never saw it.
 
-One small holdout is a lottery on small data (docs/SENTIMENT_MODEL_REVIEW.md), so accuracy is
+One small holdout is a lottery on small data (see the review on the `sentiment` branch), so accuracy is
 averaged over repeated stratified cross-validation, and compared with shuffled labels.
 """
 from __future__ import annotations

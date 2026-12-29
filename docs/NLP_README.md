@@ -90,6 +90,6 @@ Things that would be required before claiming multilingual support:
 | Lowercasing, and which characters count as words | [scikit-learn, `TfidfVectorizer`](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) | Run on short examples in French, Chinese, Hindi, Korean, Arabic and emoji, 2026-12-29 |
 | `distilbert-base-uncased` is for English | [Model page](https://huggingface.co/distilbert/distilbert-base-uncased) (Apache 2.0) | Language tag read 2026-12-29 |
 | The word list used as the baseline | [VADER](https://github.com/cjhutto/vaderSentiment) (MIT) | See `LICENCE_RISK_REGISTER.md` |
-| 24 invented posts, and the model's scores on them | Our own test, `SENTIMENT_MODEL_REVIEW.md` | Repeated cross-validation |
+| 24 invented posts, and the model's scores on them | Our own test, [`SENTIMENT_MODEL_REVIEW.md`](https://github.com/goradiam/sentiment-analysis-reddit-post/blob/sentiment/docs/SENTIMENT_MODEL_REVIEW.md) on the `sentiment` branch | Repeated cross-validation |
 
 **Not measured:** how well the model works on any real comments, or in any language. The pros, cons and language ratings above are reasoning from how the method works, not test results.
