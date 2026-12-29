@@ -20,70 +20,9 @@ python samples/clickstream_drift/build.py --dumps-dir data/clickstream
 
 Interpretation limits: clickstream shows where readers go, not what people think of the company, so these numbers are attention data, not sentiment. Only links with enough traffic are included.
 
-## Proposal: labelling clickstream data
+## Labelling
 
-Status: decided against for clickstream; see "Decision" below. Clickstream has no labels. This section records options for turning it into labelled examples.
-
-### Why the current data can't be labelled
-
-Each dump row is `(prev, curr, type, n)`: a referrer, a page, a link type and a count. The file has no user IDs, no timestamps within the month, no impressions, and no record of what a reader was shown and did not click. Without exposures, a "not clicked" label can't be defined. The only label available is an aggregate: how often a page was reached from another page.
-
-### Option A: use an event dataset with exposures (recommended)
-
-Use an event log that records impressions and outcomes, such as MIND (news) or Taobao UserBehavior (shopping). The click-label parser in `src/data/click_labels.py` already expands impressions into one labelled row per shown item.
-
-- Pros: real negatives, per-item labels, and existing tooling.
-- Cons: a different domain from Wikipedia traffic, and licence limits on redistribution (see the dataset pages before publishing outputs).
-
-### Option B: proxy label from referral type
-
-Label each (referrer, page) pair as positive when the referrer is a search engine or another Wikipedia page, and negative otherwise. Aggregate the counts to a per-page positive rate per month.
-
-- Pros: uses the dumps already in hand, and keeps the Philips keyword set.
-- Cons: a referral is not intent. The label measures how readers arrive, not what they want, and the dumps have no negatives for pages that get no traffic. Any model trained on it would learn referral patterns, not interest.
-
-### Option C: aggregate trend only (current behaviour)
-
-Keep the sample as a traffic-share and drift report, and do not train on it.
-
-- Pros: honest about what the data shows, and no label is invented.
-- Cons: no labelled examples for a classifier.
-
-### Decision needed
-
-Recommend Option A for any model work, and Option C for this sample. Option B needs a stated definition of positive before it is built, and a caveat in every output that uses it.
-
-### Labelling source: MIND, in parallel with the Wikipedia work
-
-Decision: the labelled data for model work comes from MIND (news clicks, with impressions and a clicked label per shown item). The MediaWiki and clickstream counts stay as attention measures and are not labelled. The two tracks run in parallel and are not joined into one dataset.
-
-- **MIND track (labelling):** use the MIND impression log to build click labels. Each shown item becomes one row with a 0 or 1 label. Results are aggregate only (rates by category and position), under the MIND licence above.
-- **Wikipedia track (counts):** the keyword counts in the sections above. No labels are created from Wikipedia data here. Any Wikipedia-derived text would fall under CC BY-SA and needs its own licence check first.
-- **Held-out rule:** the blind month (now 2027-03, see `docs/BLIND_TEST_PLAN_2027_03.md`) is not used to build labels, choose thresholds or report results on either track.
-- **Code:** `src/data/click_labels.py`, with tests. No MIND file is committed.
-- **Before any MIND run:** confirm the use is non-commercial research, and that only aggregate outputs will be published.
-
-### Decision
-
-> Note: the click-label module for Option A is `src/data/click_labels.py`. Its invented sample is in `samples/click_labels/`.
-
-- **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
-- **Model work: Option A, MIND, only within its licence.** The Microsoft Research License Terms (MSR License_Data.pdf, in the MIND repository) allow:
-  - use and modification for "non-commercial, non-revenue generating, research purposes" (section 1a), and analysis and testing (1b);
-  - publishing papers or presentations on results, "provided that no material portion of the Dataset is included" (1c).
-
-  They forbid distributing the dataset (section 2a), and they cover derived copies. So:
-  - Do not commit MIND files or labelled MIND rows to git.
-  - Publish only aggregate results, with no material portion of the data.
-  - Do not use MIND for any revenue-generating purpose. This project is for Philips, so confirm the use is non-commercial before any MIND work.
-  - The licence is "as is", with damages capped at US$5. Section 7 requires individual arbitration for US users.
-- **Option B: not adopted.** It needs a written definition of positive first.
-
-### Checks before any labelled output is used
-
-- Confirm the licence for the source dataset, and whether labelled outputs can be shared.
-- Report how many rows were dropped and why (missing exposures, unknown news IDs, malformed tokens).
-- Keep the labelled set separate from the drift report, so an aggregate trend is never read as a label.
+Clickstream data gets no labels: it has no record of what a reader was shown and did not click. The options considered, and the click-label code, are on the [`click-labels`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/click-labels) branch.
 
 ## MediaWiki history: keyword edit counts (August 2018 and August 2024)
 
@@ -172,6 +111,5 @@ What changed from the earlier tables:
 | Edits and page IDs | [MediaWiki history files](https://dumps.wikimedia.org/other/mediawiki_history/readme.html), snapshot 2026-11 | CC0 |
 | Moves and deletions | Wikipedia's logging file, [enwiki downloads](https://dumps.wikimedia.org/enwiki/latest/); evidence per title in `title_events.tsv` | Facts only; no article text is copied |
 | Cross-check of the Philips revisions | Wikipedia's API | Facts only |
-| MIND, not used | [Dataset page](https://msnews.github.io/) | Non-commercial research only |
 
 Licence of the Wikimedia analytics files: [Wikimedia's licence page](https://dumps.wikimedia.org/legal.html), checked on 2026-12-29. The keyword list and the groups were chosen by hand.
