@@ -4,6 +4,8 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 
 **This is a learning project.** Its purpose is to learn how to use Wikipedia data, not to build a product. Decided by the owner on 2026-12-29.
 
+**Checked by AI tools, not yet peer reviewed.** No person other than the owner has reviewed the methods or results. A one-page summary for a reviewer is in `PROFESSOR_SUMMARY.md`.
+
 ## Where it stands
 
 | Part | State |
