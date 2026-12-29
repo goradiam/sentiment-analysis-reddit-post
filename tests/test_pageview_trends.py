@@ -4,8 +4,16 @@ from email.message import Message
 from urllib.error import HTTPError
 
 import pandas as pd
+import pytest
 
 from samples.validation import pageview_trends as trends
+
+
+def test_a_range_that_reaches_the_blind_month_is_refused():
+    trends.check_blind("2027-02")
+    for last in ("2027-03", "2027-08"):
+        with pytest.raises(SystemExit):
+            trends.check_blind(last)
 
 
 def test_months_cross_year_ends():

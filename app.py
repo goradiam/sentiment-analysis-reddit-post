@@ -93,7 +93,7 @@ if trends_path.exists():
     for topic in topics:
         chart_trend(trends[trends["keyword"] == topic], topic, peak_notes[peak_notes["keyword"] == topic])
     st.caption(f"The charts stop at {trends['month'].max():%B %Y}. This end month is fixed: they do not update by themselves, and "
-               "later months stay unopened until a new blind test month is chosen. "
+               "March 2027 stays unopened until its blind test has run. "
                "Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "

@@ -39,7 +39,7 @@ The counting method has changed since the test: other names for an article are a
 
 ## Choosing the next one
 
-**Status: not decided. The owner chooses. Recommended: March 2027.** The safest choice is a month that has not happened yet.
+**Status: March 2027 (2027-03), approved by the owner on 2026-12-29.** Nobody can have seen it, because it had not happened yet. The test plan is still to be written and frozen.
 
 | | March 2027 | August 2027 |
 |---|---|---|
@@ -65,8 +65,13 @@ Limits: this covers page views, not edits, which were not checked. March is also
 
 1. **Check before choosing.** Search the repository, its git history and any downloads for the month before calling it blind.
 2. **Write the choice down the same day**, with who approved it.
-3. **Keep downloads away from it.** The trend charts, the neighbour views and the redirect views all use the `LAST` month in `samples/validation/pageview_trends.py`. `LAST` must stay before the blind month until the test has run.
+3. **Keep downloads away from it.** The trend charts, the neighbour views and the redirect views all use the `LAST` month in `samples/validation/pageview_trends.py`. `LAST` must stay before the blind month until the test has run. The code refuses anything else.
 4. **Freeze the plan first:** topics, method and pass marks, before any data for that month is downloaded.
 5. **Run it once** and report the result, pass or fail.
 
-Until a month is chosen, the charts stay fixed at November 2026, and the dashboard says so. Rule 3 is not enforced by the code yet. When a month is chosen, a check that refuses to download it should be added.
+The charts may be extended to February 2027 at most. The code cannot stop someone from downloading March 2027 in another way, such as the edit files or a page view query of their own, so rule 3 still depends on people.
+
+## For the next test plan
+
+- **Leave PSV Eindhoven out of the scoring**, because it is seasonal.
+- **Test 2 needs a better design.** In 2026-08, 9 of 22 topics agreed and 16 were needed. Views fell for 20 of the 22, and edits changed by only 1 or 2 for 12 of them, so the test could hardly show anything either way. Consider more than one month of edits, and changes relative to total Wikipedia traffic. These ideas came after seeing the result, so they are not evidence.
