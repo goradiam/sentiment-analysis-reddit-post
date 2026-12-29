@@ -2,6 +2,8 @@
 
 As of **2026-12-29**. This is the one page to read first when picking the project up again.
 
+**This is a learning project.** Its purpose is to learn how to use Wikipedia data, not to build a product. Decided by the owner on 2026-12-29.
+
 ## Where it stands
 
 | Part | State |
@@ -10,7 +12,7 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 | **Do edits and views line up?** | Yes within a month: 0.66 in the first blind test. Changes in one did not follow changes in the other (9 of 22 topics) |
 | **Next blind test, March 2027** | Plan approved on 2026-12-29. Test script not written, plan not frozen |
 | **Sentiment** | Not part of `main`. On hold on the `sentiment` branch, which also lists its own conditions for coming back |
-| **Reuse in a product** | Not cleared: the original author has given no licence |
+| **Reuse in a product** | Not planned. It is also not cleared, because the original author has given no licence |
 
 ## What we may and may not say
 
@@ -22,20 +24,20 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 
 ## Open actions
 
-### Only the owner can do this
+### Optional, for the owner
 
-| # | Action | Why it matters | By when |
-|---|---|---|---|
-| 1 | Ask `tanisha25` for a licence, as a GitHub issue | Without it, the code cannot be used in a product | As soon as possible |
+| Action | When it becomes necessary |
+|---|---|
+| Ask `tanisha25` for a licence, as a GitHub issue | Before the code is reused in a product, sold or shared as your own work |
 
 ### Work in this repository
 
 | # | Action | Waits for | By when |
 |---|---|---|---|
-| 2 | Write and rehearse the March 2027 test script, and have it reviewed | A go-ahead | Early February 2027 |
-| 3 | Freeze the plan and script | Action 2 | **2027-02-28**, or the month is lost |
-| 4 | Run the blind test once | Wikimedia publishing the March data | April to July 2027 |
-| 5 | Try the release workflow `cd.yml`, and check its action versions | A decision to publish a release | Before the first release |
+| 1 | Write and rehearse the March 2027 test script, and have it reviewed | A go-ahead | Early February 2027 |
+| 2 | Freeze the plan and script | Action 1 | **2027-02-28**, or the month is lost |
+| 3 | Run the blind test once | Wikimedia publishing the March data | April to July 2027 |
+| 4 | Try the release workflow `cd.yml`, and check its action versions | A decision to publish a release | Before the first release |
 
 **Until the test has run:** do not look up March 2027 views or edits for these topics. Charts may be extended to February 2027 at most.
 
