@@ -2,6 +2,14 @@
 
 A learning project, as of 2026-12-29. **Checked by AI tools, not yet peer reviewed.**
 
+## How the objective changed
+
+**First aim** (the project's first README, September 2026): a pipeline that judges the sentiment of Philips-related Reddit posts, shows it in a dashboard and deploys it.
+
+**Why it changed:** the only labelled posts were 24 invented ones, and the model trained on them was no better than a free word list. Reddit does not allow training on its posts without consent. No other real labelled comments were available.
+
+**Aim now:** to learn whether public Wikipedia data can show which Philips-related topics get attention, and where it misleads. Sentiment is on hold, on the `sentiment` branch.
+
 ## Question
 
 For Philips-related topics on English Wikipedia: are articles that are read more also edited more? It measures attention, not opinion.
