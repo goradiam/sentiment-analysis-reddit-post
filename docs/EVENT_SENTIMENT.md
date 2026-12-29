@@ -4,15 +4,17 @@ An exploration, on its own branch. **Not part of `main`, and not a blind test:**
 
 ## Question
 
-In the months when the Philips article was read much more or much less than usual, what happened, and was it good or bad news for the company?
+Which events does the Wikipedia article on Philips report, was each good or bad news for the company, and did readership change around it?
 
 This labels the **event**, not how readers felt about it.
 
-## Rules, written before looking for events
+## Rules
 
-**Months:** the five highest and five lowest by views per million, divided by the median of the 12 months before (`samples/events/philips_months.csv`).
+Changed on 2026-12-29, before any event was labelled. The first version started from the highs and lows; the owner asked to start from the events on the page instead.
 
-**Event:** something dated, about Philips, reported by a named source. For a high, it must fall on or up to three days before the days when views rose. For a low, the main Philips news of the month is noted, but a low is not assumed to be caused by it.
+**Events:** every dated event from January 2018 to November 2026 in the Philips article, at one saved revision. Events are written in our own words; the article's text is not copied.
+
+**Order:** one timeline, oldest first.
 
 **Label, from the company's point of view:**
 
@@ -20,7 +22,9 @@ This labels the **event**, not how readers felt about it.
 |---|---|---|
 | `good` | It helps the company's money, reputation or products | Profit above forecast, an award, a major contract |
 | `bad` | It harms them | Recall, lawsuit, job cuts, profit warning, boycott |
-| `neutral` | Neither, or a routine matter | A scheduled report in line with forecasts, a new appointment |
+| `neutral` | Neither, or a routine matter | A new appointment |
 | `unclear` | Good and bad mixed, or cannot tell | A sale of a business |
 
-**Honesty:** "not found" is an accepted answer. A matching date is a hint, not proof of cause.
+**Views:** views per million for the month before, the month of and the month after each event. Two events within a month of each other are marked, because their effects cannot be separated.
+
+**Honesty:** this is exploring, not a blind test, since the views had been seen. A change in views next to an event is a hint, not proof of cause. The article may leave events out, and editors choose what goes in.
