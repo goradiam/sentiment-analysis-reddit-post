@@ -18,7 +18,7 @@ The wider aim was to learn how to take a small sample to something dependable, a
 |---|---|
 | Take ideas from blog posts from sample to production | Partly met: a quality gate is built and tested, but there is no real model for it to judge |
 | A reusable way to handle Wikipedia data, including renames and rate limits | Largely met, as scripts and a guide; not packaged as a skill |
-| Click labels from behaviour, using the layout of the MIND news dataset | Only on invented data: MIND's licence limits its use, and Wikipedia click counts cannot give these labels |
+| Click labels from behaviour, using the layout of the MIND news dataset | In the background on the `click-labels` branch, on invented data only: MIND's licence limits its use, and Wikipedia click counts cannot give these labels |
 | Explain the quiet and busy periods | Partly met: the charts show the changes, but most causes are unknown |
 
 ## Question

@@ -47,6 +47,7 @@ As of **2026-12-29**. This is the one page to read first when picking the projec
 
 - Sentiment, and the comments it needs, stay off `main` until real labelled comments exist. Decided by the owner on 2026-12-29.
 - Two old branches, `claude/click-label-sample` and `claude/cross-period-check`, stay as they are.
+- Click labels from behaviour are in the background on the public `click-labels` branch (invented data only), and do not come to `main`.
 - Reddit posts, GoEmotions and Amazon Reviews are not used. MIND is not downloaded or used.
 - Clickstream data gets no sentiment or interest labels.
 

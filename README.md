@@ -108,8 +108,7 @@ Open `http://localhost:8501`. The dashboard reads the saved tables, so it needs 
 │   └── static/            # The three published Wikipedia tables
 ├── samples/
 │   ├── validation/        # Builds and checks the Wikipedia tables
-│   ├── clickstream_drift/ # How readers move between articles, and the topic list
-│   └── click_labels/      # Synthetic sample for click-based labels
+│   └── clickstream_drift/ # How readers move between articles, and the topic list
 ├── src/
 │   ├── data/              # Wikipedia readers, text cleaning, input screening
 │   ├── features/          # Text-shape features
