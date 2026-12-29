@@ -23,6 +23,9 @@ from samples.validation.pageview_comparison import DRIFT, HERE, USER_AGENT, keyw
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly, month_bounds
 
 FIRST, LAST = "2018-01", "2026-11"
+# Kept unopened until its test has run. The neighbour and redirect views use LAST too, so they are
+# covered as well. See docs/BLIND_MONTH_HISTORY.md.
+NEXT_BLIND_MONTH = "2027-03"
 AGENTS = ("all-agents", "user")  # "user" leaves out known bots, and is what the chart shows
 RAW = HERE / "pageview_trends_raw.json"
 OUTPUT = HERE.parents[1] / "data" / "static" / "wikipedia_trends.csv"
@@ -53,6 +56,15 @@ def fetch_totals(agent: str, opener=urllib.request.urlopen, sleep=time.sleep) ->
                 raise
             sleep(int(error.headers.get("Retry-After") or 60) + 1)
     raise PageviewError("totals: still rate-limited")
+
+
+def check_blind(last: str = LAST) -> None:
+    """Refuse a range that would open the blind month."""
+    if last >= NEXT_BLIND_MONTH:
+        raise SystemExit(f"{NEXT_BLIND_MONTH} is the blind month; the charts must stop before it until its test has run")
+
+
+check_blind()
 
 
 def titles() -> dict[str, list[str]]:

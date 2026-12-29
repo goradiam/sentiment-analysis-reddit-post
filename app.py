@@ -24,7 +24,7 @@ def chart_trend(series: pd.DataFrame, topic: str, notes: pd.DataFrame) -> None:
     """One topic on its own scale, with a fixed time axis so the charts line up.
 
     Months with a note are numbered on the chart and explained below it."""
-    fig, axis = plt.subplots(figsize=(10, 2.4))
+    fig, axis = plt.subplots(figsize=(10, 2.7))
     axis.plot(series["month"], series["per_million"], color="#0e7c66", linewidth=1.8)
     peak = series.loc[series["per_million"].idxmax()]
     axis.plot(peak["month"], peak["per_million"], "o", color="#c94c4c", markersize=6)
@@ -38,6 +38,7 @@ def chart_trend(series: pd.DataFrame, topic: str, notes: pd.DataFrame) -> None:
                       ha="center", fontsize=10, fontweight="bold")
     axis.set_title(topic, loc="left", fontsize=11)
     axis.set_ylabel("Views per million", fontsize=9)
+    axis.set_xlabel(f"Period covered: {series['month'].min():%B %Y} to {series['month'].max():%B %Y}", fontsize=9)
     axis.grid(axis="y", alpha=0.25)
     axis.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(); st.pyplot(fig, clear_figure=True)
@@ -91,7 +92,9 @@ if trends_path.exists():
     peak_notes = pd.read_csv(peak_notes_path, parse_dates=["month"], keep_default_na=False)
     for topic in topics:
         chart_trend(trends[trends["keyword"] == topic], topic, peak_notes[peak_notes["keyword"] == topic])
-    st.caption("Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
+    st.caption(f"The charts stop at {trends['month'].max():%B %Y}. This end month is fixed: they do not update by themselves, and "
+               "March 2027 stays unopened until its blind test has run. "
+               "Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "
                "Old titles and other names for an article are added together, except in months when a name led to a different article. "
