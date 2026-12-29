@@ -50,7 +50,7 @@ In the monthly table, Compact disc now ranks just above Philips in August 2026 (
 - **Some names led to a different article for part of the time.** Those months are left out; see the next section.
 - **Steps 2 and 3 still use the main titles only**, so their results stay as first recorded.
 - **In `wikipedia_attention.csv` the recorded views are unchanged.** The added views are in their own column, and so are the views that a main title sent elsewhere (`misdirected_views`).
-- **Steps 2 and 3 also still count the misdirected views** of "ASML" and "Philips Lighting". They were not rerun.
+- **Steps 2 and 3 also still count the misdirected views** of "ASML" and "Philips Lighting". They were rerun without those views on 2026-12-29, as a separate result; see "Steps 2 and 3 again" at the end.
 
 ### Did the names always lead to the same topic?
 
@@ -199,3 +199,18 @@ Changes are in share of all Wikipedia traffic. Total traffic itself fell 17% bet
 - This does not say why a field fell. Fewer people reaching Wikipedia, or fewer people interested, would look the same.
 
 Run it with `python -m samples.validation.neighbours`. Each neighbour's change is in `samples/validation/neighbours_result.json`.
+
+## Steps 2 and 3 again, without the misdirected views
+
+**The conclusions hold.** Both checks were rerun on 2026-12-29 without the months in which "ASML" and "Philips Lighting" led to other articles. The rules and limits are the same, and the first results above stay as recorded.
+
+| Check | Topics that changed | What changed |
+|---|---|---|
+| Planted jumps | 2 of 31 | ASML Holding: the smallest rise we would notice is the same (double for one month, +50% for six). Signify N.V.: now left out |
+| Neighbours | 1 of 5 | ASML Holding: +407% becomes +414%, and it still rose more than its field |
+
+- **Signify drops out of the planted-jump check**, because it has no views of its own before January 2021. Its first result came from the jump when the article was created, so it said nothing about interest.
+- **The averages look slightly better only because Signify left.** A doubling in one month is now found 90% of the time instead of 88%. The method did not improve.
+- **The alarm is reliable for 15 of 30 topics** for single months, and 21 of 30 for six months.
+
+Run it with `python -m samples.validation.recheck_misdirected`. The result is in `samples/validation/recheck_misdirected_result.json`.
