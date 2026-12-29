@@ -9,7 +9,7 @@ For Philips-related topics on English Wikipedia: are articles that are read more
 ## Data and method
 
 - **Views and edits** from Wikimedia's public datasets (CC0). The topics were chosen by hand.
-- **Views:** those made under an article's main name and listed other names. **Edits:** revisions of the article.
+- **Views:** those made under an article's main name and listed other names. **Edits:** revisions of the article. The first test's views included bots.
 - **Blind test:** the claims and pass marks were written and frozen before the test month, August 2026, was opened.
 
 ## Result of the first blind test (August 2026)
@@ -25,7 +25,7 @@ For Philips-related topics on English Wikipedia: are articles that are read more
 - **The main link may only separate edited from unedited topics.** Counting only topics with at least one edit, the correlation was 0.04, 0.09 and 0.68 in August 2018, 2024 and 2026.
 - **It is not a link within the month.** Edits in August 2026 match views in August 2024 just as well, so popular articles may simply stay popular.
 - One language, 30 hand-picked and often related topics, few months.
-- These two comparisons were worked out after the first test, and were not part of it.
+- These two comparisons were worked out after the first test and were not part of it. They leave out bot views, which the first test included.
 
 ## The next test
 
