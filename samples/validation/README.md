@@ -117,3 +117,14 @@ Script: `pageview_comparison.py`. Views per title: `pageviews_by_title.json` (CC
 - The basket only holds articles with at least 20 edits in both months, so it is busier than most keywords and is not a like-for-like control.
 - Low-count keywords are not reliable for ratios.
 - These are edit counts, not readership. The pageview comparison is two points per keyword and does not establish a relationship.
+
+## Sources
+
+| What | Source | Saved here as |
+|---|---|---|
+| Edits | [MediaWiki history files](https://dumps.wikimedia.org/other/mediawiki_history/readme.html) | `results_2018_08_2024_08.json`, `blind_edits_2026_08.json` |
+| Page views | [Wikimedia pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html) | `pageviews_by_title.json`, `pageview_trends_raw.json`, `redirect_views_raw.json` |
+| The page each name led to | [Pageview complete files](https://dumps.wikimedia.org/other/pageview_complete/readme.html), page histories and move log | `redirect_page_ids.json`, `redirect_history.json`, `redirect_logs.json` |
+| Reasons for peaks | Linked one by one in `PEAKS.md` | `data/static/wikipedia_peak_notes.csv` |
+
+The files and the API are CC0: [Wikimedia's licence page](https://dumps.wikimedia.org/legal.html), checked on 2026-12-29. Correlations, ratios and pass rules are our own calculations from them. A reason for a peak is a hint, not a measurement.

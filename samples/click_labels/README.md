@@ -1,8 +1,8 @@
 # Sample: click-labelled dataset in the MIND schema
 
-> **Note:** the labelling module was restored from git history (commit `f2ad44f^`) on `claude/rebuild-labelling-code`. The builder reproduces the committed sample exactly. No MIND data is used here.
+> **Note:** everything here is invented. No MIND data is used.
 
-A small click-labelled dataset with MIND's file layout, for learning the labelling step. The data is **synthetic**: the real MIND download isn't reachable from this environment, so the generator makes news and impressions in the same format.
+A small click-labelled dataset with MIND's file layout, for learning the labelling step. The data is **synthetic**: real MIND data is not used because of its licence, so the generator makes news and impressions in the same format.
 
 Files:
 - `data/news.tsv`: 36 synthetic articles in three categories.
@@ -20,4 +20,12 @@ python samples/click_labels/build_sample.py
 
 The click rule is synthetic. Users prefer one category, and clicks fall with position. The position effect shows up in the summary. The category preference is per user, so it doesn't appear in the category table.
 
-The labelling logic is in `src/data/click_labels.py`. Real MIND files are not in the repo. Check the MIND licence before any download. The licence doesn't allow redistributing the data, so don't commit it.
+The labelling logic is in `src/data/click_labels.py`. Real MIND files are not in the repo and must not be committed.
+
+## Sources
+
+| What | Source | Note |
+|---|---|---|
+| File layout | [MIND dataset page](https://msnews.github.io/) | Only the layout is copied |
+| MIND licence | Microsoft Research License Terms, linked on that page | Non-commercial research only, no redistribution. Our rule: `docs/LICENCE_RISK_REGISTER.md`, item 2 |
+| All rows and click rates in this folder | `build_sample.py` | Invented. They say nothing about real readers |

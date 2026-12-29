@@ -57,8 +57,8 @@ This note describes the text-processing and modelling choices in the project, wh
 | Language or script | Status | Why |
 |---|---|---|
 | English | Supported (intended) | Examples and the tokenizer's word rules are all English-oriented. |
-| Other Latin-script European languages (French, German, Spanish, Portuguese, Italian) | Weak | The tokenizer handles accented letters as word characters, so text is not corrupted. But there is no language-specific stopword list, no stemming, and no training data, so the model has no learned knowledge of those words. Output is effectively random for these texts. |
-| Hindi, Chinese, Japanese, Arabic, Korean, Russian and other non-Latin scripts | Not supported | The default TF-IDF tokenizer splits on whitespace and `\w\w+`. Chinese and Japanese have no spaces between words, so they become huge single tokens or get dropped. Results are not meaningful. |
+| Other Latin-script European languages (French, German, Spanish, Portuguese, Italian) | Weak | The tokenizer handles accented letters as word characters, so text is not corrupted. But there is no language-specific stopword list, no stemming, and no training data, so the model has no learned knowledge of those words. Accuracy on these texts has not been measured and should be assumed poor. |
+| Hindi, Chinese, Japanese, Arabic, Korean, Russian and other non-Latin scripts | Not supported | The default TF-IDF tokenizer keeps runs of two or more word characters (`\b\w\w+\b`). Chinese and Japanese have no spaces between words, so whole phrases become single tokens. Hindi vowel signs split words into pieces. With no training data in these languages, results are not meaningful. |
 | Code-mixed text (for example Hinglish, Spanglish) | Weak | English tokens are learned, but the other-language words are unknown and carry no weight. Sentiment words in the second language are ignored. |
 | Emoji-only or symbol-only posts | Not supported | Rejected by the input guard ("no words to analyse") because the tokenizer finds nothing to score. |
 
@@ -82,3 +82,14 @@ Things that would be required before claiming multilingual support:
 - Cleaning: `src/data/preprocessing.py::clean_text`.
 - Input screening: `src/data/prompt_guard.py::validate_prompt` (regex only).
 - Supported language: English. Weak: other Latin-script languages. Not supported: non-Latin scripts and emoji-only text.
+
+## 8. Sources
+
+| Claim | Source | How it was checked |
+|---|---|---|
+| Lowercasing, and which characters count as words | [scikit-learn, `TfidfVectorizer`](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) | Run on short examples in French, Chinese, Hindi, Korean, Arabic and emoji, 2026-12-29 |
+| `distilbert-base-uncased` is for English | [Model page](https://huggingface.co/distilbert/distilbert-base-uncased) (Apache 2.0) | Language tag read 2026-12-29 |
+| The word list used as the baseline | [VADER](https://github.com/cjhutto/vaderSentiment) (MIT) | See `LICENCE_RISK_REGISTER.md` |
+| 24 invented posts, and the model's scores on them | Our own test, `SENTIMENT_MODEL_REVIEW.md` | Repeated cross-validation |
+
+**Not measured:** how well the model works on any real comments, or in any language. The pros, cons and language ratings above are reasoning from how the method works, not test results.

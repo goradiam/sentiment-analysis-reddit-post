@@ -22,7 +22,7 @@ Interpretation limits: clickstream shows where readers go, not what people think
 
 ## Proposal: labelling clickstream data
 
-Status: not implemented. Clickstream has no labels today. This section records options for turning it into labelled examples.
+Status: decided against for clickstream; see "Decision" below. Clickstream has no labels. This section records options for turning it into labelled examples.
 
 ### Why the current data can't be labelled
 
@@ -59,13 +59,13 @@ Decision: the labelled data for model work comes from MIND (news clicks, with im
 
 - **MIND track (labelling):** use the MIND impression log to build click labels. Each shown item becomes one row with a 0 or 1 label. Results are aggregate only (rates by category and position), under the MIND licence above.
 - **Wikipedia track (counts):** the keyword counts in the sections above. No labels are created from Wikipedia data here. Any Wikipedia-derived text would fall under CC BY-SA and needs its own licence check first.
-- **Held-out rule:** the blind month (2026-08, see `docs/BLIND_MONTH_TEST_PLAN.md`) is not used to build labels, choose thresholds or report results on either track.
-- **Code:** the labelling module and its tests are restored (`claude/rebuild-labelling-code`). No MIND file is committed.
+- **Held-out rule:** the blind month (now 2027-03, see `docs/BLIND_TEST_PLAN_2027_03.md`) is not used to build labels, choose thresholds or report results on either track.
+- **Code:** `src/data/click_labels.py`, with tests. No MIND file is committed.
 - **Before any MIND run:** confirm the use is non-commercial research, and that only aggregate outputs will be published.
 
 ### Decision
 
-> Note: the click-label module (`src/data/click_labels.py`) for the Option A labelling step is restored on `claude/rebuild-labelling-code`. Its sample is in `samples/click_labels/`.
+> Note: the click-label module for Option A is `src/data/click_labels.py`. Its invented sample is in `samples/click_labels/`.
 
 - **This sample: Option C.** Clickstream stays a traffic-share and drift report, with no labels and no training.
 - **Model work: Option A, MIND, only within its licence.** The Microsoft Research License Terms (MSR License_Data.pdf, in the MIND repository) allow:
@@ -103,7 +103,7 @@ Cross-validation for Philips: the Wikipedia API gives the revision IDs for the c
 
 Applied: the counts now use the selected article pages for each title and month, not title matches alone (see the current results below).
 
-Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used. The blind month (2026-08) and the retired one (2026-03) are not used for any output, label, threshold or title choice.
+Caveats: the counts are edits, not readership. They can't be compared across months without normalising. Only the two sampling months are used. The first blind month (2026-08, used once in `docs/BLIND_MONTH_TEST_PLAN.md`) and the retired one (2026-03) were not used for any output, label, threshold or title choice in this file.
 
 ### Checklist: events that break keyword-to-article links
 
@@ -163,3 +163,15 @@ What changed from the earlier tables:
 - **Respironics** is 3 in 2018. Its `Philips_Respironics` page (page 58070624, created 2018-08-04 and deleted later) is on the exemption list, so it is counted. Without the exemption the count is 2.
 - **Cassette tape** is 5 in 2018 and 6 in 2024. Its April 2020 recreated pages are the case that the rule was built for; that month is a test only and is not reported here.
 - Discussion activity (all namespaces) is kept in the module output as `discussion_*` fields, for the talk-page and controversy analysis.
+
+## Sources
+
+| What | Source | Licence |
+|---|---|---|
+| Clicks between articles, 2018-08 and 2024-08 | [Clickstream files](https://dumps.wikimedia.org/other/clickstream/readme.html) | CC0 |
+| Edits and page IDs | [MediaWiki history files](https://dumps.wikimedia.org/other/mediawiki_history/readme.html), snapshot 2026-11 | CC0 |
+| Moves and deletions | Wikipedia's logging file, [enwiki downloads](https://dumps.wikimedia.org/enwiki/latest/); evidence per title in `title_events.tsv` | Facts only; no article text is copied |
+| Cross-check of the Philips revisions | Wikipedia's API | Facts only |
+| MIND, not used | [Dataset page](https://msnews.github.io/) | Non-commercial research only |
+
+Licence of the Wikimedia analytics files: [Wikimedia's licence page](https://dumps.wikimedia.org/legal.html), checked on 2026-12-29. The keyword list and the groups were chosen by hand.

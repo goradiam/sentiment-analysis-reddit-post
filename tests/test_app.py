@@ -103,7 +103,7 @@ def test_peak_notes_are_shown_and_match_the_trend_table(workdir):
     trends = pd.read_csv(ROOT / "data" / "static" / "wikipedia_trends.csv")
     assert len(notes.merge(trends, on=["keyword", "month"])) == len(notes)
     assert set(notes["status"]) <= {"likely", "not found", "article created"}
-    assert all(note.source.startswith("https://") for note in notes.itertuples() if note.status == "likely")
+    assert all(note.source.startswith("https://") for note in notes.itertuples())
     app = _run(workdir)
     assert any("June 2020 (likely cause)" in item.value for item in app.markdown)
 
