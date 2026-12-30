@@ -32,9 +32,9 @@ Not a test result: November 2026 was already on the dashboard.
 | Finding | What was done |
 |---|---|
 | Any edit file with the right month in its name was accepted | The name, the wiki, the dates and, for March, the size on the server are checked |
-| No way to fix a bug after the freeze | A logged fix commit (plan, proposed) |
-| Without edits, all four tests were lost | Test 1 alone becomes "not tested" (plan, proposed) |
-| The freeze commit could be moved unnoticed | The log must be committed; the commit must be in the history and dated in time; a tag (plan, proposed) |
+| No way to fix a bug after the freeze | A logged fix commit |
+| Without edits, all four tests were lost | Test 1 alone becomes "not tested" |
+| The freeze commit could be moved unnoticed | The log must be committed; the commit must be in the history and dated in time; a tag |
 | A half-finished download was trusted | It is refused unless the same code made it from the same file |
 | The result did not record its inputs | It records their checksums, the commit and the numpy version |
 | No integrity check on views | Source file, size, date and incomplete lines are recorded; above 0.1% incomplete stops the run |
@@ -51,8 +51,13 @@ Not a test result: November 2026 was already on the dashboard.
 
 **Renames:** the move-log lookup was also tried live on ASML Holding and returned its move of 2026-03-28 with the right article ID.
 
-## To settle before the freeze
+## Decisions by the owner
 
-- Approve or change the plan's **(proposed)** procedures.
+2026-12-30:
+- Approved the six procedures added to the plan after the review: a logged fix commit; only test 1 "not tested" if the edits are unusable; downloading the edit file in April; tagging the freeze; recording the view files' source; a logged reason for a later edit snapshot.
+- "Test 1 by the dashboard's counting method", reported and not scored, is replaced by every view under the topic's names.
 
-- The plan lists "test 1 by the dashboard's counting method" as a figure that is not scored. The script instead counts **every view under the listed names, whatever page it reached**. The dashboard also leaves out months in which a name led elsewhere, using page histories, which the script does not read. The owner decides whether this is enough, before the freeze.
+## Left before the freeze
+
+- A review by a person, if one can be had. Not required by the plan.
+- The freeze itself, by 2027-02-28.
