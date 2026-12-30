@@ -11,6 +11,15 @@ It measures **attention, not opinion**. Page views show that people looked, not 
 | `main` | Real data only: the Wikipedia tables, how they were built and checked, and reusable code |
 | [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) | The classroom version: 24 invented posts, a sentiment model trained on them, and the five-tab dashboard. A frozen copy from 28 December 2026 |
 | [`sentiment`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/sentiment) | On hold: judging opinion from real comments. Not to be merged until real labelled comments exist |
+| [`claude/march-2027-test-script`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/march-2027-test-script) | **Waiting.** The March 2027 test script. To be merged when frozen, by 28 February 2027 |
+| [`claude/reuse-trial`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/reuse-trial) | **Not to be merged.** Trial of the pipeline on five renewable-energy topics |
+| [`claude/blog-sample-gate`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/blog-sample-gate) | **Not to be merged.** Gives the quality check a model trained on invented posts |
+| [`claude/event-sentiment`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/event-sentiment) | **Not merged.** Study of good and bad events on the Philips page |
+| [`click-labels`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/click-labels) | **Parked, not to be merged.** Labels from reader behaviour, invented data |
+| [`claude/click-label-sample`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/click-label-sample) | **Old, kept.** An earlier click-label sample |
+| [`claude/cross-period-check`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/claude/cross-period-check) | **Old, kept.** An earlier cross-period check |
+
+Any other `claude/` branch has already been merged into `main` and holds nothing new (as of 30 December 2026).
 
 ## Scope
 
