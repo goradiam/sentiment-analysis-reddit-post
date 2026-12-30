@@ -1,0 +1,536 @@
+keyword,group,month,views,per_million
+Solar panel,generation,2018-01,51990,6.2106
+Solar panel,generation,2018-02,50940,6.9209
+Solar panel,generation,2018-03,56529,7.0528
+Solar panel,generation,2018-04,52812,6.8673
+Solar panel,generation,2018-05,56535,7.2809
+Solar panel,generation,2018-06,46884,6.461
+Solar panel,generation,2018-07,46846,6.0656
+Solar panel,generation,2018-08,46420,6.1188
+Solar panel,generation,2018-09,49350,6.6591
+Solar panel,generation,2018-10,55694,7.2195
+Solar panel,generation,2018-11,54199,7.2439
+Solar panel,generation,2018-12,46750,6.0962
+Solar panel,generation,2019-01,50612,6.162
+Solar panel,generation,2019-02,50751,6.9876
+Solar panel,generation,2019-03,55610,7.0871
+Solar panel,generation,2019-04,51116,6.733
+Solar panel,generation,2019-05,51380,6.6052
+Solar panel,generation,2019-06,46402,6.3804
+Solar panel,generation,2019-07,47742,6.2019
+Solar panel,generation,2019-08,45315,6.0326
+Solar panel,generation,2019-09,47460,6.3286
+Solar panel,generation,2019-10,52895,6.5343
+Solar panel,generation,2019-11,53075,6.8717
+Solar panel,generation,2019-12,43039,5.625
+Solar panel,generation,2020-01,45562,5.5076
+Solar panel,generation,2020-02,47938,6.3115
+Solar panel,generation,2020-03,40156,4.9583
+Solar panel,generation,2020-04,36856,3.9613
+Solar panel,generation,2020-05,38478,4.6304
+Solar panel,generation,2020-06,32063,4.395
+Solar panel,generation,2020-07,30542,4.1003
+Solar panel,generation,2020-08,31461,4.2421
+Solar panel,generation,2020-09,34989,4.8908
+Solar panel,generation,2020-10,36940,4.7491
+Solar panel,generation,2020-11,36145,4.5365
+Solar panel,generation,2020-12,34893,4.548
+Solar panel,generation,2021-01,39573,4.825
+Solar panel,generation,2021-02,41961,5.7491
+Solar panel,generation,2021-03,45466,5.63
+Solar panel,generation,2021-04,40521,5.3025
+Solar panel,generation,2021-05,39545,5.0692
+Solar panel,generation,2021-06,40306,5.6845
+Solar panel,generation,2021-07,38426,5.0933
+Solar panel,generation,2021-08,34989,4.6679
+Solar panel,generation,2021-09,36184,5.1251
+Solar panel,generation,2021-10,38292,5.3431
+Solar panel,generation,2021-11,42061,6.2276
+Solar panel,generation,2021-12,42390,6.2058
+Solar panel,generation,2022-01,40604,5.366
+Solar panel,generation,2022-02,38543,5.5393
+Solar panel,generation,2022-03,45636,6.1876
+Solar panel,generation,2022-04,41776,5.9688
+Solar panel,generation,2022-05,41823,5.9182
+Solar panel,generation,2022-06,36389,5.4046
+Solar panel,generation,2022-07,35534,5.0746
+Solar panel,generation,2022-08,39464,5.4654
+Solar panel,generation,2022-09,42408,5.7261
+Solar panel,generation,2022-10,42667,5.6963
+Solar panel,generation,2022-11,48185,6.4468
+Solar panel,generation,2022-12,37678,5.1608
+Solar panel,generation,2023-01,39258,4.9655
+Solar panel,generation,2023-02,43136,6.1916
+Solar panel,generation,2023-03,50925,6.5425
+Solar panel,generation,2023-04,49850,6.8825
+Solar panel,generation,2023-05,68022,8.7732
+Solar panel,generation,2023-06,59918,8.0071
+Solar panel,generation,2023-07,52298,6.6385
+Solar panel,generation,2023-08,54114,6.9379
+Solar panel,generation,2023-09,57115,7.6993
+Solar panel,generation,2023-10,58682,7.4294
+Solar panel,generation,2023-11,54935,7.2392
+Solar panel,generation,2023-12,52322,6.7239
+Solar panel,generation,2024-01,63377,7.2975
+Solar panel,generation,2024-02,68120,8.9379
+Solar panel,generation,2024-03,66863,8.2726
+Solar panel,generation,2024-04,67428,8.7857
+Solar panel,generation,2024-05,53671,7.0337
+Solar panel,generation,2024-06,39204,5.4479
+Solar panel,generation,2024-07,35347,4.6348
+Solar panel,generation,2024-08,32750,4.3289
+Solar panel,generation,2024-09,36490,5.0909
+Solar panel,generation,2024-10,34826,4.6791
+Solar panel,generation,2024-11,34760,4.7239
+Solar panel,generation,2024-12,30383,4.0645
+Solar panel,generation,2025-01,33441,4.1413
+Solar panel,generation,2025-02,30742,4.338
+Solar panel,generation,2025-03,30806,3.98
+Solar panel,generation,2025-04,25993,3.7286
+Solar panel,generation,2025-05,25640,3.5944
+Solar panel,generation,2025-06,22209,3.346
+Solar panel,generation,2025-07,21832,3.133
+Solar panel,generation,2025-08,22540,3.1691
+Solar panel,generation,2025-09,23087,3.3381
+Solar panel,generation,2025-10,22434,3.1362
+Solar panel,generation,2025-11,24033,3.4705
+Solar panel,generation,2025-12,18340,2.6881
+Solar panel,generation,2026-01,17551,2.4274
+Solar panel,generation,2026-02,16340,2.5722
+Solar panel,generation,2026-03,18379,2.7051
+Solar panel,generation,2026-04,20150,3.1118
+Solar panel,generation,2026-05,19245,2.8712
+Solar panel,generation,2026-06,15238,2.4002
+Solar panel,generation,2026-07,12981,2.0203
+Solar panel,generation,2026-08,13970,2.19
+Solar panel,generation,2026-09,14376,2.3727
+Solar panel,generation,2026-10,14842,2.4784
+Solar panel,generation,2026-11,15036,2.6835
+Wind turbine,generation,2018-01,40968,4.894
+Wind turbine,generation,2018-02,40497,5.5021
+Wind turbine,generation,2018-03,46825,5.8421
+Wind turbine,generation,2018-04,48978,6.3688
+Wind turbine,generation,2018-05,47162,6.0738
+Wind turbine,generation,2018-06,36513,5.0318
+Wind turbine,generation,2018-07,36206,4.688
+Wind turbine,generation,2018-08,36377,4.795
+Wind turbine,generation,2018-09,41300,5.5728
+Wind turbine,generation,2018-10,45483,5.8959
+Wind turbine,generation,2018-11,45447,6.0742
+Wind turbine,generation,2018-12,39732,5.181
+Wind turbine,generation,2019-01,38608,4.7005
+Wind turbine,generation,2019-02,41455,5.7077
+Wind turbine,generation,2019-03,45262,5.7683
+Wind turbine,generation,2019-04,45366,5.9756
+Wind turbine,generation,2019-05,43033,5.5321
+Wind turbine,generation,2019-06,35706,4.9097
+Wind turbine,generation,2019-07,34192,4.4417
+Wind turbine,generation,2019-08,35957,4.7868
+Wind turbine,generation,2019-09,39049,5.207
+Wind turbine,generation,2019-10,42371,5.2342
+Wind turbine,generation,2019-11,42811,5.5428
+Wind turbine,generation,2019-12,38609,5.0461
+Wind turbine,generation,2020-01,36575,4.4212
+Wind turbine,generation,2020-02,37815,4.9787
+Wind turbine,generation,2020-03,32786,4.0483
+Wind turbine,generation,2020-04,32080,3.4479
+Wind turbine,generation,2020-05,34044,4.0969
+Wind turbine,generation,2020-06,28465,3.9018
+Wind turbine,generation,2020-07,27468,3.6876
+Wind turbine,generation,2020-08,29126,3.9273
+Wind turbine,generation,2020-09,34549,4.8293
+Wind turbine,generation,2020-10,40872,5.2546
+Wind turbine,generation,2020-11,35106,4.406
+Wind turbine,generation,2020-12,33597,4.3791
+Wind turbine,generation,2021-01,35296,4.3035
+Wind turbine,generation,2021-02,37539,5.1432
+Wind turbine,generation,2021-03,41673,5.1603
+Wind turbine,generation,2021-04,36011,4.7124
+Wind turbine,generation,2021-05,36432,4.6702
+Wind turbine,generation,2021-06,32971,4.65
+Wind turbine,generation,2021-07,29397,3.8965
+Wind turbine,generation,2021-08,28431,3.793
+Wind turbine,generation,2021-09,29693,4.2057
+Wind turbine,generation,2021-10,34562,4.8226
+Wind turbine,generation,2021-11,33349,4.9377
+Wind turbine,generation,2021-12,30286,4.4338
+Wind turbine,generation,2022-01,30372,4.0138
+Wind turbine,generation,2022-02,32407,4.6575
+Wind turbine,generation,2022-03,34577,4.6881
+Wind turbine,generation,2022-04,30580,4.3692
+Wind turbine,generation,2022-05,31630,4.4758
+Wind turbine,generation,2022-06,29392,4.3654
+Wind turbine,generation,2022-07,27079,3.8671
+Wind turbine,generation,2022-08,28974,4.0127
+Wind turbine,generation,2022-09,30985,4.1837
+Wind turbine,generation,2022-10,31483,4.2032
+Wind turbine,generation,2022-11,33519,4.4846
+Wind turbine,generation,2022-12,27778,3.8048
+Wind turbine,generation,2023-01,28603,3.6178
+Wind turbine,generation,2023-02,27798,3.99
+Wind turbine,generation,2023-03,30469,3.9145
+Wind turbine,generation,2023-04,25875,3.5724
+Wind turbine,generation,2023-05,31821,4.1041
+Wind turbine,generation,2023-06,27192,3.6338
+Wind turbine,generation,2023-07,25899,3.2875
+Wind turbine,generation,2023-08,28534,3.6583
+Wind turbine,generation,2023-09,31590,4.2584
+Wind turbine,generation,2023-10,31734,4.0177
+Wind turbine,generation,2023-11,31767,4.1862
+Wind turbine,generation,2023-12,29448,3.7843
+Wind turbine,generation,2024-01,36808,4.2382
+Wind turbine,generation,2024-02,32023,4.2017
+Wind turbine,generation,2024-03,33248,4.1136
+Wind turbine,generation,2024-04,30945,4.0321
+Wind turbine,generation,2024-05,31058,4.0702
+Wind turbine,generation,2024-06,24172,3.359
+Wind turbine,generation,2024-07,22455,2.9444
+Wind turbine,generation,2024-08,23241,3.072
+Wind turbine,generation,2024-09,23834,3.3252
+Wind turbine,generation,2024-10,25028,3.3626
+Wind turbine,generation,2024-11,25740,3.4981
+Wind turbine,generation,2024-12,23577,3.1541
+Wind turbine,generation,2025-01,24401,3.0218
+Wind turbine,generation,2025-02,19836,2.7991
+Wind turbine,generation,2025-03,20672,2.6708
+Wind turbine,generation,2025-04,18914,2.7132
+Wind turbine,generation,2025-05,20576,2.8845
+Wind turbine,generation,2025-06,16618,2.5037
+Wind turbine,generation,2025-07,18105,2.5981
+Wind turbine,generation,2025-08,19441,2.7334
+Wind turbine,generation,2025-09,18377,2.6571
+Wind turbine,generation,2025-10,18789,2.6267
+Wind turbine,generation,2025-11,16924,2.4439
+Wind turbine,generation,2025-12,13626,1.9972
+Wind turbine,generation,2026-01,15005,2.0753
+Wind turbine,generation,2026-02,13374,2.1053
+Wind turbine,generation,2026-03,17844,2.6264
+Wind turbine,generation,2026-04,15205,2.3482
+Wind turbine,generation,2026-05,17446,2.6028
+Wind turbine,generation,2026-06,13480,2.1233
+Wind turbine,generation,2026-07,11961,1.8615
+Wind turbine,generation,2026-08,12303,1.9286
+Wind turbine,generation,2026-09,12513,2.0653
+Wind turbine,generation,2026-10,11724,1.9577
+Wind turbine,generation,2026-11,10908,1.9468
+Heat pump,use,2018-01,45209,5.4006
+Heat pump,use,2018-02,32773,4.4527
+Heat pump,use,2018-03,36187,4.5148
+Heat pump,use,2018-04,30846,4.011
+Heat pump,use,2018-05,33800,4.353
+Heat pump,use,2018-06,28398,3.9135
+Heat pump,use,2018-07,34566,4.4756
+Heat pump,use,2018-08,32660,4.305
+Heat pump,use,2018-09,29989,4.0466
+Heat pump,use,2018-10,37565,4.8695
+Heat pump,use,2018-11,38844,5.1917
+Heat pump,use,2018-12,35939,4.6864
+Heat pump,use,2019-01,37924,4.6172
+Heat pump,use,2019-02,35043,4.8248
+Heat pump,use,2019-03,36383,4.6367
+Heat pump,use,2019-04,32682,4.3049
+Heat pump,use,2019-05,36412,4.681
+Heat pump,use,2019-06,32105,4.4145
+Heat pump,use,2019-07,31512,4.0936
+Heat pump,use,2019-08,29171,3.8834
+Heat pump,use,2019-09,29455,3.9277
+Heat pump,use,2019-10,36039,4.452
+Heat pump,use,2019-11,40479,5.2409
+Heat pump,use,2019-12,33656,4.3987
+Heat pump,use,2020-01,38667,4.6741
+Heat pump,use,2020-02,33031,4.3489
+Heat pump,use,2020-03,29480,3.6401
+Heat pump,use,2020-04,38367,4.1237
+Heat pump,use,2020-05,32689,3.9338
+Heat pump,use,2020-06,28345,3.8854
+Heat pump,use,2020-07,31116,4.1774
+Heat pump,use,2020-08,29862,4.0265
+Heat pump,use,2020-09,29276,4.0922
+Heat pump,use,2020-10,35214,4.5272
+Heat pump,use,2020-11,38205,4.795
+Heat pump,use,2020-12,38414,5.007
+Heat pump,use,2021-01,38846,4.7364
+Heat pump,use,2021-02,46999,6.4393
+Heat pump,use,2021-03,37919,4.6954
+Heat pump,use,2021-04,30228,3.9556
+Heat pump,use,2021-05,32909,4.2186
+Heat pump,use,2021-06,41214,5.8126
+Heat pump,use,2021-07,40070,5.3112
+Heat pump,use,2021-08,35338,4.7145
+Heat pump,use,2021-09,33113,4.6901
+Heat pump,use,2021-10,67041,9.3546
+Heat pump,use,2021-11,39749,5.8853
+Heat pump,use,2021-12,30070,4.4021
+Heat pump,use,2022-01,37312,4.9309
+Heat pump,use,2022-02,32550,4.678
+Heat pump,use,2022-03,47924,6.4978
+Heat pump,use,2022-04,40246,5.7502
+Heat pump,use,2022-05,34178,4.8364
+Heat pump,use,2022-06,35907,5.333
+Heat pump,use,2022-07,51407,7.3414
+Heat pump,use,2022-08,51893,7.1868
+Heat pump,use,2022-09,49302,6.6569
+Heat pump,use,2022-10,37708,5.0343
+Heat pump,use,2022-11,39805,5.3256
+Heat pump,use,2022-12,48892,6.6968
+Heat pump,use,2023-01,47976,6.0682
+Heat pump,use,2023-02,40129,5.7599
+Heat pump,use,2023-03,38714,4.9737
+Heat pump,use,2023-04,32324,4.4628
+Heat pump,use,2023-05,33333,4.2991
+Heat pump,use,2023-06,33025,4.4133
+Heat pump,use,2023-07,38679,4.9098
+Heat pump,use,2023-08,35796,4.5893
+Heat pump,use,2023-09,41948,5.6547
+Heat pump,use,2023-10,42504,5.3812
+Heat pump,use,2023-11,48362,6.373
+Heat pump,use,2023-12,35972,4.6227
+Heat pump,use,2024-01,45091,5.192
+Heat pump,use,2024-02,31543,4.1387
+Heat pump,use,2024-03,36050,4.4603
+Heat pump,use,2024-04,31408,4.0924
+Heat pump,use,2024-05,32290,4.2317
+Heat pump,use,2024-06,27495,3.8208
+Heat pump,use,2024-07,33914,4.4469
+Heat pump,use,2024-08,24348,3.2183
+Heat pump,use,2024-09,23870,3.3302
+Heat pump,use,2024-10,26382,3.5446
+Heat pump,use,2024-11,27537,3.7423
+Heat pump,use,2024-12,29201,3.9064
+Heat pump,use,2025-01,38980,4.8272
+Heat pump,use,2025-02,29808,4.2062
+Heat pump,use,2025-03,26036,3.3638
+Heat pump,use,2025-04,20742,2.9754
+Heat pump,use,2025-05,20984,2.9416
+Heat pump,use,2025-06,23018,3.4679
+Heat pump,use,2025-07,25162,3.6109
+Heat pump,use,2025-08,21102,2.9669
+Heat pump,use,2025-09,18707,2.7048
+Heat pump,use,2025-10,21415,2.9938
+Heat pump,use,2025-11,20831,3.0081
+Heat pump,use,2025-12,18358,2.6908
+Heat pump,use,2026-01,28762,3.978
+Heat pump,use,2026-02,16481,2.5944
+Heat pump,use,2026-03,16125,2.3734
+Heat pump,use,2026-04,14336,2.214
+Heat pump,use,2026-05,16314,2.4339
+Heat pump,use,2026-06,21184,3.3368
+Heat pump,use,2026-07,22949,3.5716
+Heat pump,use,2026-08,16644,2.6091
+Heat pump,use,2026-09,13543,2.2353
+Heat pump,use,2026-10,19160,3.1994
+Heat pump,use,2026-11,19575,3.4936
+Electric vehicle,use,2018-01,26698,3.1893
+Electric vehicle,use,2018-02,25875,3.5155
+Electric vehicle,use,2018-03,29551,3.6869
+Electric vehicle,use,2018-04,26247,3.413
+Electric vehicle,use,2018-05,25863,3.3308
+Electric vehicle,use,2018-06,22039,3.0372
+Electric vehicle,use,2018-07,22259,2.8821
+Electric vehicle,use,2018-08,23376,3.0813
+Electric vehicle,use,2018-09,25940,3.5002
+Electric vehicle,use,2018-10,27298,3.5386
+Electric vehicle,use,2018-11,26291,3.5139
+Electric vehicle,use,2018-12,24781,3.2314
+Electric vehicle,use,2019-01,28263,3.441
+Electric vehicle,use,2019-02,26560,3.6569
+Electric vehicle,use,2019-03,29322,3.7369
+Electric vehicle,use,2019-04,28168,3.7103
+Electric vehicle,use,2019-05,27322,3.5124
+Electric vehicle,use,2019-06,28952,3.981
+Electric vehicle,use,2019-07,31361,4.074
+Electric vehicle,use,2019-08,32878,4.3769
+Electric vehicle,use,2019-09,36508,4.8682
+Electric vehicle,use,2019-10,38550,4.7622
+Electric vehicle,use,2019-11,38232,4.95
+Electric vehicle,use,2019-12,33887,4.4289
+Electric vehicle,use,2020-01,35536,4.2956
+Electric vehicle,use,2020-02,37061,4.8795
+Electric vehicle,use,2020-03,29816,3.6815
+Electric vehicle,use,2020-04,29314,3.1506
+Electric vehicle,use,2020-05,28568,3.4379
+Electric vehicle,use,2020-06,23350,3.2007
+Electric vehicle,use,2020-07,22768,3.0567
+Electric vehicle,use,2020-08,23071,3.1108
+Electric vehicle,use,2020-09,25966,3.6296
+Electric vehicle,use,2020-10,28247,3.6315
+Electric vehicle,use,2020-11,31180,3.9133
+Electric vehicle,use,2020-12,31213,4.0684
+Electric vehicle,use,2021-01,38546,4.6998
+Electric vehicle,use,2021-02,38824,5.3193
+Electric vehicle,use,2021-03,42473,5.2594
+Electric vehicle,use,2021-04,33304,4.3581
+Electric vehicle,use,2021-05,32697,4.1914
+Electric vehicle,use,2021-06,32054,4.5207
+Electric vehicle,use,2021-07,33916,4.4955
+Electric vehicle,use,2021-08,31287,4.174
+Electric vehicle,use,2021-09,31776,4.5007
+Electric vehicle,use,2021-10,35386,4.9376
+Electric vehicle,use,2021-11,36945,5.4701
+Electric vehicle,use,2021-12,36710,5.3742
+Electric vehicle,use,2022-01,36744,4.8558
+Electric vehicle,use,2022-02,32033,4.6037
+Electric vehicle,use,2022-03,36655,4.9699
+Electric vehicle,use,2022-04,34637,4.9488
+Electric vehicle,use,2022-05,37033,5.2404
+Electric vehicle,use,2022-06,32430,4.8166
+Electric vehicle,use,2022-07,30877,4.4095
+Electric vehicle,use,2022-08,32585,4.5128
+Electric vehicle,use,2022-09,36061,4.8691
+Electric vehicle,use,2022-10,37177,4.9634
+Electric vehicle,use,2022-11,46429,6.2119
+Electric vehicle,use,2022-12,37796,5.177
+Electric vehicle,use,2023-01,38221,4.8344
+Electric vehicle,use,2023-02,38429,5.5159
+Electric vehicle,use,2023-03,42069,5.4048
+Electric vehicle,use,2023-04,35114,4.848
+Electric vehicle,use,2023-05,43766,5.6447
+Electric vehicle,use,2023-06,37448,5.0043
+Electric vehicle,use,2023-07,35597,4.5186
+Electric vehicle,use,2023-08,38349,4.9167
+Electric vehicle,use,2023-09,41759,5.6292
+Electric vehicle,use,2023-10,40445,5.1205
+Electric vehicle,use,2023-11,39115,5.1545
+Electric vehicle,use,2023-12,41220,5.2972
+Electric vehicle,use,2024-01,45333,5.2198
+Electric vehicle,use,2024-02,39918,5.2376
+Electric vehicle,use,2024-03,40753,5.0422
+Electric vehicle,use,2024-04,35468,4.6214
+Electric vehicle,use,2024-05,30930,4.0534
+Electric vehicle,use,2024-06,21885,3.0412
+Electric vehicle,use,2024-07,23242,3.0476
+Electric vehicle,use,2024-08,22578,2.9844
+Electric vehicle,use,2024-09,27144,3.787
+Electric vehicle,use,2024-10,27000,3.6276
+Electric vehicle,use,2024-11,26869,3.6515
+Electric vehicle,use,2024-12,25747,3.4443
+Electric vehicle,use,2025-01,25986,3.2181
+Electric vehicle,use,2025-02,21295,3.0049
+Electric vehicle,use,2025-03,26609,3.4378
+Electric vehicle,use,2025-04,20883,2.9956
+Electric vehicle,use,2025-05,19478,2.7305
+Electric vehicle,use,2025-06,16673,2.5119
+Electric vehicle,use,2025-07,17873,2.5649
+Electric vehicle,use,2025-08,19129,2.6895
+Electric vehicle,use,2025-09,17125,2.4761
+Electric vehicle,use,2025-10,16939,2.368
+Electric vehicle,use,2025-11,16678,2.4084
+Electric vehicle,use,2025-12,14955,2.192
+Electric vehicle,use,2026-01,15235,2.1071
+Electric vehicle,use,2026-02,13202,2.0783
+Electric vehicle,use,2026-03,15830,2.33
+Electric vehicle,use,2026-04,14477,2.2357
+Electric vehicle,use,2026-05,15313,2.2846
+Electric vehicle,use,2026-06,12897,2.0315
+Electric vehicle,use,2026-07,11573,1.8011
+Electric vehicle,use,2026-08,12031,1.886
+Electric vehicle,use,2026-09,11460,1.8915
+Electric vehicle,use,2026-10,12208,2.0386
+Electric vehicle,use,2026-11,10789,1.9255
+Vestas,company,2018-01,7459,0.891
+Vestas,company,2018-02,6985,0.949
+Vestas,company,2018-03,8093,1.0097
+Vestas,company,2018-04,7664,0.9966
+Vestas,company,2018-05,6877,0.8857
+Vestas,company,2018-06,6716,0.9255
+Vestas,company,2018-07,6888,0.8919
+Vestas,company,2018-08,7006,0.9235
+Vestas,company,2018-09,7798,1.0522
+Vestas,company,2018-10,7591,0.984
+Vestas,company,2018-11,7275,0.9723
+Vestas,company,2018-12,7131,0.9299
+Vestas,company,2019-01,8077,0.9834
+Vestas,company,2019-02,8674,1.1943
+Vestas,company,2019-03,8432,1.0746
+Vestas,company,2019-04,8019,1.0563
+Vestas,company,2019-05,8762,1.1264
+Vestas,company,2019-06,8122,1.1168
+Vestas,company,2019-07,8331,1.0822
+Vestas,company,2019-08,8895,1.1842
+Vestas,company,2019-09,9022,1.203
+Vestas,company,2019-10,8920,1.1019
+Vestas,company,2019-11,9423,1.22
+Vestas,company,2019-12,7885,1.0305
+Vestas,company,2020-01,9230,1.1157
+Vestas,company,2020-02,8937,1.1766
+Vestas,company,2020-03,7837,0.9677
+Vestas,company,2020-04,7990,0.8588
+Vestas,company,2020-05,7886,0.949
+Vestas,company,2020-06,7210,0.9883
+Vestas,company,2020-07,8199,1.1007
+Vestas,company,2020-08,8307,1.1201
+Vestas,company,2020-09,8353,1.1676
+Vestas,company,2020-10,10692,1.3746
+Vestas,company,2020-11,9191,1.1535
+Vestas,company,2020-12,8309,1.083
+Vestas,company,2021-01,9589,1.1692
+Vestas,company,2021-02,9800,1.3427
+Vestas,company,2021-03,9313,1.1532
+Vestas,company,2021-04,8394,1.0984
+Vestas,company,2021-05,9080,1.164
+Vestas,company,2021-06,8185,1.1544
+Vestas,company,2021-07,10731,1.4224
+Vestas,company,2021-08,9090,1.2127
+Vestas,company,2021-09,12804,1.8136
+Vestas,company,2021-10,9573,1.3358
+Vestas,company,2021-11,8547,1.2655
+Vestas,company,2021-12,7234,1.059
+Vestas,company,2022-01,7981,1.0547
+Vestas,company,2022-02,7352,1.0566
+Vestas,company,2022-03,7984,1.0825
+Vestas,company,2022-04,7358,1.0513
+Vestas,company,2022-05,7541,1.0671
+Vestas,company,2022-06,6583,0.9777
+Vestas,company,2022-07,7012,1.0014
+Vestas,company,2022-08,7909,1.0953
+Vestas,company,2022-09,7958,1.0745
+Vestas,company,2022-10,7610,1.016
+Vestas,company,2022-11,7059,0.9444
+Vestas,company,2022-12,6439,0.882
+Vestas,company,2023-01,8276,1.0468
+Vestas,company,2023-02,7397,1.0617
+Vestas,company,2023-03,8177,1.0505
+Vestas,company,2023-04,6617,0.9136
+Vestas,company,2023-05,7574,0.9769
+Vestas,company,2023-06,6805,0.9094
+Vestas,company,2023-07,7017,0.8907
+Vestas,company,2023-08,7745,0.993
+Vestas,company,2023-09,6389,0.8613
+Vestas,company,2023-10,6589,0.8342
+Vestas,company,2023-11,6929,0.9131
+Vestas,company,2023-12,6451,0.829
+Vestas,company,2024-01,8184,0.9423
+Vestas,company,2024-02,7035,0.923
+Vestas,company,2024-03,7374,0.9123
+Vestas,company,2024-04,6867,0.8948
+Vestas,company,2024-05,6723,0.8811
+Vestas,company,2024-06,6034,0.8385
+Vestas,company,2024-07,5864,0.7689
+Vestas,company,2024-08,6827,0.9024
+Vestas,company,2024-09,6071,0.847
+Vestas,company,2024-10,5868,0.7884
+Vestas,company,2024-11,6199,0.8425
+Vestas,company,2024-12,5625,0.7525
+Vestas,company,2025-01,6336,0.7846
+Vestas,company,2025-02,5629,0.7943
+Vestas,company,2025-03,5332,0.6889
+Vestas,company,2025-04,4851,0.6959
+Vestas,company,2025-05,4726,0.6625
+Vestas,company,2025-06,4164,0.6273
+Vestas,company,2025-07,4816,0.6911
+Vestas,company,2025-08,7609,1.0698
+Vestas,company,2025-09,5467,0.7905
+Vestas,company,2025-10,4601,0.6432
+Vestas,company,2025-11,4342,0.627
+Vestas,company,2025-12,3821,0.56
+Vestas,company,2026-01,4935,0.6825
+Vestas,company,2026-02,3744,0.5894
+Vestas,company,2026-03,4333,0.6378
+Vestas,company,2026-04,3724,0.5751
+Vestas,company,2026-05,4077,0.6083
+Vestas,company,2026-06,3650,0.5749
+Vestas,company,2026-07,3017,0.4695
+Vestas,company,2026-08,3317,0.52
+Vestas,company,2026-09,3037,0.5013
+Vestas,company,2026-10,2711,0.4527
+Vestas,company,2026-11,2460,0.439

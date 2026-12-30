@@ -1,0 +1,66 @@
+{
+ "dump": "/tmp/claude-0/s/486455961457/scratchpad/history/2026-11.enwiki.2026-11.tsv.bz2",
+ "month": "2026-11",
+ "selection": "per title: active non-redirect page, plus same-month or undated pages with the title; deleted pages skipped",
+ "revision_create_denominator": 3860713,
+ "denominator_namespace": 0,
+ "selected_pages": {
+  "Electric vehicle|Electric_vehicle": [
+   279350
+  ],
+  "Heat pump|Heat_pump": [
+   68316
+  ],
+  "Solar panel|Solar_panel": [
+   3507365
+  ],
+  "Vestas|Vestas": [
+   2377378
+  ],
+  "Wind turbine|Wind_turbine": [
+   20541773
+  ]
+ },
+ "article_selected_matches": {
+  "Electric vehicle|revision|create": 4,
+  "Heat pump|revision|create": 4,
+  "Solar panel|revision|create": 12,
+  "Vestas|revision|create": 2,
+  "Wind turbine|revision|create": 1
+ },
+ "article_selected_revision_create_per_million": {
+  "Electric vehicle": 1.036078050867806,
+  "Heat pump": 1.036078050867806,
+  "Solar panel": 3.1082341526034183,
+  "Vestas": 0.518039025433903,
+  "Wind turbine": 0.2590195127169515
+ },
+ "article_title_matches": {
+  "Electric vehicle|revision|create": 4,
+  "Heat pump|revision|create": 4,
+  "Solar panel|revision|create": 12,
+  "Vestas|revision|create": 2,
+  "Wind turbine|revision|create": 1
+ },
+ "article_page_id_matches": {
+  "Electric vehicle|revision|create": 4,
+  "Heat pump|revision|create": 4,
+  "Solar panel|revision|create": 12,
+  "Vestas|revision|create": 2,
+  "Wind turbine|revision|create": 1
+ },
+ "discussion_title_matches_all_namespaces": {
+  "Electric vehicle|revision|create": 4,
+  "Heat pump|revision|create": 4,
+  "Solar panel|revision|create": 12,
+  "Vestas|revision|create": 2,
+  "Wind turbine|revision|create": 1
+ },
+ "discussion_page_id_matches_all_namespaces": {
+  "Electric vehicle|revision|create": 4,
+  "Heat pump|revision|create": 4,
+  "Solar panel|revision|create": 12,
+  "Vestas|revision|create": 2,
+  "Wind turbine|revision|create": 1
+ }
+}
