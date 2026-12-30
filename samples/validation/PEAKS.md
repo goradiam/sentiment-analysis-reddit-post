@@ -40,6 +40,20 @@ Taken together, people in India were probably checking whether Philips is a Chin
 - Gerard Philips, Philips (family) and Signify rose slightly on some of the same days. Panasonic, Sony and Siemens did not, so it was about Philips and not electronics in general.
 - Philips announcements found for that month came later, or were too small to explain it.
 
+## Article edits around the three peaks (checked 2026-12-30)
+
+![Daily views around the three peaks](peak_periods.png)
+
+`peak_periods.py` draws the chart and saves daily views and edits (`peak_periods.json`).
+
+| Peak | Edits in the window | What they show |
+|---|---|---|
+| August 2018 | 5 | No news added. Two maintenance edits on 21 August, the peak day, after the rise had begun; one sponsorship update on 30 August |
+| June 2020 | 15 | Routine clean-up. No edit about China, India or a boycott was seen |
+| March 2023 | 30 | Acquisitions, history and names added on 22 February, a week before the rise; small changes afterwards. No news of March 2023 was seen |
+
+**No cause changes.** The edits were judged from their section names and size, and the edit comments as first read; the text of each change was not compared. The August 2018 window also ends with another jump, 7,192 views on 10 September, which has not been looked into.
+
 ## Signify, January 2021: the article is new
 
 Wikipedia's log shows "Signify (company)" was created on 26 January 2021 and moved to "Signify N.V." on 13 September 2022. "Philips Lighting" was only a redirect before that. The jump is not growing interest.
