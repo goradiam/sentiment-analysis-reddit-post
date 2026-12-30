@@ -1,8 +1,8 @@
 # Can the pipeline be reused on another subject?
 
-Run on 2026-12-30 with five renewable-energy topics, chosen before any figures were seen: Solar panel, Wind turbine, Heat pump, Electric vehicle and Vestas. The first run changed no existing code. A second run the same day changed code and tried three more parts; see [Second run](#second-run).
+Run on 2026-12-30 with five renewable-energy topics, chosen before any figures were seen: Solar panel, Wind turbine, Heat pump, Electric vehicle and Vestas. The first run changed no existing code. Clickstream and the move-log check were run afterwards; see [Clickstream and move-log check](#clickstream-and-move-log-check).
 
-**First run: the data steps work on new topics; choosing the topics does not. Most scripts have the Philips list built in.**
+**Answer at first: the data steps worked on new topics; choosing the topics did not, because most scripts had the Philips list built in. The four changes below fix that for the main chain.** The table that follows is the first run, before the changes.
 
 | Stage | Result |
 |---|---|
@@ -34,21 +34,46 @@ These show that the pipeline produces figures. Why they changed was not looked i
 
 1 to 12 article edits per topic in November 2026. **Too few** to compare edits with views for single topics in one month.
 
-## Second run
+## The four changes, made on this branch
 
-`SUBJECT=samples/reuse_trial` now points the scripts at the trial folder. Without it they run the Philips study.
+Set `SUBJECT` to a folder holding `terms.tsv` and `subject.json`. Without it, the Philips study runs as before and its tables come out identical.
+
+| Change | How |
+|---|---|
+| Topics and output folder are inputs | `samples/validation/subject.py`; trend, redirect and table scripts |
+| Dashboard title and default topics come from the data | `subject.json` |
+| Move records are a data file | `samples/validation/logged_moves.json` |
+| Study months are inputs | `table_months` in `subject.json`; frozen test files unchanged |
+
+```bash
+export SUBJECT=samples/reuse_trial
+python -m src.data.mediawiki_history resolve --terms $SUBJECT/terms.tsv --out $SUBJECT/page_ids.json
+python -m samples.validation.pageview_trends --fetch
+python -m samples.validation.redirect_views --list && python -m samples.validation.redirect_views --fetch
+python -m samples.validation.dashboard_redirects --history
+python -m samples.validation.redirect_targets --fetch
+python -m samples.validation.dashboard_redirects --fetch   # only for the monthly table
+python -m samples.validation.pageview_trends
+python -m samples.validation.build_attention               # needs edits_YYYY_MM.json from the history command
+```
+
+After this change the dashboard loads for the trial topics, and the monthly table builds for November 2026.
+
+**Found while doing it:** a rate-limited redirect download left 77 names missing, and the table counted them as zero without a warning. It now stops instead.
+
+**Bots:** the monthly table includes them. Electric vehicle had 287,125 views in November 2026, of which 9,963 were people. Read that table with care; the trend charts leave known bots out.
+
+Still not covered: the neighbour, season and planted-jump checks use the built-in study.
+
+## Clickstream and move-log check
 
 | Part | Result | Code change needed |
 |---|---|---|
 | Clickstream, 2018-08 and 2024-08 | Worked: all five topics found in both months, no lines skipped | Yes: `build.py` read the Philips list and wrote a Philips file name |
 | Move-log rename check | Worked: 72 names; all 144 name-month view totals in the dump match the API | Yes: `redirect_page_ids.py` wrote to fixed paths |
-| Monthly table, November 2026 | Works: five rows | Yes, made in commit `ad4cf77`. It also needs `dashboard_redirects --fetch` first |
-| Peak notes | Not asked for | |
-| Blind test | Not run: 1 to 12 edits per topic is too few | |
+| Monthly table | Confirmed to work, as above. It needs `dashboard_redirects --fetch` first | None beyond the changes above |
 
-Without `SUBJECT`, the Philips clickstream outputs and monthly table came out unchanged. The 203 tests pass.
-
-`ad4cf77` also changed the dashboard and moved the Philips move records into `logged_moves.json`. The dashboard was not re-tested here.
+Without `SUBJECT`, the Philips clickstream outputs and monthly table came out unchanged. Peak notes were not asked for.
 
 ### Clickstream
 
