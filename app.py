@@ -1,10 +1,18 @@
 """Dashboard: which Philips-related topics people read about on Wikipedia."""
+import json
+import os
 from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="SocialPulse: Philips topics", page_icon="📊", layout="wide")
+# SUBJECT names another subject's folder; without it, the Philips tables are shown.
+folder = Path(os.environ.get("SUBJECT") or "data/static")
+settings_path = folder / "subject.json"
+settings = json.loads(settings_path.read_text(encoding="utf-8")) if settings_path.exists() else {}
+name = settings.get("name", "")
+
+st.set_page_config(page_title=f"SocialPulse: {name} topics" if name else "SocialPulse: topics", page_icon="📊", layout="wide")
 st.markdown("""
 <style>
 .stApp { background: #f4f6f1; }
@@ -15,9 +23,9 @@ h1, h2, h3 { color: #173b35; }
 TREND_START, TREND_END = pd.Timestamp("2017-12-01"), pd.Timestamp("2027-01-01")
 BOT_FILTER_START = pd.Timestamp("2020-05-01")  # Wikimedia began separating automated traffic
 
-attention_path = Path("data/static/wikipedia_attention.csv")
-trends_path = Path("data/static/wikipedia_trends.csv")
-peak_notes_path = Path("data/static/wikipedia_peak_notes.csv")
+attention_path = folder / "wikipedia_attention.csv"
+trends_path = folder / "wikipedia_trends.csv"
+peak_notes_path = folder / "wikipedia_peak_notes.csv"  # optional
 
 
 def chart_trend(series: pd.DataFrame, topic: str, notes: pd.DataFrame) -> None:
@@ -50,7 +58,7 @@ def chart_trend(series: pd.DataFrame, topic: str, notes: pd.DataFrame) -> None:
         st.markdown("\n".join(lines))
 
 
-st.title("Which Philips topics do people read about?")
+st.title(f"Which {name} topics do people read about?" if name else "Which topics do people read about?")
 st.write("Real monthly page views of English Wikipedia articles. This measures attention, not opinion: "
          "a topic can be widely read for good or bad reasons.")
 
@@ -77,23 +85,19 @@ else:
     table = attention.pivot(index="keyword", columns="month", values="views").sort_values(months[-1], ascending=False)
     st.write("Views by month")
     st.dataframe(table.style.format("{:,.0f}", na_rep="–"), use_container_width=True)
-    st.caption("Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia "
-               "traffic and include bots, so compare topics within a month rather than one topic across months. "
-               "Views through other names for an article, such as FDA, are included. "
-               "Months in which a name led to a different article are left out. "
-               "Signify is blank for 2018 because its article did not exist before January 2021. "
-               "Source: Wikimedia pageviews (CC0).")
+    st.caption(settings.get("table_note", "") + "Source: Wikimedia pageviews (CC0).")
 if trends_path.exists():
     st.divider()
     st.subheader("How attention changed over time")
     trends = pd.read_csv(trends_path, parse_dates=["month"])
-    topics = st.multiselect("Topics to compare", sorted(trends["keyword"].unique()),
-                            default=["Philips", "Respironics", "Sleep apnea"], max_selections=6)
-    peak_notes = pd.read_csv(peak_notes_path, parse_dates=["month"], keep_default_na=False)
+    available = sorted(trends["keyword"].unique())
+    default = [t for t in settings.get("default_topics", []) if t in available] or available[:3]
+    topics = st.multiselect("Topics to compare", available, default=default, max_selections=6)
+    peak_notes = (pd.read_csv(peak_notes_path, parse_dates=["month"], keep_default_na=False) if peak_notes_path.exists()
+                  else pd.DataFrame(columns=["keyword", "month", "note", "status", "source"]))
     for topic in topics:
         chart_trend(trends[trends["keyword"] == topic], topic, peak_notes[peak_notes["keyword"] == topic])
-    st.caption(f"The charts stop at {trends['month'].max():%B %Y}. This end month is fixed: they do not update by themselves, and "
-               "March 2027 stays unopened until its blind test has run. "
+    st.caption(f"The charts stop at {trends['month'].max():%B %Y}. " + settings.get("trend_note", "") +
                "Each chart has its own scale. Values are views per million views of English Wikipedia, so growth "
                "or decline of Wikipedia itself is taken out. Known bots are left out, so these figures are lower than the "
                "monthly table above. The dashed line marks May 2020: before it, hidden bots could not be separated. "

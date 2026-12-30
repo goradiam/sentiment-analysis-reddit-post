@@ -22,13 +22,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from samples.validation.pageview_comparison import HERE, USER_AGENT
+from samples.validation import subject
+from samples.validation.pageview_comparison import USER_AGENT
 from samples.validation.pageview_trends import FIRST, LAST, RAW, titles
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly
 
 API = "https://en.wikipedia.org/w/api.php"
-LISTS, VIEWS = HERE / "redirects_by_article.json", HERE / "redirect_views_raw.json"
-RESULT = HERE / "redirect_views_result.json"
+LISTS, VIEWS = subject.FOLDER / "redirects_by_article.json", subject.FOLDER / "redirect_views_raw.json"
+RESULT = subject.FOLDER / "redirect_views_result.json"
 MIN_GAIN, MIN_TREND_SHIFT = 0.05, 0.05
 PAUSE = 1.0
 
@@ -107,10 +108,10 @@ def by_month(names, views: dict) -> dict[str, int]:
 
 
 def change(series: dict[str, int], totals: dict[str, int]) -> float | None:
-    """Change in the share of all views, January to November 2018 against the same months of 2026."""
+    """Change in the share of all views: the first year against the same months of the last year."""
     shares = []
-    for year in ("2018", "2026"):
-        span = [f"{year}-{month:02d}" for month in range(1, 12)]
+    for year in (FIRST[:4], LAST[:4]):
+        span = [f"{year}-{month:02d}" for month in range(1, int(LAST[5:]) + 1)]
         shares.append(sum(series.get(m, 0) for m in span) / sum(totals[m] for m in span))
     return shares[1] / shares[0] - 1 if shares[0] else None
 

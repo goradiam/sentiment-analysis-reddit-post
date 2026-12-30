@@ -18,17 +18,18 @@ import time
 import urllib.error
 import urllib.request
 
+from samples.validation import subject
 from samples.validation.build_attention import topic_groups
-from samples.validation.pageview_comparison import DRIFT, HERE, USER_AGENT, keyword_titles
+from samples.validation.pageview_comparison import USER_AGENT
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly, month_bounds
 
-FIRST, LAST = "2018-01", "2026-11"
+FIRST, LAST = subject.SETTINGS["first"], subject.SETTINGS["last"]
 # Kept unopened until its test has run. The neighbour and redirect views use LAST too, so they are
 # covered as well. See docs/BLIND_MONTH_HISTORY.md.
 NEXT_BLIND_MONTH = "2027-03"
 AGENTS = ("all-agents", "user")  # "user" leaves out known bots, and is what the chart shows
-RAW = HERE / "pageview_trends_raw.json"
-OUTPUT = HERE.parents[1] / "data" / "static" / "wikipedia_trends.csv"
+RAW = subject.FOLDER / "pageview_trends_raw.json"
+OUTPUT = subject.DATA / "wikipedia_trends.csv"
 TOTALS_URL = "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access"
 PAUSE = 2.0
 
@@ -68,7 +69,7 @@ check_blind()
 
 
 def titles() -> dict[str, list[str]]:
-    return keyword_titles(DRIFT / "terms.tsv", DRIFT / "terms_by_period.tsv")
+    return subject.titles()
 
 
 def fetch() -> None:

@@ -1,0 +1,17 @@
+{
+ "name": "Philips",
+ "default_topics": [
+  "Philips",
+  "Respironics",
+  "Sleep apnea"
+ ],
+ "first": "2018-01",
+ "last": "2026-11",
+ "table_months": [
+  "2018-08",
+  "2024-08",
+  "2026-08"
+ ],
+ "table_note": "Three separate Augusts, not a trend line. Views are not adjusted for changes in total Wikipedia traffic and include bots, so compare topics within a month rather than one topic across months. Views through other names for an article, such as FDA, are included. Months in which a name led to a different article are left out. Signify is blank for 2018 because its article did not exist before January 2021. ",
+ "trend_note": "This end month is fixed: they do not update by themselves, and March 2027 stays unopened until its blind test has run. "
+}
