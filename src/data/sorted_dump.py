@@ -28,8 +28,11 @@ def first_block(data: bytes) -> int | None:
     return best
 
 
-def unpack(data: bytes) -> list[bytes]:
-    """The complete records in the whole blocks of a piece cut from the middle of a bzip2 file."""
+def unpack(data: bytes, tally: list[int] | None = None) -> list[bytes]:
+    """The complete records in the whole blocks of a piece cut from the middle of a bzip2 file.
+
+    `tally`, if given, adds up the lines read and the lines left out as incomplete.
+    """
     start = first_block(data)
     if start is None:
         return []
@@ -44,7 +47,12 @@ def unpack(data: bytes) -> list[bytes]:
             text += reader.decompress(data[at:at + 50_000])
         except OSError:
             break  # the end of the file holds a checksum of the whole file, which a piece cannot match
-    return [line for line in text.split(b"\n")[1:-1] if line.count(b" ") == FIELDS - 1]
+    lines = text.split(b"\n")[1:-1]
+    good = [line for line in lines if line.count(b" ") == FIELDS - 1]
+    if tally is not None:
+        tally[0] += len(lines)
+        tally[1] += len(lines) - len(good)
+    return good
 
 
 def key(line: bytes) -> tuple[bytes, bytes]:
@@ -65,13 +73,14 @@ class SortedFile:
     def __init__(self, read, size: int, chunk: int = CHUNK):
         self.read, self.size, self.chunk = read, size, chunk
         self.seen: dict[int, tuple] = {}  # offset -> first and last key found from there
+        self.tally = [0, 0]  # lines read, lines left out
 
     def find(self, wanted: tuple[bytes, bytes]) -> list[bytes]:
         low = max((o for o, (_, last) in self.seen.items() if last < wanted), default=0)
         high = min((o for o, (first, _) in self.seen.items() if first > wanted), default=self.size)
         while high - low > self.chunk:
             middle = (low + high) // 2
-            lines = unpack(self.read(middle, self.chunk))
+            lines = unpack(self.read(middle, self.chunk), self.tally)
             if not lines:
                 break
             first, last = key(lines[0]), key(lines[-1])
@@ -85,7 +94,7 @@ class SortedFile:
         # The lines may cross a block, so read from the last piece before them into the next one after.
         # A piece that ends in the wanted title starts before it, so it counts as "before".
         start = low if low in self.seen and self.seen[low][0] < wanted else max(0, low - self.chunk)
-        lines = unpack(self.read(start, high - start + 2 * self.chunk))
+        lines = unpack(self.read(start, high - start + 2 * self.chunk), self.tally)
         if not lines or not key(lines[0]) < wanted < key(lines[-1]):
             raise ValueError(f"{wanted} is not inside the piece read")
         return [line for line in lines if key(line) == wanted]

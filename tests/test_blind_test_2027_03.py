@@ -1,6 +1,7 @@
 """The March 2027 blind test, on invented data. The last tests use saved open months only."""
 import datetime
 import json
+import subprocess
 import urllib.error
 
 import pandas as pd
@@ -126,29 +127,63 @@ def test_rate_limits_wait_as_told_and_other_errors_are_raised():
         return "ok"
     assert bt.patient(limited, sleep=waits.append) == "ok" and waits == [8]
 
-    def broken():
-        raise urllib.error.HTTPError("u", 503, "down", {}, None)
+    def missing():
+        raise urllib.error.HTTPError("u", 404, "not there", {}, None)
     with pytest.raises(urllib.error.HTTPError):
+        bt.patient(missing, sleep=waits.append)
+    assert len(waits) == 1
+
+
+@pytest.mark.parametrize("error", [urllib.error.HTTPError("u", 503, "down", {}, None), TimeoutError()])
+def test_a_server_or_connection_failure_is_tried_again_then_raised(error):
+    waits = []
+
+    def broken():
+        raise error
+    with pytest.raises(type(error)):
         bt.patient(broken, sleep=waits.append)
+    assert len(waits) == bt.ATTEMPTS - 1
 
 
-def dump_line(entity, kind, page, namespace):
+def dump_line(entity, kind, page, namespace, wiki="enwiki", when="2026-11-05 10:00:00.0"):
     fields = [""] * bt.DUMP_FIELDS
-    fields[2], fields[3], fields[28], fields[31] = entity, kind, page, namespace
+    fields[0], fields[2], fields[3], fields[4], fields[28], fields[31] = wiki, entity, kind, when, page, namespace
     return "\t".join(fields)
 
 
 def test_edits_are_counted_by_article_id(tmp_path):
     dump = tmp_path / f"2026-12.enwiki.{MONTH}.tsv"
     rows = [dump_line("revision", "create", "100", "0")] * 3 + [dump_line("revision", "create", "100", "1"),
-                                                                dump_line("page", "move", "100", "0")]
+                                                                dump_line("page", "move", "100", "0", when="")]
     dump.write_text("\n".join(rows) + "\n")
     assert bt.count_edits(dump, MONTH, {"T00": ["100"], "T01": ["101"]})["edits"] == {"T00": 3, "T01": 0}
-    with pytest.raises(SystemExit, match="file name"):
-        bt.count_edits(dump, "2026-10", {})
     dump.write_text("\n".join(rows + ["cut off"]) + "\n")
     with pytest.raises(ValueError, match="integrity"):
         bt.count_edits(dump, MONTH, {"T00": ["100"]})
+
+
+@pytest.mark.parametrize("name", ["2029-12.enwiki.2026-11.tsv", "2026-11.dewiki.2026-11.tsv",
+                                  "2026-11.enwiki.2026-10.tsv", "old.2026-11.tsv"])
+def test_an_edit_file_with_the_wrong_name_is_refused(tmp_path, name):
+    with pytest.raises(SystemExit, match="file name"):
+        bt.count_edits(tmp_path / name, MONTH, {})
+
+
+@pytest.mark.parametrize("row, why", [({"wiki": "dewiki"}, "English"), ({"when": "1999-01-01 00:00:00.0"}, "outside")])
+def test_an_edit_file_holding_other_data_is_refused(tmp_path, row, why):
+    dump = tmp_path / f"{MONTH}.enwiki.{MONTH}.tsv"
+    dump.write_text(dump_line("revision", "create", "100", "0", **row) + "\n")
+    with pytest.raises(ValueError, match=why):
+        bt.count_edits(dump, MONTH, {"T00": ["100"]})
+
+
+def test_the_blind_edit_file_must_have_the_size_the_server_reports(place, tmp_path, monkeypatch):
+    monkeypatch.setattr(bt, "guard", lambda month: None)
+    monkeypatch.setattr(bt, "require_committed", lambda path: None)
+    dump = tmp_path / "2027-03.enwiki.2027-03.tsv.bz2"
+    dump.write_bytes(b"short")
+    with pytest.raises(SystemExit, match="server's has 999"):
+        bt.fetch_edits(bt.BLIND, dump, look_up=lambda url: {"bytes": 999})
 
 
 def test_the_blind_month_is_refused_without_a_freeze_and_before_it_ends(monkeypatch, tmp_path):
@@ -180,6 +215,104 @@ def test_march_views_need_the_moves_and_all_twelve_earlier_months_committed(monk
     committed.update(["moves.json", *(f"views_{m}.json" for m in bt.window(bt.BLIND)[:-1])])
     with pytest.raises(SystemExit, match="views_2027-02.json"):
         bt.fetch_views(bt.BLIND, bt.BLIND)
+
+
+def test_a_partial_file_that_this_code_did_not_write_is_not_trusted(place):
+    bt.save(bt.folder(MONTH) / f"partial_{MONTH}.json", {"month": MONTH, "names": {"T00": {"100": 999999}}})
+    with pytest.raises(SystemExit, match="Delete it"):
+        bt.fetch_views(MONTH, MONTH, source_for=lambda _: Source(place), total_for=lambda _: 10)
+
+
+def test_views_with_too_many_incomplete_lines_are_refused(place):
+    source = Source(place)
+    source.tally = [1000, 2]
+    with pytest.raises(ValueError, match="incomplete"):
+        bt.fetch_views(MONTH, MONTH, source_for=lambda _: source, total_for=lambda _: 10)
+
+
+def write_run(tmp_path, monkeypatch, month):
+    """A whole invented run of `month`, ready to evaluate."""
+    topics, _, views, edits, levels = invented()
+    monkeypatch.setattr(bt, "DATA", tmp_path)
+    used = {month, bt.REFERENCE, *bt.window(month)}
+    bt.save(tmp_path / "topics.json", {"topics": topics})
+    bt.save(tmp_path / "alarm_levels.json", levels)
+    bt.save(bt.folder(month) / "moves.json", {})
+    for m in used:
+        bt.save(bt.folder(month) / f"views_{m}.json", {**views[USED[0]], "month": m})
+    counted = dict.fromkeys(("file", "bytes", "sha256", "rows", "malformed"), 1)
+    bt.save(bt.folder(month) / f"edits_{month}.json", {"month": month, "edits": edits, **counted})
+    return bt.folder(month)
+
+
+def test_a_result_records_its_inputs_and_needs_exactly_the_listed_names(tmp_path, monkeypatch):
+    here = write_run(tmp_path, monkeypatch, MONTH)
+    result = bt.evaluate(MONTH)
+    assert result["run"]["inputs"]["moves.json"] == bt.digest(here / "moves.json")
+    assert len(result["run"]["inputs"]) == len(bt.view_files(MONTH)) + 2 and result["shares"]["T00"][MONTH]
+    (here / "result.json").unlink()
+    short = bt.load(here / f"views_{MONTH}.json")
+    del short["names"]["T00"]
+    bt.save(here / f"views_{MONTH}.json", short)
+    with pytest.raises(SystemExit, match="exactly the listed names"):
+        bt.evaluate(MONTH)
+
+
+def test_without_usable_edits_the_other_three_tests_still_run(tmp_path, monkeypatch):
+    here = write_run(tmp_path, monkeypatch, MONTH)
+    with pytest.raises(SystemExit, match="exists"):
+        bt.evaluate(MONTH, edits_not_usable=True)
+    (here / f"edits_{MONTH}.json").unlink()
+    result = bt.evaluate(MONTH, edits_not_usable=True)
+    assert result["test_1_primary"]["passed"] is None and "not_scored" not in result
+    assert [result[k]["passed"] for k in ("test_2", "test_3", "test_4")] == [True] * 3
+
+
+def test_edits_cannot_be_given_up_on_before_the_deadline(monkeypatch):
+    monkeypatch.setattr(bt, "guard", lambda month: None)
+    with pytest.raises(SystemExit, match="may still become usable"):
+        bt.evaluate(bt.BLIND, edits_not_usable=True, today=datetime.date(2027, 7, 31))
+
+
+@pytest.fixture(name="repo")
+def _repo(tmp_path, monkeypatch):
+    """A small git repository holding stand-ins for the frozen files."""
+    monkeypatch.setattr(bt, "ROOT", tmp_path)
+    monkeypatch.setattr(bt, "LOG", tmp_path / "log.md")
+
+    def commit(message, date="2027-02-01T00:00:00", **files):
+        for name, text in files.items():
+            (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / name).write_text(text)
+        env = {"GIT_COMMITTER_DATE": date, "PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+        for args in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                                     "commit", "-qm", message]):
+            subprocess.run(["git", *args], cwd=tmp_path, env=env, check=True)
+        return bt.git("rev-parse", "HEAD").stdout.strip()
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    return commit
+
+
+def test_the_freeze_holds_until_a_fix_is_logged(repo):
+    frozen = repo("freeze", **{name: "one" for name in bt.FROZEN})
+    line = f"**Freeze commit:** `{frozen}`\n"
+    bt.LOG.write_text(line)
+    with pytest.raises(SystemExit, match="log.md"):  # the log itself must be committed
+        bt.require_freeze()
+    repo("log")
+    assert bt.require_freeze() == frozen
+    fixed = repo("fix", **{bt.FROZEN[1]: "two"})
+    with pytest.raises(SystemExit, match="changed since"):
+        bt.require_freeze()
+    repo("say why", **{"log.md": line + f"**Fix commit:** `{fixed}` a new column in the edit file\n"})
+    assert bt.require_freeze() == frozen and bt.fix_commits() == [fixed]
+
+
+def test_a_freeze_made_too_late_is_refused(repo):
+    frozen = repo("freeze", date="2027-03-05T00:00:00", **{name: "one" for name in bt.FROZEN})
+    repo("log", **{"log.md": f"**Freeze commit:** `{frozen}`\n"})
+    with pytest.raises(SystemExit, match="after 2027-02-28"):
+        bt.require_freeze()
 
 
 @pytest.mark.parametrize("month, expected, topics", [("2018-08", 0.548, 29), ("2026-08", 0.669, 30)])

@@ -1,6 +1,6 @@
 # Blind test plan for March 2027
 
-Status: **claims and pass rules approved by the owner on 2026-12-29 (draft 3). Not frozen yet.** Blind month: **2027-03**, approved by the owner on 2026-12-29, before it had happened. How it was chosen: `BLIND_MONTH_HISTORY.md`. Two independent reviews led to this version; see the end.
+Status: **claims and pass rules approved by the owner on 2026-12-29 (draft 3). Not frozen yet.** Procedure changes added on 2026-12-30, after a review of the script, are marked **(proposed)** and wait for the owner's approval. No claim or pass rule changed. Blind month: **2027-03**, approved by the owner on 2026-12-29, before it had happened. How it was chosen: `BLIND_MONTH_HISTORY.md`. Two independent reviews led to this version; see the end.
 
 The month cannot be reused, so nothing in this file may change after the freeze.
 
@@ -78,7 +78,8 @@ The script applies this rule, and dropped topics are named. The pass rules stay 
 | Article IDs and names, by topic | March views by ID, and edits |
 | Alarm levels | The result |
 
-- Frozen files are never edited. The freeze commit, decisions and problems are written in `BLIND_TEST_LOG_2027_03.md`.
+- Frozen files are never edited, except to fix a bug as set out below **(proposed)**. The freeze commit, decisions and problems are written in `BLIND_TEST_LOG_2027_03.md`.
+- **(proposed)** The freeze commit is also tagged `march-2027-freeze` and pushed, as a second record of it. The script refuses a freeze commit dated after 2027-02-28 or outside the branch's history, and an uncommitted log.
 - The test keeps its own data files, so dashboard updates cannot change it.
 - The script refuses to run if a frozen file has changed, if a step is out of order, or if its output already exists.
 
@@ -98,6 +99,9 @@ The script applies this rule, and dropped topics are named. The pass rules stay 
 7. Add those names to a new file and commit it. Nothing else may be added.
 8. Fetch views by ID for 2026-08 and for 2026-03 to 2027-02, and commit them.
 9. Fetch March views by ID and the edit file. Check integrity only: sizes, checksums, number of rows, and malformed rows (stop if above 0.1%).
+   - **(proposed)** The views files are read in parts, so their checksum cannot be checked. Their address, size, date and the number of incomplete lines are recorded instead.
+   - **(proposed)** The edit file must be named as downloaded, hold only English Wikipedia rows dated in March 2027, and have the size the server reports.
+   - **(proposed)** Download the edit file as soon as it appears, in April, and keep it. Only the two latest snapshots were listed on the server on 2026-12-29.
 10. Run the tests once. The script saves all results together, or none.
 11. Report everything, pass or fail. Only then move `NEXT_BLIND_MONTH` and update the dashboard past February 2027.
 
@@ -108,6 +112,9 @@ The script applies this rule, and dropped topics are named. The pass rules stay 
 - **A download fails or is rate-limited:** wait as told and try again. Only a "not found" answer counts as zero views, never a failed request.
 - **Data is not usable by 2027-07-31:** the tests that need it are "not tested", which is never a pass.
 - **The script stops before saving a result:** fix it, log it and run again.
+- **(proposed) A bug is found after the freeze but before a result exists:** fix it in a new commit, and add to the log `**Fix commit:**`, the commit's hash in backquotes and the reason. The script accepts the files as they are in that commit, and records it in the result. A fix may only make the code do what this plan says; claims, pass rules and topics do not change.
+- **(proposed) The edit file is still not usable after 2027-07-31:** add to the log `**Edits not usable:**` and the reason, and run `evaluate --month 2027-03 --edits-not-usable`. Test 1 is "not tested" and tests 2 to 4 run.
+- **(proposed) A later edit snapshot is used:** the log needs a line `**Later edit snapshot:**` with the reason.
 - **A bug is found after the result:** a bug means that the code does something other than this plan. The first output is kept and marked "affected by a bug", the corrected one is marked "not blind", and neither counts as a pass.
 - **A result looks odd, but the code follows the plan:** it stands.
 - **The owner decides** which of these cases applies, in the log with a reason. The owner may not add a rule, change a pass rule or drop a topic.
