@@ -1,0 +1,147 @@
+[
+ {
+  "keyword": "Electric vehicle",
+  "redirects": 48,
+  "views": 2917779,
+  "gain": 0.0774,
+  "section_gain": 0.0012,
+  "change_before": -0.3695,
+  "change_after": -0.4064,
+  "peak_before": "2022-11",
+  "peak_after": "2022-11",
+  "affected": true,
+  "biggest": [
+   {
+    "title": "Electric_vehicles",
+    "views": 78923,
+    "to_section": false
+   },
+   {
+    "title": "Electromobility",
+    "views": 21625,
+    "to_section": false
+   },
+   {
+    "title": "All-electric_vehicle",
+    "views": 19795,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Vestas",
+  "redirects": 3,
+  "views": 730972,
+  "gain": 0.0379,
+  "section_gain": 0.0,
+  "change_before": -0.4404,
+  "change_after": -0.4179,
+  "peak_before": "2021-09",
+  "peak_after": "2021-09",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Vestas_Wind_Systems",
+    "views": 26025,
+    "to_section": false
+   },
+   {
+    "title": "Vestas_Wind_Systems_A/S",
+    "views": 1280,
+    "to_section": false
+   },
+   {
+    "title": "V80_2MW",
+    "views": 371,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Solar panel",
+  "redirects": 38,
+  "views": 4166559,
+  "gain": 0.0375,
+  "section_gain": 0.0051,
+  "change_before": -0.6285,
+  "change_after": -0.6255,
+  "peak_before": "2023-05",
+  "peak_after": "2024-02",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Solar_panels",
+    "views": 63380,
+    "to_section": false
+   },
+   {
+    "title": "Solar_cell_panel",
+    "views": 38390,
+    "to_section": false
+   },
+   {
+    "title": "Solar_module",
+    "views": 17329,
+    "to_section": false
+   }
+  ]
+ },
+ {
+  "keyword": "Wind turbine",
+  "redirects": 33,
+  "views": 3145724,
+  "gain": 0.026,
+  "section_gain": 0.0107,
+  "change_before": -0.6053,
+  "change_after": -0.6099,
+  "peak_before": "2018-04",
+  "peak_after": "2018-04",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Wind_turbines",
+    "views": 41969,
+    "to_section": false
+   },
+   {
+    "title": "Horizontal_axis_wind_turbine",
+    "views": 18122,
+    "to_section": true
+   },
+   {
+    "title": "Horizontal-axis_wind_turbine",
+    "views": 15013,
+    "to_section": true
+   }
+  ]
+ },
+ {
+  "keyword": "Heat pump",
+  "redirects": 13,
+  "views": 3495804,
+  "gain": 0.0124,
+  "section_gain": 0.0008,
+  "change_before": -0.3574,
+  "change_after": -0.3542,
+  "peak_before": "2021-10",
+  "peak_after": "2021-10",
+  "affected": false,
+  "biggest": [
+   {
+    "title": "Heat_pumps",
+    "views": 30036,
+    "to_section": false
+   },
+   {
+    "title": "Heat_Pump",
+    "views": 5418,
+    "to_section": false
+   },
+   {
+    "title": "Heat_pump_water_heater",
+    "views": 1898,
+    "to_section": false
+   }
+  ]
+ }
+]

@@ -2,7 +2,7 @@
 
 Run on 2026-12-30 with five renewable-energy topics, chosen before any figures were seen: Solar panel, Wind turbine, Heat pump, Electric vehicle and Vestas. No existing code was changed.
 
-**Answer: the data steps work on new topics; choosing the topics does not. Most scripts have the Philips list built in.**
+**Answer at first: the data steps worked on new topics; choosing the topics did not, because most scripts had the Philips list built in. The four changes below fix that for the main chain.** The table that follows is the first run, before the changes.
 
 | Stage | Result |
 |---|---|
@@ -34,14 +34,36 @@ These show that the pipeline produces figures. Why they changed was not looked i
 
 1 to 12 article edits per topic in November 2026. **Too few** to compare edits with views for single topics in one month.
 
-## What to change before reuse
+## The four changes, made on this branch
 
-1. Let every script take the topic file and an output folder as inputs.
-2. Take the dashboard's title and default topics from the data.
-3. Move the two Philips move records in `redirect_targets.py` into a data file.
-4. Make the study months inputs, not constants (the frozen test files stay as they are).
+Set `SUBJECT` to a folder holding `terms.tsv` and `subject.json`. Without it, the Philips study runs as before and its tables come out identical.
 
-`samples/reuse_trial/run.py` lists every setting that had to be overwritten. Run it with `python -m samples.reuse_trial.run`.
+| Change | How |
+|---|---|
+| Topics and output folder are inputs | `samples/validation/subject.py`; trend, redirect and table scripts |
+| Dashboard title and default topics come from the data | `subject.json` |
+| Move records are a data file | `samples/validation/logged_moves.json` |
+| Study months are inputs | `table_months` in `subject.json`; frozen test files unchanged |
+
+```bash
+export SUBJECT=samples/reuse_trial
+python -m src.data.mediawiki_history resolve --terms $SUBJECT/terms.tsv --out $SUBJECT/page_ids.json
+python -m samples.validation.pageview_trends --fetch
+python -m samples.validation.redirect_views --list && python -m samples.validation.redirect_views --fetch
+python -m samples.validation.dashboard_redirects --history
+python -m samples.validation.redirect_targets --fetch
+python -m samples.validation.dashboard_redirects --fetch   # only for the monthly table
+python -m samples.validation.pageview_trends
+python -m samples.validation.build_attention               # needs edits_YYYY_MM.json from the history command
+```
+
+After this change the dashboard loads for the trial topics, and the monthly table builds for November 2026.
+
+**Found while doing it:** a rate-limited redirect download left 77 names missing, and the table counted them as zero without a warning. It now stops instead.
+
+**Bots:** the monthly table includes them. Electric vehicle had 287,125 views in November 2026, of which 9,963 were people. Read that table with care; the trend charts leave known bots out.
+
+Still not covered: the neighbour, season, planted-jump and page-ID checks use the built-in study.
 
 ## Licence
 

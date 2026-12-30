@@ -1,1 +1,6 @@
 keyword,group,month,views,edits,redirect_views,misdirected_views
+Solar panel,generation,2026-11,33412,12,2326,0
+Wind turbine,generation,2026-11,32003,1,1352,0
+Heat pump,use,2026-11,34885,4,1188,0
+Electric vehicle,use,2026-11,287125,4,3908,0
+Vestas,company,2026-11,6028,2,834,0

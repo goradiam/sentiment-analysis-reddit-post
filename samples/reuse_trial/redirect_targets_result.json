@@ -1,0 +1,162 @@
+{
+ "led_elsewhere": [
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric_vehicle",
+   "elsewhere": [
+    {
+     "target": "Battery_electric_vehicle",
+     "start": "2018-01-01",
+     "end": "2020-07-21",
+     "days": 932.7
+    }
+   ],
+   "views": 19795,
+   "views_elsewhere": 12883
+  },
+  {
+   "topic": "Wind turbine",
+   "name": "Wind_power_plant",
+   "elsewhere": [
+    {
+     "target": "Wind_power",
+     "start": "2018-01-01",
+     "end": "2020-04-30",
+     "days": 850.6
+    }
+   ],
+   "views": 3425,
+   "views_elsewhere": 1865
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric",
+   "elsewhere": [
+    {
+     "target": "Battery_electric_vehicle",
+     "start": "2018-01-01",
+     "end": "2020-07-21",
+     "days": 932.7
+    }
+   ],
+   "views": 3302,
+   "views_elsewhere": 1302
+  },
+  {
+   "topic": "Solar panel",
+   "name": "Photovoltaic_solar_panel",
+   "elsewhere": [
+    {
+     "target": "Solar_cell",
+     "start": "2018-01-01",
+     "end": "2026-11-22",
+     "days": 3248.0
+    }
+   ],
+   "views": 927,
+   "views_elsewhere": 927
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric_taxi",
+   "elsewhere": [
+    {
+     "target": "Battery_electric_vehicle",
+     "start": "2018-01-01",
+     "end": "2020-07-21",
+     "days": 932.7
+    }
+   ],
+   "views": 1555,
+   "views_elsewhere": 709
+  },
+  {
+   "topic": "Solar panel",
+   "name": "AC_Module",
+   "elsewhere": [
+    {
+     "target": "AC_module",
+     "start": "2018-01-01",
+     "end": "2022-10-01",
+     "days": 1734.4
+    }
+   ],
+   "views": 621,
+   "views_elsewhere": 566
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Full_electric_vehicle",
+   "elsewhere": [
+    {
+     "target": "Battery_electric_vehicle",
+     "start": "2018-01-01",
+     "end": "2020-07-21",
+     "days": 932.7
+    }
+   ],
+   "views": 1556,
+   "views_elsewhere": 475
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Transportation_electrification",
+   "elsewhere": [
+    {
+     "target": "Electric_transportation_technology",
+     "start": "2018-01-01",
+     "end": "2021-05-29",
+     "days": 1244.0
+    }
+   ],
+   "views": 1031,
+   "views_elsewhere": 401
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Full-electric",
+   "elsewhere": [
+    {
+     "target": "Battery_electric_vehicle",
+     "start": "2018-01-01",
+     "end": "2020-07-21",
+     "days": 932.7
+    }
+   ],
+   "views": 3810,
+   "views_elsewhere": 357
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Solar panel",
+   "views_removed": 0.0003,
+   "change_now": -0.6243,
+   "change_cleaned": -0.6241,
+   "affected": false
+  },
+  {
+   "topic": "Wind turbine",
+   "views_removed": 0.0006,
+   "change_now": -0.6099,
+   "change_cleaned": -0.6092,
+   "affected": false
+  },
+  {
+   "topic": "Electric vehicle",
+   "views_removed": 0.0052,
+   "change_now": -0.3946,
+   "change_cleaned": -0.3821,
+   "affected": false
+  }
+ ],
+ "before_first_edit": [
+  {
+   "topic": "Electric vehicle",
+   "name": "Electric_van",
+   "first_edit": "2022-11-02",
+   "views_before": 2792
+  }
+ ],
+ "history_and_page_id_disagree": []
+}
