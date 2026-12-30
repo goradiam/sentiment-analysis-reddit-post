@@ -1,0 +1,5 @@
+Solar panel	Solar_panel	generation
+Wind turbine	Wind_turbine	generation
+Heat pump	Heat_pump	use
+Electric vehicle	Electric_vehicle	use
+Vestas	Vestas	company
