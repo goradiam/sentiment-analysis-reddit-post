@@ -1,8 +1,8 @@
 # Can the pipeline be reused on another subject?
 
-Run on 2026-12-30 with five renewable-energy topics, chosen before any figures were seen: Solar panel, Wind turbine, Heat pump, Electric vehicle and Vestas. No existing code was changed.
+Run on 2026-12-30 with five renewable-energy topics, chosen before any figures were seen: Solar panel, Wind turbine, Heat pump, Electric vehicle and Vestas. The first run changed no existing code. A second run the same day changed code and tried three more parts; see [Second run](#second-run).
 
-**Answer: the data steps work on new topics; choosing the topics does not. Most scripts have the Philips list built in.**
+**First run: the data steps work on new topics; choosing the topics does not. Most scripts have the Philips list built in.**
 
 | Stage | Result |
 |---|---|
@@ -14,7 +14,7 @@ Run on 2026-12-30 with five renewable-energy topics, chosen before any figures w
 | Trend table | Worked: 535 rows, 107 months each |
 | Dashboard | **Failed**: it asks for "Philips" as a default topic, and its title names Philips |
 
-**Not tried:** clickstream steps, the monthly (two Augusts and blind month) table, peak notes, the move-log rename check, and the blind test. The monthly table and blind test are written around the Philips study months.
+**Not tried in the first run:** clickstream steps, the monthly (two Augusts and blind month) table, peak notes, the move-log rename check, and the blind test. The monthly table and blind test are written around the Philips study months.
 
 ## Views, January to November, 2018 against 2026
 
@@ -34,14 +34,56 @@ These show that the pipeline produces figures. Why they changed was not looked i
 
 1 to 12 article edits per topic in November 2026. **Too few** to compare edits with views for single topics in one month.
 
-## What to change before reuse
+## Second run
 
-1. Let every script take the topic file and an output folder as inputs.
-2. Take the dashboard's title and default topics from the data.
-3. Move the two Philips move records in `redirect_targets.py` into a data file.
-4. Make the study months inputs, not constants (the frozen test files stay as they are).
+`SUBJECT=samples/reuse_trial` now points the scripts at the trial folder. Without it they run the Philips study.
 
-`samples/reuse_trial/run.py` lists every setting that had to be overwritten. Run it with `python -m samples.reuse_trial.run`.
+| Part | Result | Code change needed |
+|---|---|---|
+| Clickstream, 2018-08 and 2024-08 | Worked: all five topics found in both months, no lines skipped | Yes: `build.py` read the Philips list and wrote a Philips file name |
+| Move-log rename check | Worked: 72 names; all 144 name-month view totals in the dump match the API | Yes: `redirect_page_ids.py` wrote to fixed paths |
+| Monthly table, November 2026 | Works: five rows | Yes, made in commit `ad4cf77`. It also needs `dashboard_redirects --fetch` first |
+| Peak notes | Not asked for | |
+| Blind test | Not run: 1 to 12 edits per topic is too few | |
+
+Without `SUBJECT`, the Philips clickstream outputs and monthly table came out unchanged. The 203 tests pass.
+
+`ad4cf77` also changed the dashboard and moved the Philips move records into `logged_moves.json`. The dashboard was not re-tested here.
+
+### Clickstream
+
+Download: 355 MB (2018-08) and 518 MB (2024-08), one at a time.
+
+Inbound clicks per million of all clicks:
+
+| Topic | 2018-08 | 2024-08 |
+|---|---:|---:|
+| Solar panel | 6.7 | 4.6 |
+| Wind turbine | 5.1 | 3.1 |
+| Heat pump | 4.7 | 3.4 |
+| Electric vehicle | 3.1 | 3.0 |
+| Vestas | 0.9 | 0.9 |
+
+The move log shows one rename of a main title: Solar panel was at "Solar cell panel" from 2021-09-29 to 2021-10-24. Neither clickstream month is affected.
+
+### Move-log rename check
+
+- No main title led to another article in 2018-08 or 2026-08.
+- Other names led outside the topic in 16 name-months. Page histories and page IDs never disagreed where both could be compared.
+- One case only the move log and page IDs show: "Electric van" led to Battery electric vehicle in 2018-08 (48 views), but its page was later moved to a draft, so its history starts on 2022-11-02. Its views are still counted under Electric vehicle. No `logged_moves.json` entry was added, because where it led in the other months was not established. It has 4,543 views in all since 2018, too few to change a topic's figure by 5%.
+- Removing the names the page-history check found changes no topic by 5% or by 5 points (largest: Electric vehicle, 0.5% of views).
+
+### To run it
+
+```text
+export SUBJECT=samples/reuse_trial
+python samples/clickstream_drift/build.py --dumps-dir data/clickstream
+python -m samples.validation.redirect_page_ids --ids 2018-08   # then --ids 2026-08, --logs, --pages, and no option
+python -m samples.validation.dashboard_redirects --fetch
+python -m samples.validation.build_attention
+```
+
+The redirect lists, views and histories must already be in the folder, as they are for the trial.
 
 ## Licence
 

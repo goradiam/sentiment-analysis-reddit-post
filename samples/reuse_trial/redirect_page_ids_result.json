@@ -1,0 +1,177 @@
+{
+ "checked": 144,
+ "led_elsewhere": [
+  {
+   "topic": "Solar panel",
+   "name": "AC_Module",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "AC_module",
+   "page": "24961570",
+   "views": 21,
+   "views_elsewhere": 21
+  },
+  {
+   "topic": "Solar panel",
+   "name": "AC_module",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "AC_module",
+   "page": "24961570",
+   "views": 102,
+   "views_elsewhere": 102
+  },
+  {
+   "topic": "Solar panel",
+   "name": "Photovoltaic_solar_panel",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Solar_cell",
+   "page": "2352910",
+   "views": 18,
+   "views_elsewhere": 18
+  },
+  {
+   "topic": "Solar panel",
+   "name": "Photovoltaic_solar_panel",
+   "month": "2026-08",
+   "main_title": false,
+   "led_to": "Solar_cell",
+   "page": "2352910",
+   "views": 3,
+   "views_elsewhere": 3
+  },
+  {
+   "topic": "Solar panel",
+   "name": "Solar_module_quality_assurance",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Solar_module_quality_assurance",
+   "page": "33139968",
+   "views": 125,
+   "views_elsewhere": 124
+  },
+  {
+   "topic": "Wind turbine",
+   "name": "Wind_power_plant",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Wind_power",
+   "page": "277289",
+   "views": 73,
+   "views_elsewhere": 73
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 79,
+   "views_elsewhere": 79
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric_taxi",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 23,
+   "views_elsewhere": 23
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "All-electric_vehicle",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 361,
+   "views_elsewhere": 354
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Electric_transportation_technology",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Electric_transportation_technology",
+   "page": "15230193",
+   "views": 159,
+   "views_elsewhere": 159
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Electric_transportation_technology",
+   "month": "2026-08",
+   "main_title": false,
+   "led_to": "Electric_transportation_technology",
+   "page": "15230193",
+   "views": 7,
+   "views_elsewhere": 6
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Electric_van",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 48,
+   "views_elsewhere": 48
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Full-electric",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 13,
+   "views_elsewhere": 13
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Full_electric_vehicle",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Battery_electric_vehicle",
+   "page": "16105212",
+   "views": 12,
+   "views_elsewhere": 12
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Transportation_electrification",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Electric_transportation_technology",
+   "page": "15230193",
+   "views": 12,
+   "views_elsewhere": 12
+  },
+  {
+   "topic": "Electric vehicle",
+   "name": "Vehicle_electrification",
+   "month": "2018-08",
+   "main_title": false,
+   "led_to": "Vehicle_electrification",
+   "page": "24691187",
+   "views": 258,
+   "views_elsewhere": 257
+  }
+ ],
+ "views_do_not_match": [],
+ "events_to_look_at": [
+  {
+   "topic": "Electric vehicle",
+   "name": "Electric_van",
+   "action": "move",
+   "date": "2022-11-02",
+   "page": 20373309,
+   "to": "Draft:Electric_van",
+   "page_is_now": null
+  }
+ ]
+}

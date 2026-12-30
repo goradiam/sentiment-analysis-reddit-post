@@ -1,0 +1,293 @@
+{
+"AC_Module": {
+"2026-11": 58
+},
+"Advanced-technology_vehicle": {
+"2026-11": 100
+},
+"Advanced_vehicle": {
+"2026-11": 77
+},
+"Aerogenerator": {
+"2026-11": 100
+},
+"All-electric": {
+"2026-11": 167
+},
+"All-electric_taxi": {
+"2026-11": 70
+},
+"All-electric_vehicle": {
+"2026-11": 231
+},
+"Comparison_of_bladed_rotors_for_WECS": {
+"2026-11": 24
+},
+"Constant-speed_wind_turbine": {
+"2026-11": 32
+},
+"Conventional_heat_pump": {
+"2026-11": 44
+},
+"Domestic_wind_turbine": {
+"2026-11": 5
+},
+"Downwind_wind_turbine": {
+"2026-11": 21
+},
+"E-mobility": {
+"2026-11": 147
+},
+"E-transport": {
+"2026-11": 8
+},
+"ETaxi": {
+"2026-11": 32
+},
+"EVWorld": {
+"2026-11": 13
+},
+"E_vehicle": {
+"2026-11": 15
+},
+"Electric-powered_vehicle": {
+"2026-11": 63
+},
+"Electric_Vehicle": {
+"2026-11": 172
+},
+"Electric_Vehicle_Symposium": {
+"2026-11": 18
+},
+"Electric_Vehicles": {
+"2026-11": 83
+},
+"Electric_carmaker": {
+"2026-11": 11
+},
+"Electric_drive_vehicle": {
+"2026-11": 119
+},
+"Electric_mobility": {
+"2026-11": 146
+},
+"Electric_powertrain": {
+"2026-11": 58
+},
+"Electric_road_vehicles": {
+"2026-11": 31
+},
+"Electric_taxi": {
+"2026-11": 70
+},
+"Electric_van": {
+"2026-11": 144
+},
+"Electric_vehicle_industry": {
+"2026-11": 82
+},
+"Electric_vehicles": {
+"2026-11": 1091
+},
+"Electrification_of_the_automobile": {
+"2026-11": 48
+},
+"Electrification_of_transport": {
+"2026-11": 205
+},
+"Electromobility": {
+"2026-11": 271
+},
+"Emobility": {
+"2026-11": 26
+},
+"Full-electric": {
+"2026-11": 50
+},
+"Full-electric_vehicle": {
+"2026-11": 32
+},
+"Full_Electric_Vehicle": {
+"2026-11": 8
+},
+"Full_electric_vehicle": {
+"2026-11": 46
+},
+"Geo-Thermal_(Heat_Pump)": {
+"2026-11": 39
+},
+"Heat-pump": {
+"2026-11": 128
+},
+"Heat_Pump": {
+"2026-11": 66
+},
+"Heat_Pumping": {
+"2026-11": 18
+},
+"Heat_pump_water_heater": {
+"2026-11": 214
+},
+"Heat_pumps": {
+"2026-11": 382
+},
+"Heatpump": {
+"2026-11": 30
+},
+"Heatpumps": {
+"2026-11": 12
+},
+"Mobi-Green": {
+"2026-11": 9
+},
+"Mobi-green": {
+"2026-11": 8
+},
+"Only-electric_vehicle": {
+"2026-11": 15
+},
+"PV_module": {
+"2026-11": 128
+},
+"PV_panel": {
+"2026-11": 53
+},
+"Phase_change_heat_pump": {
+"2026-11": 255
+},
+"Photovoltaic_solar_panel": {
+"2026-11": 83
+},
+"Propeller_wind_generator": {
+"2026-11": 18
+},
+"Propeller_windmill": {
+"2026-11": 18
+},
+"Pure-electric": {
+"2026-11": 19
+},
+"Pure_EV": {
+"2026-11": 38
+},
+"Pure_electric_vehicle": {
+"2026-11": 25
+},
+"Pv_module": {
+"2026-11": 54
+},
+"Smart_Module": {
+"2026-11": 14
+},
+"Solar_Arrays": {
+"2026-11": 104
+},
+"Solar_Module_Quality_Assurance": {
+"2026-11": 21
+},
+"Solar_PV_module": {
+"2026-11": 48
+},
+"Solar_PV_modules": {
+"2026-11": 40
+},
+"Solar_PV_panel": {
+"2026-11": 36
+},
+"Solar_PV_panels": {
+"2026-11": 27
+},
+"Solar_Panels": {
+"2026-11": 122
+},
+"Solar_cell_panel": {
+"2026-11": 159
+},
+"Solar_energy_panel": {
+"2026-11": 25
+},
+"Solar_module": {
+"2026-11": 334
+},
+"Solar_modules": {
+"2026-11": 90
+},
+"Solar_paneling": {
+"2026-11": 39
+},
+"Solar_panelling": {
+"2026-11": 22
+},
+"Solar_panels": {
+"2026-11": 893
+},
+"Solar_photovoltaic_module": {
+"2026-11": 37
+},
+"Sun_energy_power_panels": {
+"2026-11": 22
+},
+"Swept_area": {
+"2026-11": 27
+},
+"Transport_electrification": {
+"2026-11": 119
+},
+"Transportation_electrification": {
+"2026-11": 41
+},
+"Upwind_wind_turbine": {
+"2026-11": 19
+},
+"V80_2MW": {
+"2026-11": 8
+},
+"Vestas_Wind_Systems": {
+"2026-11": 762
+},
+"Vestas_Wind_Systems_A/S": {
+"2026-11": 64
+},
+"Wind-powered_generator": {
+"2026-11": 19
+},
+"Wind-turbine": {
+"2026-11": 98
+},
+"Wind_Generator": {
+"2026-11": 9
+},
+"Wind_Terbines": {
+"2026-11": 18
+},
+"Wind_Turbine": {
+"2026-11": 94
+},
+"Wind_generator": {
+"2026-11": 235
+},
+"Wind_generators": {
+"2026-11": 17
+},
+"Wind_power_plant": {
+"2026-11": 87
+},
+"Wind_powered_generator": {
+"2026-11": 17
+},
+"Wind_turbine_generator": {
+"2026-11": 35
+},
+"Wind_turbine_plants": {
+"2026-11": 15
+},
+"Wind_turbines": {
+"2026-11": 393
+},
+"Wind_turbline": {
+"2026-11": 9
+},
+"Windturbine": {
+"2026-11": 42
+}
+}

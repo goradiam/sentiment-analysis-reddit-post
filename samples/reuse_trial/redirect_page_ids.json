@@ -1,0 +1,476 @@
+{
+"2018-08": {
+"AC_Module": {
+"24961570": 21
+},
+"AC_module": {
+"24961570": 102
+},
+"Advanced-technology_vehicle": {
+"279350": 60
+},
+"Advanced_vehicle": {
+"279350": 17
+},
+"Aerogenerator": {
+"20541773": 72,
+"3522811": 59
+},
+"All-electric": {
+"16105212": 79
+},
+"All-electric_taxi": {
+"16105212": 23
+},
+"All-electric_vehicle": {
+"11761809": 7,
+"16105212": 354
+},
+"Comparison_of_bladed_rotors_for_WECS": {
+"20541773": 20
+},
+"E-mobility": {
+"279350": 54
+},
+"Electric-powered_vehicle": {
+"279350": 78
+},
+"Electric_Vehicle": {
+"279350": 101
+},
+"Electric_Vehicle_Symposium": {
+"21591725": 1,
+"279350": 57
+},
+"Electric_Vehicles": {
+"279350": 51,
+"28970217": 2
+},
+"Electric_drive_vehicle": {
+"279350": 125
+},
+"Electric_mobility": {},
+"Electric_powertrain": {
+"20052330": 2,
+"279350": 135
+},
+"Electric_road_vehicles": {},
+"Electric_taxi": {
+"279350": 26
+},
+"Electric_transportation_technology": {
+"15230193": 159
+},
+"Electric_van": {
+"16105212": 44,
+"20373309": 4
+},
+"Electric_vehicle": {
+"279350": 20851,
+"null": 273
+},
+"Electric_vehicle_industry": {
+"279350": 28,
+"46192894": 1
+},
+"Electric_vehicles": {
+"279350": 960,
+"746040": 9
+},
+"Electrification_of_the_automobile": {
+"279350": 24
+},
+"Electrification_of_transport": {
+"279350": 51
+},
+"Electromobility": {
+"24329930": 201,
+"279350": 81
+},
+"Emobility": {
+"279350": 14
+},
+"Full-electric": {
+"16105212": 13
+},
+"Full_Electric_Vehicle": {
+"13507285": 1,
+"279350": 37
+},
+"Full_electric_vehicle": {
+"16105212": 12
+},
+"Geo-Thermal_(Heat_Pump)": {
+"68316": 6
+},
+"Heat-pump": {
+"68316": 12
+},
+"Heat_Pump": {
+"391643": 1,
+"68316": 90
+},
+"Heat_pump": {
+"68316": 31900,
+"null": 311
+},
+"Heat_pump_water_heater": {
+"68316": 61
+},
+"Heat_pumps": {
+"1332719": 5,
+"68316": 239
+},
+"Heatpump": {
+"68316": 15
+},
+"PV_module": {
+"18217687": 2,
+"3507365": 85
+},
+"PV_panel": {
+"3507365": 40
+},
+"Phase_change_heat_pump": {
+"68316": 19
+},
+"Photovoltaic_solar_panel": {
+"2352910": 18
+},
+"Propeller_wind_generator": {
+"20541773": 19
+},
+"Pv_module": {
+"3507365": 6
+},
+"Solar_Arrays": {
+"3507365": 9
+},
+"Solar_PV_module": {
+"3507365": 16
+},
+"Solar_PV_modules": {
+"3507365": 39,
+"43740554": 1
+},
+"Solar_PV_panel": {
+"3507365": 7
+},
+"Solar_Panels": {
+"3507365": 33
+},
+"Solar_cell_panel": {},
+"Solar_module": {
+"2118142": 2,
+"3507365": 144
+},
+"Solar_module_quality_assurance": {
+"33139968": 124,
+"null": 1
+},
+"Solar_modules": {
+"3507365": 32,
+"43740536": 1
+},
+"Solar_panel": {
+"3507365": 44586,
+"null": 462
+},
+"Solar_panels": {
+"186612": 11,
+"3507365": 921
+},
+"Swept_area": {},
+"Transport_electrification": {
+"12261776": 2,
+"279350": 61
+},
+"Transportation_electrification": {
+"15230193": 12
+},
+"Vehicle_electrification": {
+"24691187": 257,
+"null": 1
+},
+"Vestas": {
+"2377378": 6664,
+"null": 67
+},
+"Vestas_Wind_Systems": {
+"17784650": 1,
+"2377378": 244
+},
+"Vestas_Wind_Systems_A/S": {
+"2377378": 19
+},
+"Wind-turbine": {
+"20541773": 14
+},
+"Wind_Turbine": {
+"1173953": 3,
+"20541773": 46
+},
+"Wind_generator": {
+"20541773": 170,
+"33437": 2
+},
+"Wind_generators": {
+"1338106": 1,
+"20541773": 67
+},
+"Wind_power_plant": {
+"277289": 73
+},
+"Wind_powered_generator": {
+"20541773": 58
+},
+"Wind_turbine": {
+"20541773": 34733,
+"null": 360
+},
+"Wind_turbine_generator": {},
+"Wind_turbines": {
+"20541773": 673,
+"736711": 14
+},
+"Windturbine": {
+"20541773": 33
+}
+},
+"2026-08": {
+"AC_Module": {
+"3507365": 1
+},
+"AC_module": {
+"3507365": 1
+},
+"Advanced-technology_vehicle": {
+"279350": 12
+},
+"Advanced_vehicle": {},
+"Aerogenerator": {
+"20541773": 22,
+"3522811": 2
+},
+"All-electric": {
+"279350": 17
+},
+"All-electric_taxi": {
+"279350": 5
+},
+"All-electric_vehicle": {
+"279350": 37
+},
+"Comparison_of_bladed_rotors_for_WECS": {},
+"E-mobility": {
+"279350": 3
+},
+"Electric-powered_vehicle": {
+"279350": 10
+},
+"Electric_Vehicle": {
+"279350": 37
+},
+"Electric_Vehicle_Symposium": {
+"279350": 6
+},
+"Electric_Vehicles": {
+"279350": 25,
+"28970217": 1
+},
+"Electric_drive_vehicle": {
+"279350": 5
+},
+"Electric_mobility": {
+"279350": 16
+},
+"Electric_powertrain": {
+"279350": 6
+},
+"Electric_road_vehicles": {
+"279350": 3
+},
+"Electric_taxi": {
+"11746603": 1,
+"279350": 2
+},
+"Electric_transportation_technology": {
+"15230193": 6,
+"279350": 1
+},
+"Electric_van": {
+"279350": 21
+},
+"Electric_vehicle": {
+"26483": 1,
+"279350": 11268,
+"82712493": 1,
+"null": 84
+},
+"Electric_vehicle_industry": {
+"279350": 6
+},
+"Electric_vehicles": {
+"279350": 340,
+"746040": 1,
+"null": 1
+},
+"Electrification_of_the_automobile": {
+"279350": 7
+},
+"Electrification_of_transport": {
+"279350": 16
+},
+"Electromobility": {
+"24329930": 3,
+"279350": 33
+},
+"Emobility": {
+"279350": 2
+},
+"Full-electric": {
+"279350": 8
+},
+"Full_Electric_Vehicle": {
+"279350": 1
+},
+"Full_electric_vehicle": {
+"13752443": 12,
+"279350": 15
+},
+"Geo-Thermal_(Heat_Pump)": {
+"68316": 3
+},
+"Heat-pump": {
+"10979569": 1,
+"68316": 33
+},
+"Heat_Pump": {
+"68316": 9
+},
+"Heat_pump": {
+"68316": 15978,
+"null": 263
+},
+"Heat_pump_water_heater": {
+"68316": 86
+},
+"Heat_pumps": {
+"68316": 251
+},
+"Heatpump": {
+"68316": 9
+},
+"PV_module": {
+"3507365": 23
+},
+"PV_panel": {
+"3507365": 4
+},
+"Phase_change_heat_pump": {
+"68316": 9
+},
+"Photovoltaic_solar_panel": {
+"2352910": 3
+},
+"Propeller_wind_generator": {
+"20541773": 1
+},
+"Pv_module": {
+"3507365": 3
+},
+"Solar_Arrays": {
+"3507365": 17
+},
+"Solar_PV_module": {
+"3507365": 3
+},
+"Solar_PV_modules": {
+"3507365": 2
+},
+"Solar_PV_panel": {
+"3507365": 1
+},
+"Solar_Panels": {
+"3507365": 1
+},
+"Solar_cell_panel": {
+"3507365": 15
+},
+"Solar_module": {
+"3507365": 77
+},
+"Solar_module_quality_assurance": {
+"33139968": 1,
+"3507365": 5
+},
+"Solar_modules": {
+"3507365": 10
+},
+"Solar_panel": {
+"3507365": 13417,
+"null": 97
+},
+"Solar_panels": {
+"186612": 3,
+"3507365": 285,
+"null": 3
+},
+"Swept_area": {
+"20541773": 1
+},
+"Transport_electrification": {
+"279350": 7
+},
+"Transportation_electrification": {
+"279350": 3
+},
+"Vehicle_electrification": {
+"279350": 2
+},
+"Vestas": {
+"2377378": 3045
+},
+"Vestas_Wind_Systems": {
+"17784650": 1,
+"2377378": 267
+},
+"Vestas_Wind_Systems_A/S": {
+"2377378": 4
+},
+"Wind-turbine": {
+"20541773": 2
+},
+"Wind_Turbine": {
+"1173953": 1,
+"20541773": 8
+},
+"Wind_generator": {
+"20541773": 61,
+"33437": 1
+},
+"Wind_generators": {
+"20541773": 2
+},
+"Wind_power_plant": {
+"20541773": 14
+},
+"Wind_powered_generator": {
+"20541773": 1
+},
+"Wind_turbine": {
+"20541773": 11918,
+"null": 124
+},
+"Wind_turbine_generator": {
+"20541773": 11
+},
+"Wind_turbines": {
+"20541773": 127,
+"736711": 1
+},
+"Windturbine": {
+"20541773": 5
+}
+}
+}
