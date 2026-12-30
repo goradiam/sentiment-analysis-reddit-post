@@ -16,7 +16,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from samples import subject  # noqa: E402
+from samples.validation import subject  # noqa: E402
 from src.data.title_periods import PERIODS, load_overrides, period_terms  # noqa: E402
 from src.monitoring.clickstream_drift import (  # noqa: E402
     drift_report, load_terms, read_month, title_map,
@@ -73,13 +73,13 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("--dumps-dir", default="data/clickstream")
-    parser.add_argument("--out-dir", default=str(subject.SUBJECT or HERE))
+    parser.add_argument("--out-dir", default=str(subject.FOLDER if subject.CHOSEN else HERE))
     parser.add_argument("--months", nargs="+", default=DEFAULT_MONTHS)
     args = parser.parse_args()
-    terms = load_terms(subject.file(HERE / "terms.tsv"))
-    overrides = load_overrides(subject.file(HERE / "terms_by_period.tsv"))
-    name = subject.SUBJECT.name if subject.SUBJECT else "Philips"
-    table = "clickstream_keywords.tsv" if subject.SUBJECT else "philips_keywords.tsv"
+    terms = load_terms(subject.TERMS)
+    overrides = load_overrides(subject.OVERRIDES) if subject.OVERRIDES.exists() else []
+    name = subject.FOLDER.name if subject.CHOSEN else "Philips"
+    table = "clickstream_keywords.tsv" if subject.CHOSEN else "philips_keywords.tsv"
     terms_by_month = {}
     data = {}
     for month in args.months:

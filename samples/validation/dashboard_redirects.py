@@ -21,16 +21,15 @@ import json
 import re
 import time
 
-from samples import subject
-from samples.validation.pageview_comparison import HERE, USER_AGENT
+from samples.validation import subject
+from samples.validation.pageview_comparison import USER_AGENT
 from samples.validation.redirect_views import LISTS, PAUSE, VIEWS, ask, by_month, extra_titles
 from src.data.wiki_pageviews import ArticleMissing, fetch_monthly
 
-HISTORY = subject.file(HERE / "redirect_history.json")
-ALL_AGENTS = subject.file(HERE / "redirect_views_all_agents.json")
+HISTORY, ALL_AGENTS = subject.FOLDER / "redirect_history.json", subject.FOLDER / "redirect_views_all_agents.json"
 MIN_VIEWS, MAX_ARTICLE_DAYS = 500, 7
-SINCE = "2018-01-01T00:00:00Z"
-TABLE_MONTHS = ("2018-08", "2024-08", "2026-08")
+SINCE = subject.SETTINGS["first"] + "-01T00:00:00Z"
+TABLE_MONTHS = tuple(subject.SETTINGS["table_months"])
 REDIRECT = re.compile(r"^\s*#\s*redirect", re.IGNORECASE)
 
 
@@ -95,6 +94,9 @@ def redirect_views(all_agents: bool = False) -> dict[str, dict[str, int]]:
     """Views to add per topic and month, with bots for the monthly table and without them for the trends."""
     from samples.validation.redirect_targets import misdirected, was_away  # it imports this module
     views, away = _load(ALL_AGENTS if all_agents else VIEWS), misdirected()
+    missing = [name for names in saved_counted().values() for name in names if name not in views]
+    if missing:  # otherwise a half-finished fetch would count them as zero views
+        raise SystemExit(f"{len(missing)} redirects have no saved views yet; run dashboard_redirects --fetch")
     return {topic: by_month(names, {name: {month: v for month, v in views.get(name, {}).items()
                                            if not was_away(month, away.get(topic, {}).get(name, []))} for name in names})
             for topic, names in saved_counted().items()}

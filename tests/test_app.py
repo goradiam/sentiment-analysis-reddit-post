@@ -31,7 +31,7 @@ def _run(folder):
 
 def test_main_ships_only_real_data_and_no_sentiment(workdir):
     assert {path.name for path in (ROOT / "data" / "static").iterdir()} == {
-        "wikipedia_attention.csv", "wikipedia_peak_notes.csv", "wikipedia_trends.csv"}
+        "subject.json", "wikipedia_attention.csv", "wikipedia_peak_notes.csv", "wikipedia_trends.csv"}
     app = _run(workdir)
     assert not app.tabs and not app.button and not app.text_area
 

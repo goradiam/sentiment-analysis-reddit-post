@@ -28,22 +28,17 @@ import json
 import re
 import time
 
-from samples import subject
+from samples.validation import subject
 from samples.validation.dashboard_redirects import (
     HISTORY, MAX_ARTICLE_DAYS, SINCE, _load, _save, revisions_since_2018, saved_counted)
-from samples.validation.pageview_comparison import HERE
 from samples.validation.pageview_trends import RAW, titles
 from samples.validation.redirect_views import (
     LISTS, MIN_GAIN, MIN_TREND_SHIFT, PAUSE, VIEWS, by_month, change, underscore)
 
-END = "2026-12-01T00:00:00Z"
-TARGETS = subject.file(HERE / "redirect_targets.json")
-RESULT = subject.file(HERE / "redirect_targets_result.json")
-# Move records for two Philips topics. They do not apply to another subject.
-LOGGED = {} if subject.SUBJECT else {
-    "ASML": [["2010-01-01T00:00:00Z", "ASML"], ["2018-05-24T00:00:00Z", "ASML_(disambiguation)"], ["2026-03-28T00:00:00Z", "ASML"]],
-    "CPAP": [["2010-01-01T00:00:00Z", "CPAP_(disambiguation)"], ["2020-03-29T00:00:00Z", "Continuous_positive_airway_pressure"]],
-}
+_YEAR, _MONTH = map(int, subject.SETTINGS["last"].split("-"))
+END = f"{_YEAR + _MONTH // 12:04d}-{_MONTH % 12 + 1:02d}-01T00:00:00Z"  # the start of the month after the last
+TARGETS, RESULT = subject.FOLDER / "redirect_targets.json", subject.FOLDER / "redirect_targets_result.json"
+LOGGED = _load(subject.LOGGED_MOVES)
 LINK = re.compile(r"#\s*redirect\s*:?\s*\[\[\s*:?([^\]|]+)", re.IGNORECASE)
 
 
@@ -197,8 +192,8 @@ def main(argv=None) -> None:
     if missing:
         raise SystemExit(f"{len(missing)} names have no saved history yet; run --fetch")
     result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history | LOGGED, END)
-    result["history_and_page_id_disagree"] = disagreements(
-        history, _load(subject.file(HERE / "redirect_page_ids.json")), _load(subject.file(HERE / "redirect_pages.json")),
+    result["history_and_page_id_disagree"] = disagreements(  # empty unless redirect_page_ids.py has been run
+        history, _load(subject.FOLDER / "redirect_page_ids.json"), _load(subject.FOLDER / "redirect_pages.json"),
         same_topic_names(_load(LISTS)))
     RESULT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=1))

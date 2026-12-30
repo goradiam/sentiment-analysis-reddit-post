@@ -1,0 +1,15 @@
+{
+ "name": "renewable energy",
+ "default_topics": [
+  "Solar panel",
+  "Wind turbine",
+  "Heat pump"
+ ],
+ "first": "2018-01",
+ "last": "2026-11",
+ "table_months": [
+  "2026-11"
+ ],
+ "table_note": "One month only. Views include bots. ",
+ "trend_note": ""
+}
