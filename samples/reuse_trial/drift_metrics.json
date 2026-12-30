@@ -1,0 +1,58 @@
+{
+  "months": [
+    "2018-08",
+    "2024-08"
+  ],
+  "pairs": {
+    "2018-08_vs_2024-08": {
+      "total_variation": 0.0588,
+      "jensen_shannon": 0.0041
+    }
+  },
+  "per_million_inbound": [
+    {
+      "keyword": "Solar panel",
+      "per_million_inbound": {
+        "2018-08": 6.68,
+        "2024-08": 4.56
+      }
+    },
+    {
+      "keyword": "Wind turbine",
+      "per_million_inbound": {
+        "2018-08": 5.08,
+        "2024-08": 3.15
+      }
+    },
+    {
+      "keyword": "Heat pump",
+      "per_million_inbound": {
+        "2018-08": 4.65,
+        "2024-08": 3.38
+      }
+    },
+    {
+      "keyword": "Electric vehicle",
+      "per_million_inbound": {
+        "2018-08": 3.15,
+        "2024-08": 2.96
+      }
+    },
+    {
+      "keyword": "Vestas",
+      "per_million_inbound": {
+        "2018-08": 0.95,
+        "2024-08": 0.91
+      }
+    }
+  ],
+  "total_clicks": {
+    "2018-08": 6830573448,
+    "2024-08": 6958437567
+  },
+  "skipped_lines": {
+    "2018-08": 0,
+    "2024-08": 0
+  },
+  "unmatched_titles": {}
+}

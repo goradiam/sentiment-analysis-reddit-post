@@ -1,0 +1,7 @@
+keyword	group	wikipedia_titles	inbound_2018_08	outbound_2018_08	inbound_2024_08	outbound_2024_08
+Solar panel	generation	Solar_panel	45630	6890	31753	4419
+Heat pump	use	Heat_pump	31778	2855	23486	3242
+Wind turbine	generation	Wind_turbine	34727	5594	21932	3871
+Electric vehicle	use	Electric_vehicle	21486	4110	20607	4287
+Vestas	company	Vestas	6495	779	6303	635
+TOTAL_ALL_CLICKS			6830573448		6958437567	

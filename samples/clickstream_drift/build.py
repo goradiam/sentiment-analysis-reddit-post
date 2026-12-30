@@ -16,6 +16,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from samples.validation import subject  # noqa: E402
 from src.data.title_periods import PERIODS, load_overrides, period_terms  # noqa: E402
 from src.monitoring.clickstream_drift import (  # noqa: E402
     drift_report, load_terms, read_month, title_map,
@@ -44,10 +45,10 @@ def write_keyword_table(path: Path, terms, months: list[str], data) -> None:
         writer.writerow(totals)
 
 
-def write_summary(path: Path, report: dict) -> None:
+def write_summary(path: Path, report: dict, name: str = "Philips") -> None:
     months = report["months"]
     lines = ["# Clickstream drift summary", "",
-             "Inbound clicks per million total clicks in each month, for the Philips keyword set.", "",
+             f"Inbound clicks per million total clicks in each month, for the {name} keyword set.", "",
              "| keyword | " + " | ".join(months) + " |",
              "|---|" + "---:|" * len(months)]
     for row in report["per_million_inbound"]:
@@ -72,11 +73,13 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("--dumps-dir", default="data/clickstream")
-    parser.add_argument("--out-dir", default=str(HERE))
+    parser.add_argument("--out-dir", default=str(subject.FOLDER if subject.CHOSEN else HERE))
     parser.add_argument("--months", nargs="+", default=DEFAULT_MONTHS)
     args = parser.parse_args()
-    terms = load_terms(HERE / "terms.tsv")
-    overrides = load_overrides(HERE / "terms_by_period.tsv")
+    terms = load_terms(subject.TERMS)
+    overrides = load_overrides(subject.OVERRIDES) if subject.OVERRIDES.exists() else []
+    name = subject.FOLDER.name if subject.CHOSEN else "Philips"
+    table = "clickstream_keywords.tsv" if subject.CHOSEN else "philips_keywords.tsv"
     terms_by_month = {}
     data = {}
     for month in args.months:
@@ -88,11 +91,11 @@ def main() -> None:
         print(f"{month}: total clicks {data[month].total:,}")
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    write_keyword_table(out / "philips_keywords.tsv", terms, args.months, data)
+    write_keyword_table(out / table, terms, args.months, data)
     report = drift_report(terms, args.months, data, terms_by_month)
     (out / "drift_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    write_summary(out / "drift_summary.md", report)
-    print(f"wrote {out / 'philips_keywords.tsv'}, drift_summary.md, drift_metrics.json")
+    write_summary(out / "drift_summary.md", report, name)
+    print(f"wrote {out / table}, drift_summary.md, drift_metrics.json")
 
 
 if __name__ == "__main__":
