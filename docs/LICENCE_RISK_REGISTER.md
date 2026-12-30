@@ -1,6 +1,6 @@
 # Licence risk register
 
-Last checked: 2026-12-28. This records what was read and the rule the project follows. It is not legal advice.
+Last checked: 2026-12-28; row 14 added 2026-12-30. This records what was read and the rule the project follows. It is not legal advice.
 
 **Default rule:** if a licence is missing, unclear or disputed, follow the strictest plausible reading, and do not commit or publish the material.
 
@@ -19,8 +19,9 @@ Last checked: 2026-12-28. This records what was read and the rule the project fo
 | 11 | GoEmotions | Apache 2.0 on the repository, but the text is Reddit users' comments | **High** if used | Do not use. An old notebook on the `learning` branch loaded it; no comment text is saved there | Reddit's consent | Repository owner |
 | 12 | DynaSent | CC BY 4.0, but built from Yelp review sentences. The authors cannot say whether Yelp's terms carry over | Medium if used | Non-commercial learning only. Attribute it, and do not commit the files | Yelp's agreement read, or Yelp confirms | Optional |
 | 13 | Amazon Reviews 2023 | No licence; the maintainers say they cannot assign one | **High** if used | Do not use | A licence from the rights holders | - |
+| 14 | Philips website, including press releases | [Terms of Use](https://www.philips.com/about/terms-of-use), updated July 2026, section 10: "All rights in the Content not expressly granted herein are reserved." Owner: Koninklijke Philips N.V. **Read in part only** on 2026-12-30: the text was extracted from the page's embedded data, so the status is unresolved. No clause on automated collection, AI training or storing copies was seen in what was extracted, which does not permit them | **High** if text is copied; Low for links | Link to pages and write notes in our own words. Do not copy, commit or collect release text | The whole terms read, and written consent from Philips for any copying | Repository owner |
 
-The code uses VADER (item 8) through its Python package. No MIND, Reddit or other restricted data is used or committed today, so items 2 to 5 and 10 to 13 are controls on future use, not current breaches.
+The code uses VADER (item 8) through its Python package. No MIND, Reddit or other restricted data is used or committed today, so items 2 to 5 and 10 to 14 are controls on future use, not current breaches.
 
 ## Personal data
 
