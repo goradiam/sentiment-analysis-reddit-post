@@ -52,6 +52,8 @@ Taken together, people in India were probably checking whether Philips is a Chin
 | June 2020 | 15 | Routine clean-up. No edit about China, India or a boycott was seen |
 | March 2023 | 30 | Acquisitions, history and names added on 22 February, a week before the rise; small changes afterwards. No news of March 2023 was seen |
 
+**Events:** for August 2018 and March 2023, neither the article's content nor any independent source found so far points to an event. For June 2020, a news source reports the boycott, but it does not name Philips, so the link stays "likely".
+
 **No cause changes.** The edits were judged from their section names and size, and the edit comments as first read; the text of each change was not compared. The August 2018 window also ends with another jump, 7,192 views on 10 September, which has not been looked into.
 
 ## Signify, January 2021: the article is new
