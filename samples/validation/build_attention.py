@@ -19,8 +19,8 @@ COLUMNS = ["keyword", "group", "month", "views", "edits", "redirect_views", "mis
 OUTPUT = ROOT / "data" / "static" / "wikipedia_attention.csv"
 
 
-def topic_groups() -> dict[str, str]:
-    with (DRIFT / "terms.tsv").open(encoding="utf-8") as fh:
+def topic_groups(terms=DRIFT / "terms.tsv") -> dict[str, str]:
+    with terms.open(encoding="utf-8") as fh:
         return {row[0]: row[2] for row in csv.reader(fh, delimiter="\t") if len(row) >= 3}
 
 

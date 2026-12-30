@@ -21,11 +21,13 @@ import json
 import re
 import time
 
+from samples import subject
 from samples.validation.pageview_comparison import HERE, USER_AGENT
 from samples.validation.redirect_views import LISTS, PAUSE, VIEWS, ask, by_month, extra_titles
 from src.data.wiki_pageviews import ArticleMissing, fetch_monthly
 
-HISTORY, ALL_AGENTS = HERE / "redirect_history.json", HERE / "redirect_views_all_agents.json"
+HISTORY = subject.file(HERE / "redirect_history.json")
+ALL_AGENTS = subject.file(HERE / "redirect_views_all_agents.json")
 MIN_VIEWS, MAX_ARTICLE_DAYS = 500, 7
 SINCE = "2018-01-01T00:00:00Z"
 TABLE_MONTHS = ("2018-08", "2024-08", "2026-08")

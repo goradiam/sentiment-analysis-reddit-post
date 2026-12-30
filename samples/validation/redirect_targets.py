@@ -28,6 +28,7 @@ import json
 import re
 import time
 
+from samples import subject
 from samples.validation.dashboard_redirects import (
     HISTORY, MAX_ARTICLE_DAYS, SINCE, _load, _save, revisions_since_2018, saved_counted)
 from samples.validation.pageview_comparison import HERE
@@ -36,8 +37,10 @@ from samples.validation.redirect_views import (
     LISTS, MIN_GAIN, MIN_TREND_SHIFT, PAUSE, VIEWS, by_month, change, underscore)
 
 END = "2026-12-01T00:00:00Z"
-TARGETS, RESULT = HERE / "redirect_targets.json", HERE / "redirect_targets_result.json"
-LOGGED = {
+TARGETS = subject.file(HERE / "redirect_targets.json")
+RESULT = subject.file(HERE / "redirect_targets_result.json")
+# Move records for two Philips topics. They do not apply to another subject.
+LOGGED = {} if subject.SUBJECT else {
     "ASML": [["2010-01-01T00:00:00Z", "ASML"], ["2018-05-24T00:00:00Z", "ASML_(disambiguation)"], ["2026-03-28T00:00:00Z", "ASML"]],
     "CPAP": [["2010-01-01T00:00:00Z", "CPAP_(disambiguation)"], ["2020-03-29T00:00:00Z", "Continuous_positive_airway_pressure"]],
 }
@@ -195,7 +198,8 @@ def main(argv=None) -> None:
         raise SystemExit(f"{len(missing)} names have no saved history yet; run --fetch")
     result = report(_load(LISTS), _load(VIEWS), _load(RAW)["user"], history | LOGGED, END)
     result["history_and_page_id_disagree"] = disagreements(
-        history, _load(HERE / "redirect_page_ids.json"), _load(HERE / "redirect_pages.json"), same_topic_names(_load(LISTS)))
+        history, _load(subject.file(HERE / "redirect_page_ids.json")), _load(subject.file(HERE / "redirect_pages.json")),
+        same_topic_names(_load(LISTS)))
     RESULT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=1))
 

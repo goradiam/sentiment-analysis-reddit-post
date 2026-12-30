@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 
+from samples import subject
 from samples.validation.build_attention import topic_groups
 from samples.validation.pageview_comparison import DRIFT, HERE, USER_AGENT, keyword_titles
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly, month_bounds
@@ -27,8 +28,8 @@ FIRST, LAST = "2018-01", "2026-11"
 # covered as well. See docs/BLIND_MONTH_HISTORY.md.
 NEXT_BLIND_MONTH = "2027-03"
 AGENTS = ("all-agents", "user")  # "user" leaves out known bots, and is what the chart shows
-RAW = HERE / "pageview_trends_raw.json"
-OUTPUT = HERE.parents[1] / "data" / "static" / "wikipedia_trends.csv"
+RAW = subject.file(HERE / "pageview_trends_raw.json", "views_raw.json")
+OUTPUT = subject.file(HERE.parents[1] / "data" / "static" / "wikipedia_trends.csv", "trends.csv")
 TOTALS_URL = "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access"
 PAUSE = 2.0
 
@@ -68,7 +69,7 @@ check_blind()
 
 
 def titles() -> dict[str, list[str]]:
-    return keyword_titles(DRIFT / "terms.tsv", DRIFT / "terms_by_period.tsv")
+    return keyword_titles(subject.file(DRIFT / "terms.tsv"), subject.file(DRIFT / "terms_by_period.tsv"))
 
 
 def fetch() -> None:
@@ -101,7 +102,7 @@ def rows(raw: dict, agent: str = "user", redirects: dict | None = None) -> list[
     """One row per keyword and month. A month where no title has data is left out, not set to zero.
 
     `redirects` holds views to add per keyword and month. Without it, only the main titles count."""
-    groups, data = topic_groups(), raw[agent]
+    groups, data = topic_groups(subject.file(DRIFT / "terms.tsv")), raw[agent]
     result = []
     for keyword, names in titles().items():
         for month in months():

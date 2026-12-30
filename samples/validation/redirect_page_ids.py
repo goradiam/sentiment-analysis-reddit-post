@@ -24,6 +24,7 @@ import json
 import time
 import urllib.request
 
+from samples import subject
 from samples.validation.dashboard_redirects import HISTORY, _load, _save
 from samples.validation.pageview_comparison import HERE, USER_AGENT
 from samples.validation.pageview_trends import RAW, titles
@@ -31,8 +32,8 @@ from samples.validation.redirect_targets import same_topic_names
 from samples.validation.redirect_views import LISTS, PAUSE, VIEWS, ask, extra_titles, underscore
 
 URL = "https://dumps.wikimedia.org/other/pageview_complete/monthly/{0}/{1}/pageviews-{2}-user.bz2"
-IDS, LOGS = HERE / "redirect_page_ids.json", HERE / "redirect_logs.json"
-PAGES, RESULT = HERE / "redirect_pages.json", HERE / "redirect_page_ids_result.json"
+IDS, LOGS = subject.file(HERE / "redirect_page_ids.json"), subject.file(HERE / "redirect_logs.json")
+PAGES, RESULT = subject.file(HERE / "redirect_pages.json"), subject.file(HERE / "redirect_page_ids_result.json")
 MONTHS = ("2018-08", "2026-08")
 WIKI = b"en.wikipedia"
 MAGIC = 0x314159265359  # starts every bzip2 block, at any bit

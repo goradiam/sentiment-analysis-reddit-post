@@ -22,13 +22,15 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from samples import subject
 from samples.validation.pageview_comparison import HERE, USER_AGENT
 from samples.validation.pageview_trends import FIRST, LAST, RAW, titles
 from src.data.wiki_pageviews import ArticleMissing, PageviewError, fetch_monthly
 
 API = "https://en.wikipedia.org/w/api.php"
-LISTS, VIEWS = HERE / "redirects_by_article.json", HERE / "redirect_views_raw.json"
-RESULT = HERE / "redirect_views_result.json"
+LISTS = subject.file(HERE / "redirects_by_article.json", "redirects.json")
+VIEWS = subject.file(HERE / "redirect_views_raw.json", "redirect_views.json")
+RESULT = subject.file(HERE / "redirect_views_result.json")
 MIN_GAIN, MIN_TREND_SHIFT = 0.05, 0.05
 PAUSE = 1.0
 
