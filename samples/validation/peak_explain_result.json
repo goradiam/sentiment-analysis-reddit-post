@@ -1,0 +1,161 @@
+{
+ "August 2018": {
+  "main_route": "no recorded source",
+  "change_by_route": {
+   "search engines": 3139,
+   "other websites and Wikimedia projects": 3570,
+   "other": 149,
+   "links from articles": 673,
+   "no recorded source": 47930
+  },
+  "spread": "the article rose alone",
+  "article_ratio": 3.7120794263651407,
+  "linked_ratios": {
+   "Gerard_Philips": 1.3222222222222222,
+   "Phillips": 1.4725274725274726,
+   "Philips_Consumer_Lifestyle": 1.2045454545454546,
+   "Frans_van_Houten": 1.2826086956521738,
+   "PSV_Eindhoven": 1.041089965397924,
+   "Funai": 1.3253968253968254,
+   "Amsterdam": 1.0529629629629629,
+   "Eindhoven": 1.1049475262368815,
+   "Magnavox": 1.1162790697674418,
+   "Jeroen_van_der_Veer": 1.2424242424242424,
+   "NXP_Semiconductors": 0.9530434782608695,
+   "Philips_CD-i": 1.031496062992126,
+   "Compact_disc": 1.0390567428150332,
+   "Karl_Marx": 1.10426057874073,
+   "Compact_Cassette": 1.1323042998897463,
+   "Frits_Philips": 1.0,
+   "DVD": 0.9903846153846154,
+   "Norelco": 0.9230769230769231,
+   "Gerard_Kleisterlee": 0.9803921568627451,
+   "Naamloze_vennootschap": 1.1300813008130082
+  },
+  "control_ratios": {
+   "Sony": 1.0319312250537305,
+   "Panasonic": 1.0707666385846673,
+   "Siemens": 1.0235235235235236
+  },
+  "biggest_link_increases": [
+   [
+    295,
+    "Phillips"
+   ],
+   [
+    169,
+    "PSV_Eindhoven"
+   ],
+   [
+    66,
+    "Economy_of_Nazi_Germany"
+   ]
+  ]
+ },
+ "June 2020": {
+  "main_route": "search engines",
+  "change_by_route": {
+   "search engines": 23790,
+   "other websites and Wikimedia projects": -568,
+   "other": 51,
+   "links from articles": -445,
+   "no recorded source": -8669
+  },
+  "spread": "the article rose alone",
+  "article_ratio": 1.5993818813984932,
+  "linked_ratios": {
+   "Gerard_Philips": 1.0373831775700935,
+   "Phillips": 1.0082644628099173,
+   "Frans_van_Houten": 0.9902912621359223,
+   "PSV_Eindhoven": 1.0922473012757605,
+   "Amsterdam": 0.9956368518207753,
+   "Jeroen_van_der_Veer": 1.013157894736842,
+   "Anton_Philips": 1.0865384615384615,
+   "Magnavox": 1.0280898876404494,
+   "Cassette_tape": 0.9801053247513165,
+   "Karl_Marx": 1.148875140607424,
+   "Compact_disc": 0.8833063209076175,
+   "Netherlands": 0.9664257753688648,
+   "Eindhoven": 1.0278396436525612,
+   "NXP_Semiconductors": 1.0545023696682465,
+   "List_of_mobile_phone_brands_by_country": 3.4311288315650046,
+   "Conglomerate_(company)": 0.9618047266650752,
+   "TPV_Technology": 1.1139896373056994,
+   "Koninklijk": 0.9803921568627451,
+   "CD-i": 0.8599562363238512,
+   "Philishave": 0.9036144578313253
+  },
+  "control_ratios": {
+   "Sony": 1.4290899987482788,
+   "Panasonic": 1.735202492211838,
+   "Siemens": 0.9921378893256728
+  },
+  "biggest_link_increases": [
+   [
+    738,
+    "List_of_mobile_phone_brands_by_country"
+   ],
+   [
+    404,
+    "List_of_headphone_manufacturers"
+   ],
+   [
+    76,
+    "Nataša_Stanković"
+   ]
+  ]
+ },
+ "March 2023": {
+  "main_route": "search engines",
+  "change_by_route": {
+   "search engines": 29780,
+   "other websites and Wikimedia projects": 3029,
+   "other": 893,
+   "links from articles": 3051,
+   "no recorded source": 5444
+  },
+  "spread": "shared with linked pages",
+  "article_ratio": 2.6549560853199496,
+  "linked_ratios": {
+   "Gerard_Philips": 2.633663366336634,
+   "PSV_Eindhoven": 0.8632796365138372,
+   "Anton_Philips": 2.1538461538461537,
+   "Signify_N.V.": 1.8148148148148149,
+   "Eindhoven": 1.0160366552119129,
+   "ASML_Holding": 1.224630021141649,
+   "Jeroen_van_der_Veer": 1.837837837837838,
+   "Magnavox": 1.1325301204819278,
+   "NXP_Semiconductors": 1.5115303983228512,
+   "Compact_disc": 1.0387710314557426,
+   "Cassette_tape": 0.9743346007604563,
+   "Karl_Marx": 0.9945843487679393,
+   "Amsterdam": 1.0225886232481451,
+   "CD-i": 1.1596638655462186,
+   "Conglomerate_(company)": 1.6516695957820737,
+   "Frits_Philips": 1.8461538461538463,
+   "Air_fryer": 1.086105675146771,
+   "Norelco": 1.2857142857142858,
+   "Philips_(disambiguation)": 3.4545454545454546,
+   "Phoebus_cartel": 1.6824034334763949
+  },
+  "control_ratios": {
+   "Sony": 1.0280791320995533,
+   "Panasonic": 1.0074349442379182,
+   "Siemens": 1.0897376898297284
+  },
+  "biggest_link_increases": [
+   [
+    352,
+    "NXP_Semiconductors"
+   ],
+   [
+    277,
+    "Philips_(disambiguation)"
+   ],
+   [
+    228,
+    "Signify_N.V."
+   ]
+  ]
+ }
+}
