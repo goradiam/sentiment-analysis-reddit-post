@@ -47,6 +47,15 @@ Every number in the tables above comes from Wikimedia. Its analytics datasets ar
 
 The tests use invented examples in `tests/fixtures/made_up_posts.csv`. Never use them to train or judge a real model.
 
+## To do: explain the peaks
+
+"Explain peaks" is **partly met**. Each item can be taken up on its own.
+
+- [ ] Philips, August 2018: searched, no cause found.
+- [ ] Philips, March 2023: searched, no cause found.
+- [ ] Philips, June 2020: the cause given is only likely; confirm it.
+- [ ] The other topics: their peaks have not been looked into, apart from noting when the Signify N.V. and Feike Sijbesma articles were created.
+
 ## Quick start
 
 Run every command from the project folder. Create the virtual environment once per clone, and activate it in every new terminal.
