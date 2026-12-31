@@ -1,5 +1,7 @@
 # What Wikimedia's own data says about three Philips peaks
 
+**Do not merge.** This stays on its own branch and is not to be merged into `main`. To lift this, delete this paragraph.
+
 Run on 2026-12-30 with `peak_explain.py`. The rules are in that file and were committed before the run; none was changed afterwards. Some August 2018 and June 2020 figures had been seen earlier, so those two are not a blind test.
 
 | Peak | How the extra readers arrived | Linked pages that rose | Competitors | Answer |
