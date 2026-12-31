@@ -13,5 +13,7 @@ Run on 2026-12-30 with `peak_explain.py`. The rules are in that file and were co
 - **March 2023:** interest in Philips as a whole, not in electronics. It points to something outside about Philips, and does not say what.
 - **June 2020, the test case:** the tool found the search route and the list of phone brands, which match the outside explanation. It **missed** that competitors rose too: only one control passed 1.5 where the rule needs two.
 
+**Caution on March 2023 (added after the run):** readers click from Philips to these pages. That month, clicks from Philips made up 59% of Gerard Philips views, 46% of Frans van Houten and 44% of Anton Philips. So "linked pages rose too" may largely be spill-over from the Philips peak, not a separate sign of an outside cause.
+
 ## Limits
 It names no event. Click files are monthly and leave out pairs with fewer than 10 clicks. One test case cannot show how often the tool is right.
