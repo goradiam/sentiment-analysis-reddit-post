@@ -21,7 +21,7 @@ reports/
 *.pickle
 *.html
 
-# Generated data; keep the published Wikipedia tables in data/static/
+# Generated data; keep the bundled teaching dataset in data/static/
 data/raw/*
 data/interim/*
 data/processed/*
@@ -32,11 +32,3 @@ data/processed/*
 .DS_Store
 Thumbs.db
 .vscode/settings.json
-# Clickstream dumps are large and downloaded on demand
-data/clickstream/
-# Licence-restricted downloads: never commit (docs/LICENCE_RISK_REGISTER.md)
-data/mind/
-data/lexicons/
-
-# Real comments and labels for the test set: may contain personal data
-data/labelling/private/

@@ -1,8 +1,7 @@
-# Reference only: no code reads this file. The live settings are in src/models/train.py.
 project_name: socialpulse-ai
 brand: Philips
 random_state: 42
-text_columns: [text]
+text_columns: [text, caption, hashtags]
 label_column: sentiment
 raw_data_path: data/raw/philips_social.csv
 processed_data_path: data/processed/sentiment.csv

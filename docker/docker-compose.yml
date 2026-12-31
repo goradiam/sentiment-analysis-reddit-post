@@ -1,11 +1,23 @@
 services:
+  model-init:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    image: socialpulse-ai-api:local
+    command: ["sh", "-c", "if [ ! -f /app/artifacts/model.joblib ]; then python -m src.data.ingestion --static --output /app/data/raw/philips_social.csv && python -m src.models.train --input /app/data/raw/philips_social.csv --output /app/artifacts/model.joblib; fi"]
+    volumes:
+      - model-data:/app/artifacts
+      - data-cache:/app/data
+    restart: "no"
+
   api:
     build:
       context: ..
       dockerfile: docker/Dockerfile.api
     image: socialpulse-ai-api:local
-    # Off by default: main has no sentiment model, so /predict returns 503 until you add one.
-    profiles: [api]
+    depends_on:
+      model-init:
+        condition: service_completed_successfully
     restart: unless-stopped
     environment:
       API_HOST: 0.0.0.0
@@ -13,7 +25,8 @@ services:
     ports:
       - "${API_BIND_HOST:-127.0.0.1}:${API_PORT:-8000}:8000"
     volumes:
-      - ../artifacts:/app/artifacts:ro
+      - ../data:/app/data
+      - model-data:/app/artifacts:ro
     read_only: true
     tmpfs:
       - /tmp
@@ -29,18 +42,28 @@ services:
       context: ..
       dockerfile: docker/Dockerfile.dashboard
     image: socialpulse-ai-dashboard:local
+    profiles: [dashboard]
     command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    depends_on:
+      api:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
     ports:
       - "${DASHBOARD_BIND_HOST:-127.0.0.1}:${DASHBOARD_PORT:-8501}:8501"
     volumes:
       - ../data:/app/data:ro
+      - model-data:/app/artifacts:ro
     read_only: true
     tmpfs:
       - /tmp
-      - /home/app/.streamlit
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     mem_limit: 1g
     cpus: 1.0
+
+volumes:
+  model-data:
+  data-cache:

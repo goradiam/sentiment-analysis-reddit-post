@@ -1,163 +1,177 @@
 # SocialPulse AI
 
-A dashboard showing which Philips-related topics people read about on Wikipedia, built from real, openly licensed (CC0) data.
+A student-friendly sentiment analytics project for Philips-related Reddit posts. It includes a TF-IDF sentiment model, FastAPI inference with Swagger, and a Streamlit dashboard with KPIs, post exploration, model evaluation, drift monitoring, feature importance, and a word cloud.
 
-It measures **attention, not opinion**. Page views show that people looked, not whether they were pleased.
+## Problem statement
 
-## Branches
+Product teams need a repeatable way to understand whether people discuss Philips products positively, neutrally, or negatively; identify posts that need attention; measure model quality on unseen posts; and monitor whether language or sentiment changes over time. This project demonstrates that workflow from prepared social data through NLP, model serving, dashboard visualization, and CI/CD packaging.
 
-| Branch | What it is for |
-|---|---|
-| `main` | Real data only: the Wikipedia tables, how they were built and checked, and reusable code |
-| [`learning`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/learning) | The classroom version: 24 invented posts, a sentiment model trained on them, and the five-tab dashboard. A frozen copy from 28 December 2026 |
-| [`sentiment`](https://github.com/goradiam/sentiment-analysis-reddit-post/tree/sentiment) | On hold: judging opinion from real comments. Not to be merged until real labelled comments exist |
+## How to create this project as a teacher
 
-## Scope
+Build the project in layers so students can see how a data science notebook becomes a deployable product:
 
-`main` has no sentiment feature and no trained model. That goal has its own branch, `sentiment`, and comes back here only once real labelled comments exist. The general text code stays here and is tested.
+1. **Define the use case**: classify prepared Philips-related social posts as positive, neutral, or negative, then expose the result to an analyst.
+2. **Create the repository**: initialize Git, add a README, `.gitignore`, `requirements.txt`, and the application folders below.
+3. **Start with reliable data**: use the labeled static dataset in `data/static/` so every student can run the lesson without API credentials, network access, or rate limits.
+4. **Engineer the NLP pipeline**: validate text, normalize URLs/mentions/hashtags, and create text-shape features.
+5. **Train a baseline**: use TF-IDF plus logistic regression because it is fast, explainable, and appropriate for teaching.
+6. **Evaluate honestly**: use a stratified holdout, accuracy, macro F1, a confusion matrix, and per-class precision/recall.
+7. **Explain and monitor**: show signed term weights, a word cloud, data drift, and model prediction drift.
+8. **Serve the model**: add FastAPI routes and Swagger so students can call the model as an API.
+9. **Build the analyst view**: add Streamlit KPI cards, post filtering, charts, and the four teaching tabs.
+10. **Automate delivery**: use GitHub Actions for checkout, Pylint, pytest reports, model training, Docker builds, and tagged releases.
+11. **Deploy**: push the project through GitHub Actions and deploy the Streamlit dashboard from the GitHub repository.
 
-**Reuse:** the original author has not given this code a licence, so it is not cleared for use in a product. See `docs/LICENCE_RISK_REGISTER.md`.
+### Create the folder structure
 
-## Data
+From a new project directory, create this structure:
 
-Everything in `data/static/` is real:
+```text
+socialpulse-ai/
+├── README.md                         # Teaching guide and project documentation
+├── .gitignore                        # Ignore secrets, caches, reports, and models
+├── requirements.txt                  # Local, CI, and Streamlit Cloud dependencies
+├── requirements-api.txt              # Small FastAPI container dependency set
+├── requirements-dashboard.txt        # Streamlit container dependency set
+├── app.py                            # Four-tab Streamlit dashboard
+├── api/
+│   ├── __init__.py
+│   ├── main.py                       # FastAPI application and Swagger setup
+│   ├── routes.py                     # Health, prediction, and metrics routes
+│   └── schemas.py                    # Request/response validation
+├── src/
+│   ├── __init__.py
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── ingestion.py              # Static dataset ingestion
+│   │   ├── preprocessing.py          # Text cleaning
+│   │   └── validation.py              # Dataset checks
+│   ├── features/
+│   │   ├── __init__.py
+│   │   └── text_features.py           # NLP text-shape features
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── train.py                   # TF-IDF/logistic regression training
+│   │   ├── predict.py                 # Reusable prediction function
+│   └── monitoring/
+│       ├── __init__.py
+│       ├── drift.py                   # Data and prediction drift checks
+│       └── metrics.py                 # Prometheus counters
+├── data/
+│   └── static/
+│       └── reddit_posts.csv           # Tracked, Reddit-shaped classroom dataset
+├── artifacts/
+│   └── .gitkeep                       # Generated model files are ignored
+├── tests/
+│   └── test_core.py                   # Preprocessing and model tests
+├── configs/
+│   ├── config.yaml
+│   └── model_config.yaml
+├── docker/                            # Optional CI/CD container packaging
+│   ├── Dockerfile.api
+│   ├── Dockerfile.dashboard
+│   └── docker-compose.yml
+├── .streamlit/
+│   └── config.toml                    # Dashboard theme/server defaults
+└── .github/workflows/
+	├── ci.yml                         # Quality checks, reports, model, image builds
+	└── cd.yml                         # Tagged GHCR and GitHub Release deployment
+```
 
-| File | What it holds | How to rebuild it |
-|---|---|---|
-| `wikipedia_attention.csv` | Page views and edits for 31 topics in August 2018, 2024 and 2026. Views through other names for an article are in their own column, `redirect_views`. `misdirected_views` is the part of `views` that went to a different article | `python -m samples.validation.build_attention` |
-| `wikipedia_trends.csv` | Monthly page views from January 2018 to November 2026, without known bots, scaled to total Wikipedia traffic. Includes views through other names, except in months when a name led to a different article | `python -m samples.validation.pageview_trends --fetch` |
-| `wikipedia_peak_notes.csv` | What is known about the largest peaks | Written by hand; evidence in `samples/validation/PEAKS.md` |
+Generated folders such as `.venv/`, `reports/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, and trained model files are deliberately not part of the GitHub source tree. The static teaching dataset is the only data file that needs to be committed.
 
-**Where the project stands and what is open:** `docs/CHECKPOINT.md`.
+### Suggested classroom sequence
 
-How the numbers were checked: `samples/validation/README.md` and `docs/BLIND_MONTH_TEST_PLAN.md`. Why a new blind month is needed: `docs/BLIND_MONTH_HISTORY.md`. Plan for the next one, March 2027: `docs/BLIND_TEST_PLAN_2027_03.md`. Known pitfalls: `docs/WIKIPEDIA_DATA.md`. Ideas tried and not tried: `docs/UNUSED_WIKIPEDIA_METHODS.md`.
+Teach one layer at a time: first inspect the static posts, then clean text, train the baseline, interpret the metrics, open the Streamlit tabs, call Swagger, push to CI, and finally create a version tag for CD. At each stage students can see the input, code, output, and reason for the next layer.
 
-### Sources
+## Dependencies
 
-Every number in the tables above comes from Wikimedia. Its analytics datasets are CC0 (public domain) unless a page says otherwise: [Wikimedia's licence page](https://dumps.wikimedia.org/legal.html), checked on 2026-12-29.
+Use `requirements.txt` for local development, GitHub Actions, and Streamlit Cloud. It contains the data, NLP, visualization, Streamlit, FastAPI, testing, and Pylint packages. The Docker-specific files are used only by the CI/CD image-build jobs, not by the local workflow.
 
-| What | Source | Used for |
-|---|---|---|
-| Page views per name and month | [Wikimedia pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html) | All views in both tables |
-| Edits | [MediaWiki history files](https://dumps.wikimedia.org/other/mediawiki_history/readme.html) | `edits` |
-| The article each name led to | [Pageview complete files](https://dumps.wikimedia.org/other/pageview_complete/readme.html), and Wikipedia's page histories and move log | `misdirected_views`, and the months left out of the trends |
-| Clicks between articles | [Clickstream files](https://dumps.wikimedia.org/other/clickstream/readme.html) | The peak notes only |
-
-**How to read our explanations:** a number is a measurement. A reason for a peak is a hint, and only as strong as the source linked beside it. Where no cause was found, the note says so. The topic list was chosen by hand.
-
-The tests use invented examples in `tests/fixtures/made_up_posts.csv`. Never use them to train or judge a real model.
-
-## Quick start
-
-Run every command from the project folder. Create the virtual environment once per clone, and activate it in every new terminal.
-
-### 1. Clone and create a virtual environment
-
-**Windows (Command Prompt)**
+## Local quick start without Docker
 
 ```cmd
 git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 cd YOUR_REPOSITORY
 python -m venv .venv
 .venv\Scripts\activate.bat
-```
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-**macOS and Linux**
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-When the environment is active, your prompt shows `(.venv)`. To check it, run `python -c "import sys; print(sys.prefix)"`; the output should end in `.venv`.
-
-### 2. Install, test and open the dashboard
-
-```text
 pip install -r requirements.txt
-pytest
-streamlit run app.py
+python -m src.data.ingestion --static --output data/raw/philips_social.csv
+python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
 ```
 
-Open `http://localhost:8501`. The dashboard reads the saved tables, so it needs no network access or credentials. Python 3.12 is the version used in CI.
+Start FastAPI in CMD window 1:
 
-### Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| `Activate.ps1 cannot be loaded because running scripts is disabled` | Run once in PowerShell: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again. |
-| `ModuleNotFoundError: No module named 'streamlit'` (or similar) | The environment is not active. Activate `.venv` and rerun. |
-| `python` opens the Microsoft Store on Windows | Use `py -3.12 -m venv .venv` instead. |
-
-## Folder structure
-
-```text
-├── app.py                 # Wikipedia attention dashboard
-├── data/
-│   └── static/            # The three published Wikipedia tables
-├── samples/
-│   ├── validation/        # Builds and checks the Wikipedia tables
-│   └── clickstream_drift/ # How readers move between articles, and the topic list
-├── src/
-│   ├── data/              # Wikipedia readers, text cleaning, input screening
-│   ├── features/          # Text-shape features
-│   ├── models/            # Training, cross-validation, quality gate
-│   └── monitoring/        # Drift checks and counters
-├── api/                   # Prediction API; needs a model you supply
-├── docs/                  # Decisions, licences, data guides
-├── tests/                 # Tests and their invented examples
-├── docker/                # Container files
-└── .github/workflows/     # Checks on every push, and tagged releases
-```
-
-## Text pipeline, for your own labelled data
-
-You need a CSV with `text` and `sentiment` (`positive`, `neutral` or `negative`) columns, and the right to use it.
-
-```text
-python -m src.data.ingestion --input your_posts.csv --output data/raw/posts.csv
-python -m src.models.train --input data/raw/posts.csv --output artifacts/model.joblib
-python -m src.models.gate --audit artifacts/audit.json --minimum fully_satisfactory
+```cmd
+.venv\Scripts\activate.bat
 uvicorn api.main:app --reload
 ```
 
-`artifacts/audit.json` holds the scores and a verdict:
+Open Swagger at `http://127.0.0.1:8000/docs`.
 
-| Verdict | Meaning |
-|---|---|
-| `not_satisfactory` | No better than the biggest class, or than shuffled labels |
-| `satisfactory_with_caveats` | Some real signal, but too few posts, no better than the word list, or too many negative posts missed |
-| `fully_satisfactory` | Passes every check, on at least 300 labelled posts. **Required for `main`** |
+Start Streamlit in CMD window 2:
 
-Without a model, `/api/v1/predict` returns `503`.
-
-## Input screening
-
-Text sent to the API is checked by regular expressions in `src/data/prompt_guard.py` before the model sees it. The check rejects:
-
-- empty or symbol-only text
-- control characters and embedded script or markup
-- prompt-injection phrases such as "ignore previous instructions"
-- floods of one repeated character or word, and link spam
-- text longer than 5000 characters
-
-Rejected requests get a `422` response. The check is rule-based, so it does not detect abuse in other languages or subtle spam. See `docs/NLP_README.md` for the NLP approach and language limits.
-
-## Docker and deployment
-
-```text
-docker compose -f docker/docker-compose.yml up --build
+```cmd
+cd /d "C:\path\to\socialpulse-ai"
+.venv\Scripts\activate.bat
+streamlit run app.py
 ```
 
-This starts the dashboard on `127.0.0.1:8501`. See `DEPLOYMENT.md` for the API, Streamlit Cloud and releases.
+Open the dashboard at `http://localhost:8501`.
+
+## Data source
+
+This version does not call the Reddit API. The project uses the bundled static dataset:
+
+```cmd
+python -m src.data.ingestion --static --output data/raw/philips_social.csv
+```
+
+It contains realistic Reddit-shaped Philips posts with labels for teaching. It works without credentials, rate limits, or network access. The labels are included for model training and evaluation.
+
+## Local workflow
+
+Docker is not part of the local workflow. Use the virtual environment, static data, model training, and Streamlit directly.
+
+## Pipeline
+
+```cmd
+python -m src.data.ingestion --static --output data/raw/philips_social.csv
+python -m src.models.train --input data/raw/philips_social.csv --output artifacts/model.joblib
+pytest
+```
+
+The Streamlit dashboard documents the EDA, model evaluation, drift, explainability, and NLP interpretation in one classroom-friendly interface.
+
+## GitHub Actions and Streamlit Cloud
+
+The deployment path is GitHub Actions plus Streamlit Community Cloud. Docker files are retained only for optional CI/CD image packaging; they are not required to run the local application or the Streamlit Cloud dashboard.
+
+Push the repository:
+
+```cmd
+git add .
+git commit -m "initial SocialPulse AI release"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git push -u origin main
+```
+
+In GitHub, open **Actions > CI** and inspect checkout, dependency installation, static-data model training, import verification, Pylint, pytest reports, and artifact upload.
+
+After CI passes, create a release tag:
+
+```cmd
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Open **Actions > CD** to inspect model training, GitHub Release artifacts, and optional Docker image publishing.
+
+Deploy Streamlit Cloud from https://share.streamlit.io/ by selecting the repository, `main` branch, and `app.py`. The app reads `data/static/reddit_posts.csv` and automatically trains the lightweight TF-IDF model if no generated model file exists. The public URL will look like `https://YOUR_APP_NAME.streamlit.app`.
+
+No Reddit credentials are required. Never commit `.env` or API tokens.
+
+## GitHub
+
+Create an empty GitHub repository named `socialpulse-ai`, then replace the clone placeholder above with its HTTPS or SSH URL. The included workflows run tests, build the image, and provide a scheduled retraining entry point.
