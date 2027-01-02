@@ -1,0 +1,6 @@
+keyword,month,status,note,source
+Heat pump,2021-10,likely,"The UK government announced £5,000 grants for heat pumps. Views went from a typical 1,274 a day to 15,522 on 19 October.",https://www.gov.uk/government/news/plan-to-drive-down-the-cost-of-clean-heat
+Solar panel,2024-02,not found,"No single event found: no day stood far above normal, so this is a small rise in the month.",https://github.com/goradiam/sentiment-analysis-reddit-post/blob/claude/reuse-trial/docs/REUSE_TRIAL.md
+Wind turbine,2018-04,not found,"No single event found: no day stood far above normal, so this is a small rise in the month.",https://github.com/goradiam/sentiment-analysis-reddit-post/blob/claude/reuse-trial/docs/REUSE_TRIAL.md
+Electric vehicle,2022-11,not found,"No single event found: no day stood far above normal, so this is a small rise in the month.",https://github.com/goradiam/sentiment-analysis-reddit-post/blob/claude/reuse-trial/docs/REUSE_TRIAL.md
+Vestas,2021-09,not found,"No single event found: no day stood far above normal, so this is a small rise in the month.",https://github.com/goradiam/sentiment-analysis-reddit-post/blob/claude/reuse-trial/docs/REUSE_TRIAL.md

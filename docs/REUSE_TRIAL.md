@@ -73,7 +73,7 @@ Still not covered: the neighbour, season and planted-jump checks use the built-i
 | Move-log rename check | Worked: 72 names; all 144 name-month view totals in the dump match the API | Yes: `redirect_page_ids.py` wrote to fixed paths |
 | Monthly table | Confirmed to work, as above. It needs `dashboard_redirects --fetch` first | None beyond the changes above |
 
-Without `SUBJECT`, the Philips clickstream outputs and monthly table came out unchanged. Peak notes were not asked for.
+Without `SUBJECT`, the Philips clickstream outputs and monthly table came out unchanged. The dashboard was re-tested later: it loads for both subjects without errors. Peak notes were added later; see below.
 
 ### Clickstream
 
@@ -109,6 +109,21 @@ python -m samples.validation.build_attention
 ```
 
 The redirect lists, views and histories must already be in the folder, as they are for the trial.
+
+## Peak notes
+
+Checked 2027-01-02 for each topic's highest month (views per million). Daily views of the main title only, without known bots, from the Wikimedia pageviews API, over the peak month and the months around it. "Typical day" is the median of those three months. The notes are in `samples/reuse_trial/wikipedia_peak_notes.csv`.
+
+| Topic | Month | Typical day | Highest day | Cause |
+|---|---|---:|---:|---|
+| Heat pump | 2021-10 | 1,274 | 15,522 (19 October) | Likely: UK heat pump grants |
+| Solar panel | 2024-02 | 2,164 | 3,006 | No single event found |
+| Wind turbine | 2018-04 | 1,532 | 2,300 | No single event found |
+| Electric vehicle | 2022-11 | 1,265 | 1,728 | No single event found |
+| Vestas | 2021-09 | 330 | 552 | No single event found |
+
+- **Heat pump.** Views were 4,755 on 18 October, 15,522 on the 19th and 3,764 on the 20th. The UK government announced [£5,000 heat pump grants](https://www.gov.uk/government/news/plan-to-drive-down-the-cost-of-clean-heat) and published its [Heat and buildings strategy](https://www.gov.uk/government/publications/heat-and-buildings-strategy) on those dates. "Likely" rests on timing alone: views by country were not checked.
+- **The other four.** Their highest day was under twice a typical day. No search for causes was made.
 
 ## Licence
 
